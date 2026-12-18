@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktivni učni laboratorij za oblikovanje in preverjanje dostopnosti e-učnih gradiv po izbranih merilih WCAG 2.2.">
+  <meta name="color-scheme" content="light dark">
+  <title>Dostopno e-gradivo · učni laboratorij</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='16' width='64' height='64' fill='%230033A0'/%3E%3Ctext x='9' y='43' font-size='34' font-family='Arial' fill='white'%3EAa%3C/text%3E%3C/svg%3E">
+  <style>
+/* UI tokens. UL red + one secondary (dark blue); neutral surfaces.
+   High-contrast overrides are accessibility modes, not new CGP colours. */
+:root{--ul-red:#E03127;--ul-blue:#0033A0;--ul-gray:#58595B;--ink:#202124;--muted:#58595B;--green:#0033A0;--green-dark:#0033A0;--pale:#EEF2FA;--paper:#F6F6F7;--white:#FFFFFF;--line:#C9CDD6;--border-input:#71747D;--gold:#FFFFFF;--red:#202124;--amber:#58595B;--on-primary:#FFFFFF;--danger-bg:#FDEEEB;--danger-ink:#202124;--focus:#0033A0;--focus-halo:#FFFFFF;--radius:16px;--shadow:0 3px 18px #20212406;--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-line:1.6;color-scheme:light;font-family:var(--ui-font);font-size:100%;color:var(--ink);background:var(--paper)}
+
+*{box-sizing:border-box}
+body{margin:0;line-height:1.6}
+h1,h2,h3,p{margin:0 0 .65em}
+h1{font-size:2.2rem;line-height:1.2;letter-spacing:-.045em;font-weight:700}
+h2{font-size:1.22rem;line-height:1.35;letter-spacing:-.025em}
+h3{font-size:1.02rem;line-height:1.4}
+a{color:var(--green);text-underline-offset:3px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.6}
+input,select,textarea{border:1px solid var(--border-input);border-radius:8px;background:var(--white);color:var(--ink);padding:10px 11px;width:100%;min-height:44px;max-width:100%}
+input[type=checkbox]{width:19px;height:19px;min-height:19px;flex:0 0 19px;accent-color:var(--green)}
+input[type=range]{accent-color:var(--green);padding:0;min-height:34px;border:none}
+input[type=color]{width:45px;padding:4px;flex:0 0 45px}
+textarea{resize:vertical;min-height:80px}
+label{display:block;font-size:0.87rem;font-weight:600}
+label input,label select,label textarea{margin-top:6px;font-weight:400}
+fieldset{border:none;padding:0;margin:0;min-width:0}
+legend{font-weight:600}
+summary{cursor:pointer;font-weight:600}
+details>summary{list-style-position:outside;margin-left:14px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:3px;scroll-margin:24px}
+button:focus:not(:focus-visible){outline:none}
+[hidden]{display:none!important}
+.skip-link{position:fixed;top:-150px;left:15px;padding:15px;background:var(--white);border:2px solid var(--green);z-index:100}
+.skip-link:focus{top:12px}
+.app-header{padding:20px 3.2%;background:var(--white);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:48px;height:48px;background:var(--green);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;letter-spacing:-2px;color:var(--on-primary);font-weight:600;position:relative}
+.brand-mark>span{position:absolute;right:-5px;bottom:-4px;border:2px solid var(--white);border-radius:50%;font-size:0.75rem;width:20px;height:20px;background:var(--gold);color:var(--ink);letter-spacing:0;text-align:center}
+.brand-name{font-size:1.02rem;display:block;font-weight:700;letter-spacing:-.025em}
+.brand-sub{font-size:0.625rem;letter-spacing:.17em;color:var(--muted);display:block}
+.main-nav{display:flex;gap:6px}
+.nav-button{border:0;background:none;padding:10px 16px;color:var(--muted);border-radius:8px;font-size:0.89rem;font-weight:600}
+.nav-button.active,.nav-button:hover{background:var(--pale);color:var(--green-dark)}
+.privacy-tag{font-size:0.8125rem;color:var(--muted);white-space:nowrap}
+.privacy-tag>span{color:var(--green);margin-right:6px}
+main#main{max-width:1680px;margin:auto;padding:32px 3.2% 28px}
+.intro{display:flex;justify-content:space-between;align-items:center;gap:25px;margin-bottom:25px}
+.intro p{color:var(--muted);font-size:0.94rem;margin-bottom:0}
+.eyebrow,.intro .eyebrow{font-size:0.8125rem;color:var(--green);letter-spacing:.16em;font-weight:750;margin-bottom:10px}
+.intro-actions{display:flex;gap:8px;flex-shrink:0}
+.button{border:1px solid transparent;border-radius:8px;padding:11px 17px;min-height:44px;font-size:0.85rem;font-weight:650;display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;line-height:1.4}
+.primary{background:var(--green);color:var(--on-primary)}
+.primary:hover{background:var(--green-dark)}
+.secondary{background:var(--white);color:var(--ink);border-color:var(--border-input)}
+.secondary:hover{background:var(--pale)}
+.cream{background:var(--gold);color:var(--ink);padding:14px 24px;white-space:nowrap}
+.small{font-size:0.8125rem;padding:8px 12px}
+.wide{width:100%}
+.text-button{border:0;background:none;color:var(--green);font-size:0.8125rem;padding:10px 0;text-decoration:underline;text-underline-offset:4px;min-height:44px;text-align:left}
+.icon-button{background:var(--white);border:1px solid var(--line);width:40px;height:40px;min-width:40px;border-radius:8px;color:var(--ink);font-size:1.5rem;line-height:1}
+.workflow{display:flex;align-items:center;gap:18px;max-width:720px;margin:0 0 24px}
+.workflow a,.workflow button{border:0;background:none;text-decoration:none;color:var(--muted);font-size:0.8125rem;display:flex;gap:8px;align-items:center;padding:5px 0;white-space:nowrap}
+.workflow a>span,.workflow button>span{background:var(--pale);color:var(--ink);font-size:0.8125rem;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700}
+.workflow-line{height:1px;flex:1;background:var(--line);min-width:10px}
+.card,.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--white);box-shadow:var(--shadow)}
+.card{padding:24px;margin-bottom:24px}
+.section-title{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:18px}
+.section-title h2{margin-bottom:5px}
+.section-title p{margin-bottom:0;font-size:0.86rem}
+.section-title .eyebrow{font-size:0.8125rem;margin-bottom:7px}
+.tiny-badge{background:var(--pale);border:1px solid var(--line);padding:5px 9px;font-size:0.8125rem;border-radius:6px;color:var(--green-dark);font-weight:650;white-space:nowrap}
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mode-card{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--white);border-radius:10px;padding:16px;color:var(--ink);min-width:0;position:relative}
+.mode-card.selected{border:2px solid var(--green);padding:15px;background:var(--pale)}
+.mode-card strong{font-size:0.89rem;display:block}
+.mode-card small{font-size:0.8125rem;display:block;color:var(--muted);font-weight:400;margin-top:2px}
+.mode-icon{width:38px;height:38px;background:var(--pale);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.375rem;font-weight:600;flex-shrink:0;letter-spacing:-1px}
+.mode-check{font-size:0.75rem;margin-left:auto;display:none}
+.mode-card.selected .mode-check{display:block}
+.setup-fields{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:20px;margin-top:20px;align-items:center}
+.setup-fields label{font-size:0.8125rem}
+.setup-fields select{font-size:0.84rem}
+.setup-note{font-size:0.8125rem;color:var(--muted);padding-left:17px;border-left:2px solid var(--line)}
+.setup-note strong,.setup-note span{display:block}
+.setup-note strong{color:var(--ink);margin-bottom:4px}
+#precheck-panel{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.task-brief{margin-top:18px;border-left:4px solid var(--green);background:var(--pale);padding:15px;white-space:pre-wrap;font-size:0.9rem}
+.workspace{display:grid;grid-template-columns:280px minmax(320px,1fr) 300px;gap:20px;align-items:start;margin-bottom:24px;scroll-margin-top:15px}
+.panel{min-width:0;overflow:hidden}
+.panel-head{padding:20px 20px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panel-head h2{font-size:1.05rem;margin:0}
+.panel-head p{margin:3px 0 0;font-size:0.8125rem}
+.target-label{margin:0 18px 15px;font-size:0.8125rem}
+.target-label select{font-size:0.8125rem}
+.settings-tabs{display:flex;justify-content:space-around;border-bottom:1px solid var(--line);padding:0 10px;gap:0}
+.settings-tabs button{min-width:0;min-height:44px;background:none;border:0;border-bottom:3px solid transparent;font-size:0.8125rem;padding:10px 4px;color:var(--muted)}
+.settings-tabs button[aria-selected=true]{border-bottom-color:var(--green);color:var(--green);font-weight:750}
+#settings-content{padding:18px}
+.control{margin-bottom:18px}
+.control label{font-size:0.8125rem}
+.control small,.control-hint{font-size:0.8125rem;color:var(--muted);display:block;margin:6px 0 0;line-height:1.6}
+.control select{font-size:0.83rem}
+.range-row{display:flex;align-items:center;gap:12px;margin-top:5px}
+.range-row input[type=number]{width:76px;flex-shrink:0;font-size:0.8125rem;min-height:40px;padding:7px}
+.range-row input[type=range]{min-width:0}
+.control-title{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.control-title .unit{font-size:0.8125rem;color:var(--muted)}
+.checkbox-row{display:flex;align-items:flex-start;gap:9px;font-size:0.8125rem;margin:12px 0;font-weight:500}
+.checkbox-row input{margin-top:3px}
+.info-box{padding:13px;border-radius:9px;background:var(--pale);color:var(--muted);font-size:0.8125rem;line-height:1.65;margin:16px 0}
+.info-box strong{color:var(--ink)}
+.font-specimen{padding:15px;border:1px solid var(--line);border-radius:9px;background:var(--paper);font-size:1.5rem;color:var(--ink);letter-spacing:2px;overflow-wrap:anywhere}
+.font-specimen small{font-family:var(--ui-font);font-size:0.6875rem;letter-spacing:0;display:block;margin-top:8px}
+.font-compare{padding:12px 0;border-top:1px solid var(--line);font-size:1.25rem}
+.font-compare span{display:block;font:0.6875rem/1.7 var(--ui-font);color:var(--muted)}
+.panel-bottom{padding:0 18px 12px;display:flex;flex-direction:column}
+.panel-bottom button{font-size:0.8125rem}
+.live-label{font-size:0.8125rem;font-weight:750;letter-spacing:.06em;white-space:nowrap;color:var(--green)}
+.live-label span{margin-right:5px}
+.preview-toolbar{display:flex;gap:10px;align-items:end;justify-content:space-between;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 16px}
+.preview-toolbar label{font-size:0.8125rem;flex:1}
+.preview-toolbar select{font-size:0.8125rem;min-height:40px;padding:7px}
+.preview-toolbar button{font-size:0.8125rem;min-height:40px}
+.preview-toolbar button[aria-pressed=true]{background:var(--green);color:var(--on-primary)}
+.view-description{padding:10px 17px;color:var(--muted);font-size:0.8125rem;border-bottom:1px solid var(--line);background:var(--paper)}
+.preview-canvas{padding:24px 18px;background:repeating-linear-gradient(0deg,var(--paper),var(--paper) 23px,var(--pale) 24px);min-height:520px;display:flex;justify-content:center;align-items:flex-start;overflow:auto}
+#lesson-frame{width:100%;height:820px;max-width:100%;border:1px solid var(--line);border-radius:4px;box-shadow:0 4px 14px #20212409;background:var(--white);transition:none;display:block}
+.preview-canvas.narrow #lesson-frame{width:320px;max-width:320px;flex:0 0 320px}
+.preview-footer{padding:12px 17px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border-top:1px solid var(--line)}
+.preview-footer button{font-size:0.8125rem}
+.preview-footer>span{font-size:0.8125rem}
+.description-details{padding:13px 17px;border-top:1px solid var(--line);font-size:0.8125rem}
+.description-details p{margin-top:10px}
+.description-details li{margin-bottom:10px}
+.results-intro{padding:0 18px 13px}
+.results-intro p{font-size:0.8125rem;color:var(--muted);margin-bottom:14px}
+.results-intro .small-text{font-size:0.8125rem;margin:10px 0 0}
+.count-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 18px 16px}
+.count-grid>div{padding:10px 5px;background:var(--pale);text-align:center;border-radius:8px}
+.count-grid strong{display:block;font-size:1.28rem;line-height:1.25}
+.count-grid span{font-size:0.8125rem;color:var(--muted)}
+.count-grid .fail-count{background:var(--danger-bg);color:var(--red)}
+.count-grid .manual-count{background:var(--paper);color:var(--amber)}
+.result-filters{display:flex;gap:5px;padding:0 18px 13px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chip{border:1px solid var(--border-input);background:var(--white);padding:6px 8px;min-height:34px;font-size:0.8125rem;border-radius:7px;color:var(--muted)}
+.chip.active{background:var(--green);color:var(--on-primary);border-color:var(--green)}
+.results-list{padding:14px;max-height:none;overflow:visible;scrollbar-width:auto}
+.result-item{margin-bottom:10px;border:1px solid var(--line);border-radius:9px;padding:12px;font-size:0.8125rem;overflow-wrap:anywhere}
+.result-item:last-child{margin-bottom:0}
+.result-item summary{font-size:0.8125rem;line-height:1.55}
+.result-item summary .badge{display:block;margin-top:7px;width:max-content;max-width:100%}
+.result-item p{margin:10px 0 4px}
+.result-item .result-meta{font-size:0.8125rem;color:var(--muted)}
+.badge{padding:3px 7px;border-radius:5px;font-size:0.8125rem;line-height:1.5;font-weight:650;display:inline-block}
+.badge.pass{color:var(--green);background:var(--pale)}
+.badge.fail{color:var(--danger-ink);background:var(--danger-bg)}
+.badge.manual,.badge.stale{color:var(--ink);background:var(--paper)}
+.badge.unverified{color:var(--muted);background:var(--paper)}
+.result-item .text-button{font-size:0.8125rem}
+.recommendation-box{border-top:1px solid var(--line);padding:16px;font-size:0.8125rem;background:var(--paper)}
+.recommendation-box p{margin:10px 0}
+.scope-note{padding:15px 18px;font-size:0.8125rem;color:var(--muted);border-top:1px solid var(--line);margin:0}
+.empty-state{padding:20px 7px;color:var(--muted);font-size:0.86rem}
+.manual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.manual-item{padding:16px;border:1px solid var(--line);border-radius:10px;min-width:0}
+.manual-item summary{font-size:0.84rem;display:list-item}
+.manual-item summary .badge{margin:5px 0 0 6px}
+.manual-item .manual-help{font-size:0.82rem;color:var(--muted);margin:14px 0}
+.manual-item label{margin:12px 0;font-size:0.8125rem}
+.manual-item .row{margin:12px 0 0}
+.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.two-cols label{margin-bottom:16px}
+.row{display:flex;align-items:center;gap:12px}
+.wrap{flex-wrap:wrap}
+.small-text{font-size:0.8125rem}
+.muted{color:var(--muted)}
+.reflection-card{display:grid;grid-template-columns:48px 1fr;gap:15px;border-top:1px solid var(--line);padding:22px 0 0;margin-top:15px}
+.reflection-number{width:36px;height:36px;background:var(--pale);border-radius:10px;text-align:center;line-height:36px;font-size:0.88rem;font-weight:700}
+.reflection-card .two-cols{gap:20px}
+.reflection-card label{font-size:0.8125rem}
+.reflection-card textarea{font-size:0.87rem;min-height:95px}
+.reflection-card .reflection-kind{font-size:0.82rem}
+.export-banner{background:var(--green-dark);color:var(--on-primary);padding:32px 36px;border-radius:var(--radius);display:flex;justify-content:space-between;align-items:center;gap:25px;margin:24px 0}
+.export-banner .eyebrow{color:var(--gold)}
+.export-banner h2{font-size:1.5rem}
+.export-banner p{font-size:0.84rem;color:var(--on-primary);margin-bottom:0}
+.app-footer{padding:24px 3.2%;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:25px;font-size:0.8125rem;color:var(--muted)}
+.app-footer strong,.app-footer span{display:block}
+.app-footer strong{font-size:0.8125rem;color:var(--ink)}
+.app-footer p{max-width:420px;margin:0}
+.app-footer .text-button{font-size:0.8125rem}
+.toast{position:static;bottom:auto;left:50%;transform:translateX(-50%);z-index:20;background:var(--green-dark);color:var(--on-primary);padding:14px 22px;border-radius:10px;box-shadow:0 6px 25px #0002;max-width:min(680px,calc(100% - 32px));font-size:0.9rem;pointer-events:none}
+.toast.error{background:var(--danger-ink)}
+dialog{max-width:min(840px,calc(100% - 30px));width:100%;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 90px #0003;padding:30px;color:var(--ink);max-height:90vh;overflow:auto}
+dialog::backdrop{background:#20212488;backdrop-filter:blur(3px)}
+.dialog-head{display:flex;justify-content:space-between;gap:20px;margin-bottom:15px}
+.dialog-head h2{font-size:1.5rem}
+.dialog-head .eyebrow{font-size:0.8125rem}
+.dialog-head .icon-button{flex-shrink:0}
+dialog>p{font-size:0.88rem;color:var(--muted)}
+.notice{padding:14px 18px;border-radius:9px;background:var(--pale);border-left:4px solid var(--green);font-size:0.85rem;color:var(--ink);margin:15px 0}
+.notice.error{background:var(--danger-bg);border-color:var(--ul-red);color:var(--ink)}
+.notice.success{background:var(--pale);border-color:var(--green);color:var(--ink)}
+.export-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:20px 0 25px}
+.export-option{border:1px solid var(--border-input);border-radius:10px;padding:18px;text-align:left;background:var(--white);color:var(--ink)}
+.export-option:hover{background:var(--pale)}
+.export-option strong{display:block;font-size:1rem}
+.export-option span{display:block;font-size:0.82rem;margin-top:7px}
+.export-option small{display:block;font-size:0.8125rem;color:var(--muted);margin-top:5px}
+#confirm-dialog{max-width:460px}
+#guide-content h3{margin-top:25px}
+#guide-content p,#guide-content li{font-size:0.88rem}
+#guide-content li{margin-bottom:8px}
+.color-row{display:flex;gap:8px;align-items:center}
+.color-row input[type=text]{font-family:ui-monospace,monospace;font-size:0.8125rem;min-width:0}
+.palette-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.swatch{min-width:0;height:34px;border:1px solid var(--border-input);border-radius:5px;padding:0;position:relative;box-shadow:inset 0 0 0 2px var(--white)}
+.swatch::after{content:'';position:absolute;inset:3px;border-radius:3px;background:var(--swatch)}
+.palette-source{font-size:0.8125rem;color:var(--muted);margin:10px 0 0}
+.suggestion-card{border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px;font-size:0.8125rem;display:flex;align-items:center;gap:10px}
+.suggestion-dot{width:28px;height:28px;flex:0 0 28px;border:1px solid var(--border-input);background:var(--swatch);border-radius:6px}
+.suggestion-card button{margin-left:auto}
+.content-list{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.content-list button{font-size:0.8125rem;text-align:left;padding:9px;border:1px solid var(--line);border-radius:5px;background:var(--white);color:var(--ink);min-height:40px}
+.content-list button.active{background:var(--pale);border-color:var(--green)}
+.content-editor label{margin:13px 0;font-size:0.8125rem}
+.content-editor textarea{font-size:0.8125rem}
+.content-editor .row button{font-size:0.8125rem}
+.teacher-columns .card{margin-bottom:20px}
+.teacher-columns p{font-size:0.88rem}
+.teacher-columns label{margin:14px 0}
+.table-scroll{overflow:auto;max-width:100%}
+.rubric-table{border-collapse:collapse;width:100%;font-size:0.82rem;min-width:680px}
+.rubric-table th,.rubric-table td{padding:12px;text-align:left;vertical-align:top;border:1px solid var(--line)}
+.rubric-table thead{background:var(--pale)}
+#review-output{margin-top:20px}
+#review-output .review-meta{background:var(--pale);padding:15px;border-radius:8px;font-size:0.82rem}
+#review-output details{padding:12px 0;border-bottom:1px solid var(--line);font-size:0.82rem}
+#review-output .two-cols{gap:12px}
+.issue-mini{padding:9px;border-bottom:1px solid var(--line)}
+.invalid{border-color:var(--ul-red)!important;background:var(--danger-bg)!important}
+.font-warning{font-size:0.8125rem;color:var(--amber);margin-top:10px}
+.hint-item{font-size:0.84rem;padding:12px 16px;background:var(--pale);border-radius:8px;margin:10px 0}
+.no-scroll{overflow:hidden}
+
+@media(min-width:1500px){.workspace{grid-template-columns:300px minmax(400px,1fr) 330px;gap:22px}
+.panel-head{padding:22px}
+.results-list{max-height:720px}
+}
+
+@media(max-width:1190px){.workspace{grid-template-columns:260px minmax(300px,1fr);gap:16px}
+.results-panel{grid-column:1/-1}
+.results-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:460px}
+.result-item{margin:0}
+.results-intro{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.results-intro #audit-state{grid-column:1/-1}
+.count-grid{max-width:420px}
+.privacy-tag{display:none}
+.intro-actions{flex-direction:column}
+.result-filters{padding-bottom:16px}
+}
+
+@media(max-width:800px){.app-header{padding:16px 20px;flex-wrap:wrap}
+.brand{flex:1}
+.main-nav{gap:0}
+.nav-button{padding:9px 10px;font-size:0.8125rem}
+main#main{padding:25px 20px}
+.intro{align-items:flex-start}
+.intro-actions{display:none}
+.setup-fields{grid-template-columns:1fr 1fr}
+.setup-note{grid-column:1/-1}
+.mode-grid{gap:8px}
+.mode-card{padding:12px;align-items:flex-start}
+.mode-card.selected{padding:11px}
+.mode-icon{display:none}
+.mode-card strong{font-size:0.8125rem}
+.mode-card small{font-size:0.8125rem}
+.mode-check{display:none!important}
+.workspace{grid-template-columns:240px minmax(0,1fr)}
+.preview-canvas{padding:14px 9px}
+.preview-toolbar{flex-direction:column;align-items:stretch}
+.preview-toolbar button{width:100%}
+.manual-grid{grid-template-columns:1fr}
+.results-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.export-banner{padding:24px;align-items:flex-start}
+.export-banner h2{font-size:1.22rem}
+.app-footer{flex-wrap:wrap}
+.two-cols.teacher-columns{grid-template-columns:1fr}
+}
+
+@media(max-width:600px){.app-header{padding:14px 16px;gap:15px}
+.brand-name{font-size:0.94rem}
+.brand-mark{width:40px;height:40px;font-size:1.3125rem}
+.main-nav{width:100%;justify-content:space-between;border-top:1px solid var(--line);padding-top:9px}
+.nav-button{flex:1}
+.brand-sub{font-size:0.5625rem}
+main#main{padding:23px 14px}
+.intro{margin-bottom:20px}
+.intro h1{font-size:1.8rem}
+.intro p{font-size:0.84rem}
+.workflow{gap:6px;justify-content:space-between}
+.workflow a,.workflow button{font-size:0.8125rem;flex-direction:column;gap:4px;white-space:normal;text-align:center}
+.workflow-line{margin-bottom:18px}
+.card{padding:18px 15px}
+.section-title{gap:10px;flex-wrap:wrap}
+.mode-grid{grid-template-columns:1fr}
+.mode-card,.mode-card.selected{padding:13px}
+.mode-icon{display:flex;width:32px;height:32px;font-size:1.25rem}
+.mode-check{display:block!important;visibility:hidden}
+.selected .mode-check{visibility:visible}
+.mode-card small{font-size:0.8125rem}
+.setup-fields{grid-template-columns:1fr;gap:14px}
+.setup-note{padding-left:12px}
+.workspace{display:flex;flex-direction:column;gap:18px}
+.workspace>.panel{width:100%}
+.settings-tabs button{font-size:0.84rem;padding:13px}
+.settings-panel #settings-content{display:block}
+.preview-toolbar{flex-direction:row;align-items:end}
+.preview-toolbar button{width:auto}
+.preview-canvas{padding:14px 8px}
+.preview-canvas.narrow{padding:14px 0}
+#lesson-frame{height:900px;border-left:0;border-right:0}
+.results-intro{display:block}
+.results-list{display:block;max-height:600px}
+.result-item{margin-bottom:12px}
+.results-panel .button{margin:12px 0}
+.two-cols{grid-template-columns:1fr;gap:0}
+.reflection-card{grid-template-columns:32px 1fr;gap:10px}
+.reflection-number{width:30px;height:30px;line-height:30px}
+.reflection-card .two-cols{gap:0}
+.export-banner{flex-direction:column;padding:23px}
+.export-banner .button{width:100%}
+.app-footer{padding:22px 18px;display:block}
+.app-footer p{margin:12px 0}
+.export-grid{grid-template-columns:1fr}
+dialog{padding:22px 18px;max-height:94vh}
+.dialog-head h2{font-size:1.3rem}
+.palette-grid{grid-template-columns:repeat(5,1fr)}
+.tiny-badge{white-space:normal}
+.manual-item .badge{display:block;width:max-content;max-width:100%}
+.toast{font-size:0.8125rem;padding:12px 16px}
+}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+@media(forced-colors:active){button,.button,.mode-card,.badge,.swatch,.brand-mark,.tiny-badge{border:1px solid ButtonText}
+.selected,.active,[aria-selected=true]{outline:2px solid Highlight}
+.mode-check{forced-color-adjust:none}
+input[type=color],.swatch::after,.suggestion-dot{forced-color-adjust:none}
+}
+
+@media print{.app-header,.setup,.workflow,.settings-panel,.app-footer,.intro-actions,.toast,.export-banner{display:none}
+main#main{padding:0}
+.workspace{display:block}
+.card,.panel{break-inside:avoid;box-shadow:none}
+.results-list{max-height:none;overflow:visible}
+}
+
+/* Keep the actual iframe viewport at 320 CSS px (exclude the decorative border). */
+.preview-canvas.narrow #lesson-frame{border:0;outline:1px solid var(--line)}
+
+
+/* v1.1.0 — CGP UL and accessible, independent application preferences. */
+html { scroll-behavior:auto; scroll-padding-block:1rem; }
+body { font-family:var(--ui-font); line-height:1.6; }
+body, main, section, article, aside, header, footer, nav, div, fieldset, label { min-width:0; }
+body * { overflow-wrap:anywhere; }
+button, input, select, textarea { font-family:inherit; letter-spacing:inherit; word-spacing:inherit; }
+button, .button, summary, .nav-button, .chip, .text-button, .settings-tabs button { min-height:44px; height:auto; white-space:normal; }
+button { flex-shrink:1; }
+input, select, textarea { font-size:max(.875rem,1em); line-height:1.6; min-width:0; }
+input[type=checkbox], input[type=radio] { min-width:1.25rem; min-height:1.25rem; width:1.25rem; height:1.25rem; flex:0 0 1.25rem; }
+input[type=color] { min-width:2.75rem; min-height:2.75rem; flex:0 0 2.75rem; }
+input[type=range] { min-height:2.75rem; }
+input[type=range]::-webkit-slider-runnable-track { background:var(--pale); border:1px solid var(--border-input); border-radius:1rem; }
+input[type=range]::-moz-range-track { background:var(--pale); border:1px solid var(--border-input); }
+button:disabled { opacity:1; color:var(--muted); background:var(--paper); border-color:var(--border-input); cursor:not-allowed; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline:3px solid var(--focus); outline-offset:3px; box-shadow:0 0 0 3px var(--focus-halo); scroll-margin:1rem;
+}
+.sr-only { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip-path:inset(50%)!important; white-space:nowrap!important; border:0!important; }
+.skip-link { top:0; left:1rem; transform:translateY(-200%); max-width:calc(100% - 2rem); background:var(--white); }
+.skip-link:focus { top:1rem; transform:none; }
+.app-header { border-top:5px solid var(--ul-red); flex-wrap:wrap; }
+.brand { flex:1 1 16rem; }
+.brand-mark { width:3rem; height:3rem; flex:0 0 3rem; border-radius:.7rem; background:var(--ul-red); color:#FFFFFF; letter-spacing:-.08em; }
+.brand-mark>span { background:var(--green); color:var(--on-primary); width:1.4rem; height:1.4rem; min-width:1.4rem; font-size:.8125rem; line-height:1.2; }
+.brand-sub { font-size:.8125rem; letter-spacing:.1em; }
+.main-nav { flex-wrap:wrap; justify-content:center; }
+.nav-button { border:2px solid transparent; }
+.nav-button.active { border-color:var(--green); text-decoration:underline; text-underline-offset:.3em; }
+.header-tools { display:flex; flex-direction:column; align-items:flex-end; gap:.25rem; }
+.accessibility-trigger { background:var(--white); color:var(--green); border:2px solid var(--green); font-size:.9375rem; }
+.accessibility-trigger>span { font-weight:800; }
+.privacy-tag { font-size:.8125rem; }
+.intro { flex-wrap:wrap; }
+.intro>div:first-child { flex:1 1 26rem; }
+.intro-actions { display:flex!important; flex-direction:row; flex-wrap:wrap; flex:0 1 auto; }
+.intro-actions .button { flex:1 1 auto; }
+.intro h1 { max-width:28ch; letter-spacing:-.025em; }
+.workflow { flex-wrap:wrap; max-width:none; gap:.6rem; }
+.workflow a, .workflow button { min-height:44px; white-space:normal; font-size:.875rem; }
+.workflow a>span, .workflow button>span { height:auto; min-height:1.8rem; min-width:1.8rem; padding:.2rem; }
+.workflow-line { min-width:.5rem; max-width:4rem; }
+.section-title, .panel-head { flex-wrap:wrap; }
+.panel { overflow:visible; }
+.settings-tabs { flex-wrap:wrap; gap:.15rem; padding:0 .7rem; }
+.settings-tabs button { flex:1 1 3.2rem; font-size:.875rem; }
+.card, .panel { background:var(--white); }
+.mode-card { border-color:var(--border-input); }
+.mode-card strong { font-size:.9375rem; }
+.mode-card.selected { border-color:var(--green); }
+.mode-card.selected .mode-icon { background:var(--green); color:var(--on-primary); }
+.mode-check { font-size:1rem; }
+.mode-icon { min-width:2.4rem; min-height:2.4rem; height:auto; }
+.range-row { flex-wrap:wrap; }
+.range-row input[type=number] { width:5.7em; font-size:1rem; min-height:44px; }
+.range-row input[type=range] { flex:1 1 4rem; width:auto; }
+.control-title { flex-wrap:wrap; }
+.control-title .unit { font-size:.8125rem; }
+.checkbox-row { min-height:44px; align-items:flex-start; padding-block:.45rem; gap:.6rem; }
+.checkbox-row input { margin-top:.3em; }
+.checkbox-row span { flex:1; }
+.icon-button { width:auto; height:auto; min-width:2.75rem; min-height:2.75rem; padding:.2rem .55rem; border-color:var(--border-input); line-height:1.5; }
+.font-specimen small, .font-compare span { font-family:var(--ui-font); font-size:.8125rem; }
+.preview-toolbar { flex-wrap:wrap; gap:.6rem; }
+.preview-toolbar label { flex:1 1 100%; }
+.preview-toolbar button { flex:1 1 auto; min-height:44px; width:auto; font-size:.875rem; }
+.preview-toolbar button[aria-pressed=true] { border:2px solid var(--green); background:var(--green); color:var(--on-primary); }
+.preview-access-note { padding:.75rem 1rem; margin:0; background:var(--pale); color:var(--ink); font-size:.875rem; }
+.preview-canvas { background:var(--paper); }
+.preview-canvas.narrow { justify-content:flex-start; }
+.preview-canvas.narrow #lesson-frame { margin-inline:auto; }
+.view-description, .preview-diagnostic { font-size:.875rem; }
+.count-grid { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:none; }
+.count-grid .fail-count { border-bottom:3px solid var(--ul-red); }
+.count-grid .manual-count { border-bottom:3px dashed var(--border-input); }
+.count-grid>div:first-child { border-bottom:3px solid var(--green); }
+.count-grid strong { font-size:1.4rem; }
+.count-grid span { font-size:.8125rem; }
+.results-list { display:block; max-height:none!important; overflow:visible; }
+.result-item { margin-bottom:.75rem; }
+.badge { font-size:.8125rem; border:1px solid var(--border-input); }
+.badge.fail { border-inline-start:4px solid var(--ul-red); }
+.badge.pass { border-inline-start:4px solid var(--green); }
+.result-item summary, .manual-item summary { font-size:.9375rem; }
+.result-item summary .badge { width:fit-content; }
+.manual-item .badge { display:block; width:fit-content; margin:.5rem 0 0; }
+.manual-item label, .reflection-card label { font-size:.9375rem; }
+.reflection-number { height:auto; min-height:2.3rem; width:auto; min-width:2rem; line-height:1.6; padding:.3rem; }
+.reflection-card { grid-template-columns:2.5rem minmax(0,1fr); }
+.export-banner { border-inline-start:6px solid var(--ul-red); flex-wrap:wrap; }
+.export-banner .cream { background:var(--white); color:var(--green); border:2px solid var(--white); white-space:normal; }
+.export-banner p, .export-banner .eyebrow { color:var(--on-primary); }
+.app-footer { flex-wrap:wrap; font-size:.875rem; }
+.row { flex-wrap:wrap; }
+.two-cols, .manual-grid, .mode-grid, .setup-fields, .export-grid { min-width:0; }
+.two-cols { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.suggestion-card { flex-wrap:wrap; }
+.palette-grid { grid-template-columns:repeat(auto-fit,minmax(44px,1fr)); }
+.swatch { height:auto; min-height:44px; min-width:44px; }
+.notification { position:static; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; padding:1rem; margin:1rem 3.2%; border:2px solid var(--green); background:var(--pale); color:var(--ink); border-radius:.5rem; }
+.notification.error { border-color:var(--ul-red); background:var(--danger-bg); }
+#toast { margin:0; flex:1 1 20rem; }
+.notification .text-button { padding:.4rem; }
+.notice.error, .invalid, [aria-invalid=true] { color:var(--ink); border-color:var(--ul-red)!important; }
+dialog { width:calc(100% - 2rem); max-width:52rem; max-height:calc(100dvh - 2rem); height:auto; padding:1.5rem; background:var(--white); color:var(--ink); border:2px solid var(--border-input); overflow:auto; }
+dialog .dialog-head { flex-wrap:nowrap; align-items:start; }
+dialog .dialog-head>div { flex:1; }
+dialog .dialog-head .icon-button { min-width:2.75rem; flex-shrink:0; }
+dialog>p, #guide-content p, #guide-content li { font-size:.9375rem; }
+.dialog-status:not(:empty), .dialog-error:not(:empty) { margin-top:1rem; padding:.75rem; border:1px solid var(--border-input); background:var(--pale); color:var(--ink); }
+.dialog-error:not(:empty) { border-inline-start:4px solid var(--ul-red); }
+.dialog-status:empty, .dialog-error:empty { margin:0; padding:0; }
+#confirm-dialog { max-width:30rem; }
+#accessibility-dialog { max-width:58rem; }
+.accessibility-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.accessibility-grid fieldset { border:1px solid var(--border-input); padding:1rem; border-radius:.6rem; }
+.accessibility-grid legend { padding:0 .4rem; font-size:1rem; }
+.accessibility-grid label { font-size:.9375rem; margin-block:.3rem .6rem; }
+.accessibility-grid .control-hint { font-size:.875rem; }
+.zoom-controls { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; }
+.zoom-controls select { width:auto; flex:1 1 5em; }
+.zoom-controls button { flex:0 0 auto; min-width:2.75rem; font-size:1rem; }
+.accessibility-example { padding:1rem; background:var(--pale); border:1px solid var(--border-input); border-radius:.6rem; margin:1rem 0; }
+.accessibility-example p { margin-bottom:0; }
+.accessibility-example h3 { font-size:1rem; }
+#accessibility-storage { margin:1rem 0; }
+
+/* Select layout by the usable width in text units (updated on resize/zoom).
+   No horizontal hiding or clipping is used to conceal overflowing controls. */
+html[data-ui-layout="wide"] .workspace { display:grid; grid-template-columns:17.5rem minmax(20rem,1fr) 19rem; gap:1.25rem; }
+html[data-ui-layout="wide"] .results-panel { grid-column:auto; }
+html[data-ui-layout="medium"] .workspace { display:grid; grid-template-columns:17.5rem minmax(0,1fr); gap:1rem; }
+html[data-ui-layout="medium"] .results-panel { grid-column:1/-1; }
+html[data-ui-layout="compact"] .workspace { display:flex; flex-direction:column; gap:1rem; }
+html[data-ui-layout="compact"] .workspace>.panel { width:100%; }
+html[data-ui-layout="compact"] .two-cols, html[data-ui-layout="compact"] .manual-grid, html[data-ui-layout="compact"] .setup-fields, html[data-ui-layout="compact"] .mode-grid, html[data-ui-layout="compact"] .export-grid, html[data-ui-layout="compact"] .accessibility-grid { grid-template-columns:minmax(0,1fr); }
+html[data-ui-layout="compact"] .setup-note { grid-column:auto; }
+html[data-ui-layout="compact"] .mode-icon { display:flex; }
+html[data-ui-layout="compact"] .mode-card, html[data-ui-layout="compact"] .mode-card.selected { padding:.85rem; }
+html[data-ui-layout="compact"] .mode-check { display:block!important; visibility:hidden; }
+html[data-ui-layout="compact"] .mode-card.selected .mode-check { visibility:visible; }
+html[data-ui-layout="compact"] .results-intro { display:block; }
+html[data-ui-layout="compact"] .section-title { flex-direction:column; }
+html[data-ui-layout="compact"] .intro h1 { font-size:1.9rem; }
+html[data-ui-layout="compact"] .reflection-card { grid-template-columns:minmax(0,1fr); }
+html[data-ui-layout="compact"] .reflection-number { display:none; }
+html[data-ui-layout="compact"] .workflow-line { display:none; }
+html[data-ui-layout="compact"] .workflow { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+html[data-ui-layout="compact"] .workflow a, html[data-ui-layout="compact"] .workflow button { flex-direction:row; text-align:left; padding:.35rem; }
+html[data-ui-layout="compact"] .header-tools { align-items:stretch; flex:1 1 9rem; }
+html[data-ui-layout="compact"] .main-nav { flex:1 1 100%; order:3; width:100%; }
+html[data-ui-layout="compact"] .main-nav .nav-button { flex:1 1 7rem; font-size:.875rem; }
+html[data-ui-layout="compact"] .intro-actions { width:100%; }
+html[data-ui-layout="compact"] .intro-actions .button { flex:1 1 12rem; }
+
+/* User preferences act on the shell, not on the assessed lesson iframe. */
+html[data-ui-lines="custom"] body *:not(iframe):not(svg):not(path) { line-height:var(--ui-line)!important; }
+html[data-ui-spacing="true"] body *:not(iframe):not(svg):not(path) { line-height:max(1.5,var(--ui-line))!important; letter-spacing:.12em!important; word-spacing:.16em!important; }
+html[data-ui-spacing="true"] body p { margin-bottom:2em!important; }
+html[data-ui-spacing="true"] .brand-mark, html[data-ui-spacing="true"] .brand-mark>span { letter-spacing:0!important; }
+html[data-ui-motion="reduce"] *, html[data-ui-motion="reduce"] *::before, html[data-ui-motion="reduce"] *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+html[data-ui-contrast="high-light"] { --ink:#000000;--muted:#000000;--green:#000000;--green-dark:#000000;--pale:#FFFFFF;--paper:#FFFFFF;--white:#FFFFFF;--line:#000000;--border-input:#000000;--gold:#FFFFFF;--red:#000000;--amber:#000000;--on-primary:#FFFFFF;--danger-bg:#FFFFFF;--danger-ink:#000000;--focus:#000000;--focus-halo:#FFFFFF;--ul-red:#000000;--shadow:none;color-scheme:light; }
+html[data-ui-contrast="high-dark"] { --ink:#FFFFFF;--muted:#FFFFFF;--green:#FFFFFF;--green-dark:#FFFFFF;--pale:#000000;--paper:#000000;--white:#000000;--line:#FFFFFF;--border-input:#FFFFFF;--gold:#000000;--red:#FFFFFF;--amber:#FFFFFF;--on-primary:#000000;--danger-bg:#000000;--danger-ink:#FFFFFF;--focus:#FFFFFF;--focus-halo:#000000;--ul-red:#FFFFFF;--shadow:none;color-scheme:dark; }
+html[data-ui-contrast="high-dark"] .brand-mark { color:#000000; }
+html[data-ui-contrast="high-light"] .brand-mark { color:#FFFFFF; }
+html[data-ui-contrast^="high-"] .primary, html[data-ui-contrast^="high-"] .chip.active { border-color:var(--green); }
+html[data-ui-contrast^="high-"] .mode-card.selected { outline:1px solid var(--green); }
+@media(max-width:380px) {
+  main#main { padding-inline:.625rem; }
+  .app-header { padding-inline:.75rem; }
+  .card { padding:1rem .75rem; }
+  .brand { flex-basis:100%; }
+  .header-tools { width:100%; }
+  .preview-toolbar { flex-direction:column; align-items:stretch; }
+  .preview-toolbar button { width:100%; }
+  .count-grid { gap:.25rem; margin-inline:.5rem; }
+  dialog { width:calc(100% - 1rem); max-width:calc(100% - 1rem); padding:.75rem; max-height:calc(100dvh - 1rem); }
+  .accessibility-grid fieldset { padding:.5rem; }
+  .zoom-controls select { flex-basis:100%; order:-1; }
+  .preview-canvas { padding:.5rem; }
+}
+@media(forced-colors:active) {
+  :root { --ink:CanvasText;--muted:CanvasText;--green:LinkText;--green-dark:LinkText;--pale:Canvas;--paper:Canvas;--white:Canvas;--line:CanvasText;--border-input:ButtonText;--on-primary:HighlightText;--focus:Highlight;--focus-halo:Canvas;--ul-red:CanvasText; }
+  button, .button, .mode-card, .badge, .brand-mark, .tiny-badge, input, select, textarea, dialog { border:2px solid ButtonText; }
+  .primary, .chip.active, .mode-card.selected .mode-icon { background:Highlight; color:HighlightText; }
+  .mode-check { forced-color-adjust:auto; }
+  .brand-mark>span { background:Canvas; color:CanvasText; }
+  a { color:LinkText; }
+  :focus-visible { outline:3px solid Highlight!important; box-shadow:none!important; }
+  .swatch::after, input[type=color], .suggestion-dot { forced-color-adjust:none; }
+}
+@media print {
+  .notification, .header-tools, .sr-only, dialog { display:none!important; }
+  html { font-size:100%!important; }
+  body { background:white!important; color:black!important; }
+}
+
+</style>
+  
+  
+  
+  
+  
+</head>
+<body>
+<a class="skip-link" href="#main">Preskoči na glavno vsebino</a>
+<a class="skip-link student-skip" href="#preview-section">Preskoči na predogled</a>
+<a class="skip-link student-skip" href="#manual-section">Preskoči na ročna preverjanja</a>
+<header class="app-header">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">Aa<span>✓</span></span><div><span class="brand-name">Dostopno e-gradivo</span><span class="brand-sub">UČNI LABORATORIJ</span></div></div>
+  <nav class="main-nav" aria-label="Glavna navigacija">
+    <button type="button" id="nav-student" class="nav-button active" aria-current="page">Učilnica</button>
+    <button type="button" id="nav-teacher" class="nav-button">Za izvajalca</button>
+    <button type="button" id="open-guide" class="nav-button">Vodič in viri</button>
+  </nav>
+  <div class="header-tools"><button type="button" id="open-accessibility" class="button accessibility-trigger" aria-haspopup="dialog" aria-controls="accessibility-dialog"><span aria-hidden="true">Aa</span> Dostopnost</button><span class="privacy-tag">Brez prijave · lokalno delo</span></div>
+</header>
+<div id="notification" class="notification" hidden><p id="toast"></p><button type="button" id="dismiss-notification" class="text-button">Zapri obvestilo</button></div>
+<p id="app-status" class="sr-only" role="status" aria-atomic="true"></p>
+<p id="app-error" class="sr-only" role="alert" aria-atomic="true"></p>
+<noscript><p class="notice error">Za uporabo aplikacije omogoči JavaScript. Aplikacija izvaja izračune v tvojem brskalniku.</p></noscript>
+<main id="main" tabindex="-1">
+<div id="student-view">
+  <section class="intro" aria-labelledby="app-title">
+    <div><p class="eyebrow">OBLIKUJ ZA RAZLIČNE UČENCE</p><h1 id="app-title" tabindex="-1">Dobra izbira. Dostopnejše gradivo.</h1><p>Razišči oblikovanje, preveri posledice in pojasni svoje odločitve.</p></div>
+    <div class="intro-actions"><button type="button" id="import-project" class="button secondary">Odpri projekt / nalogo</button><button type="button" id="save-project" class="button secondary">Shrani projekt</button></div>
+  </section>
+  <nav class="workflow" aria-label="Koraki dela">
+    <a href="#workspace"><span>01</span> Oblikuj</a><span class="workflow-line" aria-hidden="true"></span>
+    <a href="#results-section"><span>02</span> Preveri</a><span class="workflow-line" aria-hidden="true"></span>
+    <a href="#reflections-section"><span>03</span> Utemelji</a><span class="workflow-line" aria-hidden="true"></span>
+    <button type="button" id="step-export"><span>04</span> Izvozi rezultate</button>
+  </nav>
+  <section class="setup card" aria-labelledby="setup-title">
+    <div class="section-title"><h2 id="setup-title">Kako boš delal/-a?</h2><span class="tiny-badge">WCAG 2.2 · cilj AA</span></div>
+    <div class="mode-grid" role="group" aria-label="Način dela">
+      <button type="button" class="mode-card selected" data-mode="explore" aria-pressed="true"><span class="mode-icon" aria-hidden="true">Aa</span><span><strong>Raziskuj</strong><small>Spreminjaj in primerjaj učinke.</small></span><span class="mode-check" aria-hidden="true">✓</span></button>
+      <button type="button" class="mode-card" data-mode="fix" aria-pressed="false"><span class="mode-icon" aria-hidden="true">↗</span><span><strong>Odpravi težave</strong><small>Prepoznaj, popravi in utemelji.</small></span><span class="mode-check" aria-hidden="true">✓</span></button>
+      <button type="button" class="mode-card" data-mode="custom" aria-pressed="false"><span class="mode-icon" aria-hidden="true">＋</span><span><strong>Oblikuj svoje gradivo</strong><small>Dodaj lastne učne vsebine.</small></span><span class="mode-check" aria-hidden="true">✓</span></button>
+    </div>
+    <div class="setup-fields"><label>Učni primer<select id="template-select"><option value="passwords">Varna gesla</option><option value="water">Kroženje vode</option><option value="data">Podatki našega razreda</option></select></label><label>Scenarij uporabnika<select id="scenario-select"></select></label><div class="setup-note"><strong>Ne iščemo ene »prave« pisave.</strong><span>Ločuj zahtevo, priporočilo in presojo glede na učenca.</span></div></div>
+    <div id="task-brief" class="task-brief" hidden></div>
+    <div id="precheck-panel" hidden>
+      <div class="two-cols"><label>Začetna presoja: katere težave opaziš?<textarea id="precheck" rows="3" placeholder="Najprej preglej gradivo brez samodejnih namigov."></textarea></label><label>Tri prednostne izboljšave<textarea id="priorities" rows="3" placeholder="Zapiši, kaj boš najprej izboljšal/-a in zakaj."></textarea></label></div>
+      <div class="row wrap"><button type="button" id="show-hint" class="button secondary small">Odpri naslednji namig</button><span id="hint-count" class="muted small-text"></span><button type="button" id="transfer-task" class="text-button">Nov primer brez namigov</button></div><div id="hints-output"></div>
+    </div>
+  </section>
+  <div class="workspace" id="workspace" tabindex="-1">
+    <section class="panel settings-panel" aria-labelledby="settings-title">
+      <div class="panel-head"><h2 id="settings-title">Nastavitve</h2><button type="button" id="undo" class="icon-button" title="Razveljavi zadnjo spremembo" disabled aria-label="Razveljavi zadnjo spremembo">↶</button></div>
+      <label class="target-label">Oblikuj element<select id="element-select"><option value="all">Celotno gradivo</option></select></label>
+      <div class="settings-tabs" role="tablist" aria-label="Skupine nastavitev">
+        <button role="tab" aria-selected="true" aria-controls="settings-content" id="tab-type" data-tab="type" tabindex="0">Pisava</button>
+        <button role="tab" aria-selected="false" aria-controls="settings-content" id="tab-space" data-tab="space" tabindex="-1">Razmiki</button>
+        <button role="tab" aria-selected="false" aria-controls="settings-content" id="tab-color" data-tab="color" tabindex="-1">Barve</button>
+        <button role="tab" aria-selected="false" aria-controls="settings-content" id="tab-content" data-tab="content" tabindex="-1">Vsebina</button>
+      </div>
+      <div id="settings-content" role="tabpanel" aria-labelledby="tab-type"></div>
+      <div class="panel-bottom"><button type="button" id="clear-overrides" class="text-button" hidden>Odstrani prilagoditve elementa</button><button type="button" id="reset-settings" class="text-button">Ponastavi na začetno stanje</button></div>
+    </section>
+    <section class="panel preview-panel" id="preview-section" tabindex="-1" aria-labelledby="preview-title">
+      <div class="panel-head"><div><h2 id="preview-title">Tvoje e-gradivo</h2><p class="muted small-text">Spremembe so vidne takoj.</p></div><span class="live-label"><span aria-hidden="true">●</span> V ŽIVO</span></div>
+      <div class="preview-toolbar"><label>Preizkus prikaza<select id="view-mode"><option value="normal">Običajni prikaz</option><option value="spacing">Razmiki po 1.4.12</option><option value="zoom">Besedilo 200 %</option><option value="narrow">Ozki prikaz · 320 px</option><option value="neutral">Brez barvnih oznak</option><option value="structure">Strukturni pregled</option><option value="accessible">Dostopna učna alternativa</option></select></label><button type="button" id="readable-preview" class="button secondary small" aria-pressed="false">Berljiv prikaz</button><button type="button" id="toggle-before" class="button secondary small" aria-pressed="false">Pokaži prej</button></div>
+      <p class="preview-access-note">Nastavitve <strong>Dostopnost</strong> prilagodijo vmesnik. <strong>Berljiv prikaz</strong> omogoči branje učnega primera brez spreminjanja tvojega izdelka.</p>
+      <div id="view-description" class="view-description">Izberi element s klikom na besedilo ali s seznamom v nastavitvah.</div>
+      <div class="preview-canvas" id="preview-canvas"><iframe id="lesson-frame" title="Živi predogled učnega gradiva; lahko vsebuje namenske ovire" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+      <div class="preview-footer"><span id="preview-diagnostic" class="small-text muted">Predogled ni samodejno potrdilo o dostopnosti.</span><button type="button" id="open-lesson" class="text-button">Odpri v novem zavihku ↗</button></div>
+      <details class="description-details"><summary>Dostopen besedilni opis nastavitev in vsebine</summary><div id="text-description"></div></details>
+    </section>
+    <section class="panel results-panel" id="results-section" tabindex="-1" aria-labelledby="results-title">
+      <div class="panel-head"><h2 id="results-title">Preverjanje</h2><span class="tiny-badge">A / AA</span></div>
+      <div class="results-intro"><p>Preveri konkretne izbire.<br>Ni skupnega odstotka dostopnosti.</p><button type="button" id="run-check" class="button primary wide">Preveri trenutno gradivo</button><p id="audit-state" class="small-text muted">Samodejni izračuni se sproti osvežujejo.</p></div>
+      <div id="result-counts" class="count-grid"></div>
+      <div class="result-filters" role="group" aria-label="Filtriranje rezultatov"><button type="button" data-filter="issues" class="chip active" aria-pressed="true">Za pregled</button><button type="button" data-filter="all" class="chip" aria-pressed="false">Vsa A/AA</button><button type="button" data-filter="aaa" class="chip" aria-pressed="false">Dodatno AAA</button></div>
+      <div id="results-list" class="results-list"></div>
+      <details class="recommendation-box"><summary>Priporočila za berljivost</summary><div id="recommendations"></div><p class="small-text"><a href="https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html" target="_blank" rel="noopener noreferrer">Več o 1.4.8 (AAA)</a></p></details>
+      <p class="scope-note">Preverjen je učni podnabor, ne celotna skladnost z WCAG. Preverjanje gradiva ni pregled dostopnosti same aplikacije.</p>
+    </section>
+  </div>
+  <section class="card manual-section" id="manual-section" tabindex="-1" aria-labelledby="manual-title">
+    <div class="section-title"><div><p class="eyebrow">PREIZKUSI, NE LE POGLEJ</p><h2 id="manual-title">Ročna preverjanja</h2><p class="muted">Odpri preizkus, preglej celotno gradivo in zapiši dokaz. Sprememba gradiva razveljavi prejšnjo presojo.</p></div><span id="manual-progress" class="tiny-badge"></span></div>
+    <div id="manual-list" class="manual-grid"></div>
+  </section>
+  <section class="card" id="reflections-section" tabindex="-1" aria-labelledby="reflections-title">
+    <div class="section-title"><div><p class="eyebrow">OD IZBIRE DO RAZUMEVANJA</p><h2 id="reflections-title">Utemelji tri odločitve</h2><p class="muted">Kaj si spremenil/-a, komu to pomaga in kako si učinek preveril/-a?</p></div><span id="reflection-progress" class="tiny-badge">0 / 3 utemeljitve</span></div>
+    <div id="reflections-list"></div>
+  </section>
+  <section class="export-banner" aria-labelledby="export-title"><div><p class="eyebrow">TVOJ UČNI PORTFOLIO</p><h2 id="export-title">Shrani rezultat in svojo pot do njega.</h2><p>Poročilo vsebuje preverjanja, primerjavo prej–potem, utemeljitve in omejitve.</p></div><button type="button" class="button cream" id="open-export">Izvozi rezultate ↗</button></section>
+</div>
+<section id="teacher-view" hidden aria-labelledby="teacher-title">
+ <div class="intro"><div><p class="eyebrow">PODPORA IZVAJANJU PREDMETA</p><h1 id="teacher-title">Naloge, dokazi in povratna informacija.</h1><p>Nalogo deli kot datoteko. Izvoz študenta odpri tukaj ali ga zberi v Moodlu.</p></div></div>
+ <p class="notice">Ta različica nima strežnika, uporabniških računov ali centralne evidence. Oddaja poteka z datoteko. Ročne ugotovitve so zapisi študenta, ne neodvisen dokaz. Ne objavljaj študentskih izdelkov v javnem repozitoriju.</p>
+ <div class="two-cols teacher-columns">
+  <section class="card" aria-labelledby="task-title"><p class="eyebrow">01 / PRIPRAVI</p><h2 id="task-title">Ustvari učno nalogo</h2><p>Najprej v Učilnici pripravi vsebino in začetno oblikovanje. Tukaj dodaj navodila in izvozi nalogo JSON za študente. Podatki študenta, njegove presoje in utemeljitve se ne prenesejo.</p><form id="task-form"><label>Naslov naloge<input id="teacher-task-title" required maxlength="160" value="Izboljšaj dostopnost e-učnega gradiva"></label><label>Navodila<textarea id="teacher-task-instructions" rows="5" required>Najprej samostojno prepoznaj težave in izberi tri prednostne izboljšave. Nato popravi gradivo, opravi ročne preizkuse ter utemelji tri odločitve. Oddaj poročilo HTML in rezultate JSON.</textarea></label><label>Namig 1<textarea id="teacher-hint-1" rows="2">Primerjaj barvo besedila in njegovega neposrednega ozadja.</textarea></label><label>Namig 2<textarea id="teacher-hint-2" rows="2">Preizkusi povečanje besedila in spremembo razmikov.</textarea></label><label>Namig 3<textarea id="teacher-hint-3" rows="2">Preveri strukturne naslove in pomen barvnih oznak.</textarea></label><button type="submit" class="button primary">Izvozi nalogo JSON</button></form></section>
+  <section class="card" aria-labelledby="review-title"><p class="eyebrow">02 / PREGLEJ</p><h2 id="review-title">Preglej študentski izvoz</h2><p>Uvozi datoteko <strong>rezultati.json</strong>. Samodejni del se ponovno izračuna iz priloženega projekta. Ocenjevanje ne spreminja študentovega izvirnega izvoza.</p><button type="button" id="import-report" class="button secondary">Odpri rezultate študenta</button><div id="review-output"><p class="empty-state">Še ni odprtega poročila.</p></div></section>
+ </div>
+ <section class="card"><h2>Predlagana rubrika: 12 točk</h2><div class="table-scroll" role="region" aria-label="Ocenjevalna rubrika" tabindex="0"><table class="rubric-table"><thead><tr><th scope="col">Področje</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row">Prepoznavanje težav</th><td>Ni ustreznih ugotovitev.</td><td>Posamezna težava brez prioritete.</td><td>Večina ključnih težav.</td><td>Ključne težave in utemeljene prioritete.</td></tr><tr><th scope="row">Ustreznost rešitev</th><td>Ovire ostajajo.</td><td>Delna odprava.</td><td>Ustrezne rešitve z manjšo vrzeljo.</td><td>Ustrezne, preverjene rešitve brez novih opaženih ovir.</td></tr><tr><th scope="row">Preverjanje</th><td>Ni dokazov.</td><td>Le samodejni izračuni.</td><td>Samodejno in delno ročno preverjanje.</td><td>Sistematično preverjanje z jasnimi dokazi in omejitvami.</td></tr><tr><th scope="row">Utemeljitev</th><td>Ni pojasnil.</td><td>Splošna ali netočna pojasnila.</td><td>Večinoma ustrezna razlaga.</td><td>Jasno ločevanje zahtev, priporočil in kontekstualnih odločitev.</td></tr></tbody></table></div><p class="muted">Rubrika je didaktični predlog, ne del WCAG in ne standardiziran merski instrument.</p></section>
+</section>
+</main>
+<footer class="app-footer"><div><strong>Dostopno e-gradivo</strong><span>Različica 1.1.0 · slovenski učni laboratorij</span></div><p>Podatki ostanejo v tem brskalniku, dokler jih ne izvoziš. Lokalno shranjevanje ni varnostna kopija.</p><button type="button" id="clear-local" class="text-button">Izbriši lokalne podatke</button><span id="save-status" class="small-text"></span></footer>
+
+<input type="file" id="project-file" accept=".json,application/json" hidden>
+<input type="file" id="report-file" accept=".json,application/json" hidden>
+<input type="file" id="image-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+<input type="file" id="palette-file" accept=".json,application/json" hidden>
+<dialog id="export-dialog" aria-labelledby="export-dialog-title"><div class="dialog-head"><div><p class="eyebrow">IZVOZ IZDELKA</p><h2 id="export-dialog-title">Rezultat, ki ga lahko oddaš.</h2></div><button type="button" class="icon-button" data-close="export-dialog" aria-label="Zapri izvoz">×</button></div><p>V izvozu ostanejo vidne tudi težave in nepreverjena področja. Izvoz ni certifikat dostopnosti.</p><label>Ime ali šifra študenta (neobvezno)<input id="student-name" maxlength="160" autocomplete="off" placeholder="Npr. Študent 07"></label><p id="export-readiness" class="notice"></p><div class="export-grid"><button type="button" class="export-option" data-export="html"><strong>Poročilo HTML</strong><span>Oblikovano poročilo za branje in oddajo.</span><small>Odpre se brez aplikacije.</small></button><button type="button" class="export-option" data-export="print"><strong>Tisk / PDF</strong><span>Odpri poročilo in uporabi tiskanje.</span><small>Dostopnost PDF ni samodejno preverjena.</small></button><button type="button" class="export-option" data-export="json"><strong>Rezultati JSON</strong><span>Dokazi in projekt za pregled izvajalca.</span><small>Primerno za ponovno preverjanje.</small></button><button type="button" class="export-option" data-export="csv"><strong>Preglednica CSV</strong><span>Rezultati, spremembe in utemeljitve.</span><small>UTF-8 · podpičje · združljivo z Excelom.</small></button></div><h3>Gradivo in nadaljevanje dela</h3><div class="row wrap"><button type="button" id="export-lesson" class="button secondary">Izvozi e-gradivo HTML</button><button type="button" id="export-project-modal" class="button secondary">Shrani projekt JSON</button></div><p class="small-text muted">E-gradivo ohrani tvoje nastavitve, tudi morebitne napake. Pred objavo ga preveri v dejanskem ciljnem okolju. HTML lahko v Moodlu oddaš kot datoteko; vdelan prikaz je odvisen od nastavitev Moodla.</p><p class="dialog-status" role="status" aria-atomic="true"></p><p class="dialog-error" role="alert" aria-atomic="true"></p></dialog>
+<dialog id="guide-dialog" aria-labelledby="guide-title"><div class="dialog-head"><div><p class="eyebrow">UPORABA IN MEJE</p><h2 id="guide-title">Kako uporabljati laboratorij</h2></div><button type="button" class="icon-button" data-close="guide-dialog" aria-label="Zapri vodič">×</button></div><div id="guide-content"></div><p class="dialog-status" role="status" aria-atomic="true"></p><p class="dialog-error" role="alert" aria-atomic="true"></p></dialog>
+<dialog id="confirm-dialog" aria-labelledby="confirm-title"><h2 id="confirm-title">Potrdi spremembo</h2><p id="confirm-message"></p><div class="row wrap"><button type="button" id="confirm-cancel" class="button secondary">Prekliči</button><button type="button" id="confirm-ok" class="button primary">Nadaljuj</button></div><p class="dialog-status" role="status" aria-atomic="true"></p><p class="dialog-error" role="alert" aria-atomic="true"></p></dialog>
+
+<dialog id="accessibility-dialog" aria-labelledby="accessibility-title" aria-describedby="accessibility-intro">
+  <div class="dialog-head"><div><p class="eyebrow">OSEBNE NASTAVITVE VMESNIKA</p><h2 id="accessibility-title">Dostopnost aplikacije</h2></div><button type="button" class="icon-button" data-close="accessibility-dialog" aria-label="Zapri nastavitve dostopnosti">×</button></div>
+  <p id="accessibility-intro">Prilagodi vmesnik sebi. Nastavitve veljajo za Učilnico, razdelek Za izvajalca, vodič in vsa pogovorna okna. Ne spreminjajo študentovega gradiva, ocen ali izvoznih podatkov.</p>
+  <div class="accessibility-grid">
+    <fieldset><legend>Velikost besedila</legend><label for="ui-scale">Povečava vmesnika</label><div class="zoom-controls"><button type="button" id="ui-scale-down" class="button secondary" aria-label="Zmanjšaj povečavo vmesnika">A−</button><select id="ui-scale"><option value="100">100 %</option><option value="112">112 %</option><option value="125">125 %</option><option value="150">150 %</option><option value="175">175 %</option><option value="200">200 %</option></select><button type="button" id="ui-scale-up" class="button secondary" aria-label="Povečaj besedilo vmesnika">A+</button></div><p class="control-hint">Deluje tudi povečava brskalnika: Ctrl in + / −; na Macu Command in + / −. Aplikacija ne omejuje povečave ali povečave z dotikom.</p></fieldset>
+    <fieldset><legend>Pisava in vrstice</legend><label for="ui-font">Pisava vmesnika<select id="ui-font"><option value="system">Sistemska pisava</option><option value="arial">Arial</option><option value="verdana">Verdana</option><option value="tahoma">Tahoma</option><option value="georgia">Georgia</option></select></label><label for="ui-line">Razmik med vrsticami<select id="ui-line"><option value="default">Privzeti razmiki</option><option value="1.6">1,6-kratnik</option><option value="1.8">1,8-kratnik</option><option value="2">2-kratnik</option><option value="2.4">2,4-kratnik</option></select></label><p class="control-hint">Pisave se uporabijo, če so nameščene na napravi; sicer brskalnik uporabi nadomestno pisavo. Vzorci pisav ostanejo učni primeri.</p></fieldset>
+    <fieldset><legend>Barve in kontrast</legend><label for="ui-contrast">Kontrast vmesnika<select id="ui-contrast"><option value="standard">CGP UL · rdeča in temnomodra</option><option value="high-light">Visoki kontrast · črno na belem</option><option value="high-dark">Visoki kontrast · belo na črnem</option></select></label><p class="control-hint">Visokokontrastna načina dajeta prednost berljivosti pred barvno identiteto. Podprte so tudi vsiljene sistemske barve.</p></fieldset>
+    <fieldset><legend>Dodatne prilagoditve</legend><label class="checkbox-row"><input type="checkbox" id="ui-spacing"><span>Večji razmiki med črkami, besedami in odstavki</span></label><p class="control-hint">Črke 0,12 em, besede 0,16 em, odstavki 2 em in višina vrstice najmanj 1,5.</p><label class="checkbox-row"><input type="checkbox" id="ui-motion"><span>Zmanjšaj animacije in premikanje</span></label><p class="control-hint">Sistemska nastavitev za manj gibanja se upošteva tudi brez te kljukice.</p></fieldset>
+  </div>
+  <div class="accessibility-example"><h3>Primer besedila vmesnika</h3><p id="ui-sample">Dostopno gradivo ohrani vsebino tudi pri večjih črkah in razmikih. Č, š in ž so del slovenskega besedila.</p></div>
+  <p id="accessibility-storage" class="control-hint">Nastavitve se shranijo samo v tem brskalniku. Ponastavitev ne izbriše učnega projekta.</p>
+  <div class="row wrap"><button type="button" id="reset-accessibility" class="button secondary">Ponastavi dostopnost</button><button type="button" id="close-accessibility" class="button primary" data-close="accessibility-dialog">Uporabi in zapri</button></div>
+  <p class="dialog-status" role="status" aria-atomic="true"></p><p class="dialog-error" role="alert" aria-atomic="true"></p>
+</dialog>
+
+<script>
+/* Dostopno e-gradivo — deterministic, framework-independent rules and safe data model. */
+(function (root) {
+  'use strict';
+  const VERSION = '1.1.0';
+  const RULESET = 'WCAG 2.2 • učni podnabor • 2026-09-10';
+  const URL_BASE = 'https://www.w3.org/WAI/WCAG22/Understanding/';
+  const SOURCES = {
+    '1.4.3': URL_BASE + 'contrast-minimum.html', '1.4.6': URL_BASE + 'contrast-enhanced.html',
+    '1.4.11': URL_BASE + 'non-text-contrast.html', '1.4.1': URL_BASE + 'use-of-color.html',
+    '1.4.4': URL_BASE + 'resize-text.html', '1.4.10': URL_BASE + 'reflow.html',
+    '1.4.12': URL_BASE + 'text-spacing.html', '1.3.1': URL_BASE + 'info-and-relationships.html',
+    '1.1.1': URL_BASE + 'non-text-content.html', '2.1.1': URL_BASE + 'keyboard.html',
+    '1.4.8': URL_BASE + 'visual-presentation.html'
+  };
+  const FONTS = {
+    system: { name: 'Sistemska pisava', css: 'system-ui, -apple-system, "Segoe UI", sans-serif' },
+    arial: { name: 'Arial', css: 'Arial, Helvetica, sans-serif' },
+    verdana: { name: 'Verdana', css: 'Verdana, Geneva, sans-serif' },
+    georgia: { name: 'Georgia', css: 'Georgia, "Times New Roman", serif' },
+    trebuchet: { name: 'Trebuchet MS', css: '"Trebuchet MS", Arial, sans-serif' },
+    times: { name: 'Times New Roman', css: '"Times New Roman", Times, serif' },
+    courier: { name: 'Courier New', css: '"Courier New", Courier, monospace' }
+  };
+  const DEFAULTS = {
+    font: 'system', size: 18, h1Size: 30, h2Size: 23, weight: 400, italic: false, uppercase: false,
+    line: 1.6, paragraph: 1, letter: 0, word: 0, width: 64, align: 'left',
+    text: '#202124', background: '#FFFFFF', heading: '#0033A0', link: '#0033A0',
+    panel: '#EEF2FA', panelText: '#202124', button: '#0033A0', buttonText: '#FFFFFF',
+    indicator: '#0033A0', underline: true, labels: true, headingTags: true, fixedBox: false, boxHeight: 96
+  };
+  const BAD = { ...DEFAULTS, size: 14, h1Size: 26, h2Size: 21, line: 1.1, paragraph: .25,
+    letter: -.02, width: 88, align: 'justify', text: '#999999', heading: '#9D819A', link: '#9A879C',
+    panel: '#F3F3F3', panelText: '#888888', button: '#E1E9E2', buttonText: '#929292',
+    indicator: '#ADC3AF', underline: false, labels: false, headingTags: false, fixedBox: true, boxHeight: 86 };
+  const SCENARIOS = {
+    general: 'Raznolika skupina učencev', zoom: 'Učenec bere s povečanim prikazom',
+    colors: 'Učenec težko razlikuje barvne oznake', keyboard: 'Učenec uporablja tipkovnico ali bralnik zaslona',
+    mobile: 'Učenec bere na ozkem zaslonu'
+  };
+  const TYPES = { h1: 'Glavni naslov (H1)', h2: 'Naslov razdelka (H2)', h3: 'Podnaslov (H3)',
+    p: 'Odstavek', callout: 'Navodilo v polju', link: 'Povezava', quiz: 'Učno vprašanje',
+    list: 'Seznam', table: 'Tabela', image: 'Slika' };
+  const TEMPLATES = {
+    passwords: { title: 'Varna gesla', subject: 'Digitalna pismenost · osnovna šola', blocks: [
+      { id: 'title', type: 'h1', text: 'Majhna sprememba. Varnejše geslo.' },
+      { id: 'intro', type: 'p', text: 'Spletne račune varujemo z dolgimi in unikatnimi gesli. V tej učni dejavnosti primerjaj izmišljene primere in pojasni svojo odločitev. Nikoli ne zapisuj svojega pravega gesla.' },
+      { id: 'heading', type: 'h2', text: 'Razmisli, preden izbereš' },
+      { id: 'body', type: 'p', text: 'Dobro geslo ni tesno povezano s podatki, ki jih drugi zlahka izvedo o tebi. Za različne račune uporabimo različna gesla. Pomembnih informacij ne označujemo samo z barvo, ampak jih tudi jasno poimenujemo.' },
+      { id: 'instruction', type: 'callout', text: 'Tvoja naloga: izmisli si dva primera gesel, ki ju ne boš nikoli uporabljal. Primerjaj njuno dolžino in predvidljivost. Svojo izbiro pojasni sošolcu in zapiši, kako bi račun dodatno zaščitil.' },
+      { id: 'resource', type: 'link', text: 'Preberi več o spletni varnosti na portalu Safe.si', url: 'https://safe.si/' },
+      { id: 'question', type: 'quiz', text: 'Katera odločitev je primernejša?', answers: ['Za vsak račun uporabim drugo dolgo geslo.', 'Isto kratko geslo uporabim povsod.'], correct: 0 }
+    ] },
+    water: { title: 'Kroženje vode', subject: 'Naravoslovje · osnovna šola', blocks: [
+      { id: 'title', type: 'h1', text: 'Voda je na poti' },
+      { id: 'intro', type: 'p', text: 'Voda v naravi kroži. Opazuj lužo po dežju in razmisli, kam izgine voda, ko posije sonce. Svoja opažanja zapiši z besedami in ne samo z barvnimi oznakami.' },
+      { id: 'heading', type: 'h2', text: 'Od luže do oblaka' },
+      { id: 'body', type: 'p', text: 'Pri izhlapevanju tekoča voda prehaja v vodno paro. Ko se vodna para ohlaja, lahko nastanejo drobne kapljice. Iz oblakov se voda vrača na površje s padavinami.' },
+      { id: 'instruction', type: 'callout', text: 'Tvoja naloga: poimenuj izhlapevanje, kondenzacijo in padavine. Za vsakega od teh procesov zapiši en primer iz vsakdanjega življenja. Razloži povezavo med primeri in razmisli, kako bi jo predstavil sošolcu, ki ne vidi tvoje risbe.' },
+      { id: 'resource', type: 'link', text: 'Odpri učna gradiva na portalu iUčbeniki', url: 'https://eucbeniki.sio.si/' },
+      { id: 'question', type: 'quiz', text: 'Kako imenujemo prehod iz tekoče vode v vodno paro?', answers: ['Izhlapevanje.', 'Zmrzovanje.'], correct: 0 }
+    ] },
+    data: { title: 'Podatki našega razreda', subject: 'Podatki in analiza · 7. razred', blocks: [
+      { id: 'title', type: 'h1', text: 'Kaj nam povedo podatki?' },
+      { id: 'intro', type: 'p', text: 'Razred je zbral izmišljene podatke o načinih prihoda v šolo. Pred sklepanjem preverimo, kaj pomenijo naslovi stolpcev in na koga se podatki nanašajo.' },
+      { id: 'heading', type: 'h2', text: 'Najprej uredi, nato primerjaj' },
+      { id: 'body', type: 'p', text: 'Za vsako kategorijo preštejemo odgovore. Vsota odgovorov mora ustrezati številu sodelujočih. Iz preglednice lahko razberemo razlike, ne moremo pa brez dodatnih podatkov pojasniti vseh razlogov zanje.' },
+      { id: 'instruction', type: 'callout', text: 'Tvoja naloga: preveri vsoto odgovorov. Nato zapiši en sklep, ki ga podatki podpirajo, in eno vprašanje, na katero iz teh podatkov ne moreš odgovoriti. Za morebiten graf dodaj poimenovanja, da podatki ne bodo predstavljeni samo z barvo.' },
+      { id: 'table', type: 'table', text: 'Način prihoda | Število odgovorov\nPeš | 8\nKolo | 5\nAvtobus | 11', caption: 'Izmišljeni podatki o prihodu 24 učencev v šolo', headerRow: true },
+      { id: 'question', type: 'quiz', text: 'Kateri način prihoda je v preglednici najpogostejši?', answers: ['Avtobus.', 'Kolo.'], correct: 0 }
+    ] }
+  };
+  const MANUAL = [
+    { id: 'spacing', sc: '1.4.12', level: 'AA', name: 'Prilagoditev razmikov', test: 'spacing',
+      help: 'Vključi preizkus razmikov. Preglej vse besedilo, gumbe in navodila: nič ne sme izginiti ali postati neuporabno. Preizkus nastavi samo višino vrstice na 1,5, razmik za odstavkom na 2 em, med črkami na 0,12 em in med besedami na 0,16 em. Začetne nastavitve niso obvezne vrednosti WCAG.' },
+    { id: 'resize', sc: '1.4.4', level: 'AA', name: 'Povečanje besedila na 200 %', test: 'zoom',
+      help: 'Najprej uporabi učni preizkus 200 %. Za končno ročno presojo odpri gradivo v novem zavihku in preizkusi tudi dejansko povečanje brskalnika (Ctrl + + oziroma Cmd + +). Preveri vsebino in delovanje. Učni preklop ni dokaz skladnosti.' },
+    { id: 'reflow', sc: '1.4.10', level: 'AA', name: 'Ozki prikaz: 320 CSS px', test: 'narrow',
+      help: 'Odpri ozki prikaz. Pri običajnem navpičnem branju preveri, da ni izgube vsebine in ni potrebnega pomikanja v obe smeri. Tabele in druge vsebine, ki zahtevajo dve dimenziji, imajo izjeme; pregledati jih je treba ločeno. Širina velja za prikazni okvir, ne za samo besedilo.' },
+    { id: 'color', sc: '1.4.1', level: 'A', name: 'Pomen je razumljiv brez barve', test: 'neutral',
+      help: 'Preizkusi vprašanje in njegove odzive. Poišči besedilne oznake pravilnosti, poimenovanja in druge vidne znake. Nevtralni prikaz odstrani barve; ni simulacija vida konkretne osebe. Posebej preglej povezave, slike in tabele.' },
+    { id: 'structure', sc: '1.3.1', level: 'A', name: 'Naslovi in smiselna struktura', test: 'structure',
+      help: 'Preveri seznam strukturnih vlog, vrstni red naslovov in razumljivost brez vizualnega oblikovanja. Veliko ali krepko besedilo samo po sebi še ni naslov. Samodejno preverjanje ne presodi kakovosti hierarhije.' },
+    { id: 'keyboard', sc: '2.1.1', level: 'A', name: 'Tipkovnica in vidni fokus', test: 'normal',
+      help: 'S tipko Tab pojdi do povezave in odgovorov, s puščicami spremeni izbrani odgovor, s preslednico oziroma Enter aktiviraj kontrolnik. Preveri logično zaporedje, vidni fokus in izhod iz predogleda. Delovanje preveri tudi v izvoženem gradivu.' },
+    { id: 'alt', sc: '1.1.1', level: 'A', name: 'Pomen slik in alternative', test: 'accessible',
+      help: 'Pri vključenih slikah preveri, ali alternativno besedilo posreduje namen slike v tej učni nalogi. Dekorativnost mora biti utemeljena. Prisotnost atributa alt ne pomeni, da je alternativa vsebinsko ustrezna.', applies: 'image' },
+    { id: 'table', sc: '1.3.1', level: 'A', name: 'Razumljivost tabele', test: 'normal',
+      help: 'Preveri naslov tabele, stolpčne glave, povezavo med celicami in pomen podatkov. Predloga podpira preprosto pravokotno tabelo z eno vrstico stolpčnih glav, ne kompleksnih združenih celic.', applies: 'table' }
+  ];
+  const LABELS = { font: 'Pisava', size: 'Osnovna velikost (px)', h1Size: 'Velikost H1 (px)', h2Size: 'Velikost H2 (px)', weight: 'Krepkost', italic: 'Ležeče', uppercase: 'Velike črke', line: 'Višina vrstice', paragraph: 'Razmik za odstavkom (em)', letter: 'Med črkami (em)', word: 'Med besedami (em)', width: 'Širina stolpca (ch)', align: 'Poravnava', text: 'Besedilo', background: 'Ozadje', heading: 'Naslovi', link: 'Povezave', panel: 'Ozadje polja', panelText: 'Besedilo polja', button: 'Ozadje gumba', buttonText: 'Besedilo gumba', indicator: 'Obroba izbirnika', underline: 'Podčrtane povezave', labels: 'Besedilni odziv', headingTags: 'Strukturni naslovi', fixedBox: 'Omejena višina polja', boxHeight: 'Višina polja (px)', fg: 'Barva besedila', bg: 'Barva ozadja' };
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const escapeHTML = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function hex(value) {
+    if (typeof value !== 'string') throw new Error('Barva mora biti zapisana kot HEX.');
+    let s = value.trim();
+    if (/^#[a-f\d]{3}$/i.test(s)) s = '#' + [...s.slice(1)].map(x => x + x).join('');
+    if (!/^#[a-f\d]{6}$/i.test(s)) throw new Error('Uporabi barvo #RRGGBB, npr. #215847.');
+    return s.toUpperCase();
+  }
+  function luminance(color) {
+    const h = hex(color).slice(1);
+    const v = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+    return .2126 * v[0] + .7152 * v[1] + .0722 * v[2];
+  }
+  function contrast(a, b) { const x = luminance(a), y = luminance(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+  // WCAG uses 18pt / 14pt bold. At 96 CSS px per inch: 24px / 56/3px; never round before comparison.
+  const largeText = (px, weight) => px >= 24 || (px >= 56 / 3 && weight >= 700);
+  const threshold = (px, weight, aaa = false) => aaa ? (largeText(px, weight) ? 4.5 : 7) : (largeText(px, weight) ? 3 : 4.5);
+  const fmt = n => Number(n).toLocaleString('sl-SI', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+  function ratioLabel(n, target) { return (n < target && Number(n.toFixed(2)) >= target ? n.toFixed(5).replace('.', ',') : fmt(n)) + ' : 1'; }
+  function safeURL(v) {
+    try { const u = new URL(String(v)); return ['https:', 'http:'].includes(u.protocol) ? u.href : ''; } catch { return ''; }
+  }
+  function blockStyle(s, b) {
+    const g = s.settings;
+    const isHeading = /^h[123]$/.test(b.type), isPanel = b.type === 'callout';
+    return { font: g.font, size: b.type === 'h1' ? g.h1Size : b.type === 'h2' ? g.h2Size : b.type === 'h3' ? g.h2Size * .92 : g.size,
+      weight: isHeading ? 700 : g.weight, italic: g.italic, uppercase: g.uppercase, line: g.line, paragraph: g.paragraph,
+      letter: g.letter, word: g.word, align: g.align,
+      fg: isHeading ? g.heading : isPanel ? g.panelText : b.type === 'link' ? g.link : g.text,
+      bg: isPanel ? g.panel : g.background, ...(s.overrides[b.id] || {}) };
+  }
+  function createState(template = 'passwords', mode = 'explore') {
+    const t = TEMPLATES[template] || TEMPLATES.passwords;
+    const s = { schemaVersion: 1, appVersion: VERSION, template, mode, scenario: 'general', title: t.title,
+      subject: t.subject, settings: clone(mode === 'fix' ? BAD : DEFAULTS), overrides: {}, blocks: clone(t.blocks),
+      student: '', revision: 0, manual: {}, reflections: [{ change: '', why: '', kind: 'requirement', evidence: '' }, { change: '', why: '', kind: 'recommendation', evidence: '' }, { change: '', why: '', kind: 'context', evidence: '' }],
+      precheck: '', priorities: '', task: null, history: [], checkedRevision: -1, checkedAt: null,
+      baseline: null, createdAt: new Date().toISOString(), hintsShown: 0 };
+    s.baseline = { settings: clone(s.settings), overrides: {}, blocks: clone(s.blocks) }; return s;
+  }
+  function check(id, sc, level, title, status, detail, suggestion = '', extra = {}) {
+    return { id, sc, level, title, status, detail, suggestion, source: SOURCES[sc] || '', method: 'automatic', ...extra };
+  }
+  function evaluate(s) {
+    const out = [];
+    for (const b of s.blocks) {
+      if (b.type === 'image' && !b.caption) continue;
+      const v = blockStyle(s, b), ratio = contrast(v.fg, v.bg);
+      const name = TYPES[b.type] + ': ' + (b.type === 'image' ? b.caption : b.text).slice(0, 48);
+      for (const aaa of [false, true]) {
+        const target = threshold(v.size, v.weight, aaa);
+        out.push(check(`${b.id}-${aaa ? 'aaa' : 'aa'}`, aaa ? '1.4.6' : '1.4.3', aaa ? 'AAA' : 'AA', name,
+          ratio >= target ? 'pass' : 'fail', `${v.fg} na ${v.bg}: ${ratioLabel(ratio, target)}; prag ${target.toLocaleString('sl-SI')} : 1. ${v.size.toLocaleString('sl-SI')} px, krepkost ${v.weight}. ${largeText(v.size, v.weight) ? 'Veliko besedilo po merilu.' : 'Običajno besedilo po merilu.'}`,
+          ratio >= target ? '' : 'Primerjaj drugačno barvo besedila in ozadja. Spremembo potrdi samostojno; besedila ne povečuj samo zato, da bi obšel zahtevnejši prag.',
+          { blockId: b.id, ratio, threshold: target, foreground: v.fg, background: v.bg }));
+      }
+    }
+    for (const b of s.blocks.filter(x => x.type === 'quiz')) {
+      const v = blockStyle(s, b), ratio = contrast(s.settings.buttonText, s.settings.button);
+      for (const aaa of [false, true]) {
+        const target = threshold(v.size, 700, aaa);
+        out.push(check(`${b.id}-button-${aaa ? 'aaa' : 'aa'}`, aaa ? '1.4.6' : '1.4.3', aaa ? 'AAA' : 'AA', 'Besedilo gumba za odgovor', ratio >= target ? 'pass' : 'fail',
+          `${s.settings.buttonText} na ${s.settings.button}: ${ratioLabel(ratio, target)}; prag ${target.toLocaleString('sl-SI')} : 1.`, 'Spremeni barvo besedila gumba ali njegovo ozadje.', { ratio, threshold: target, blockId: b.id }));
+      }
+      const r = contrast(s.settings.indicator, v.bg);
+      out.push(check(`${b.id}-indicator`, '1.4.11', 'AA', 'Potrebna obroba izbirnika odgovora', r >= 3 ? 'pass' : 'fail',
+        `${s.settings.indicator} na ${v.bg}: ${ratioLabel(r, 3)}; prag 3 : 1. Preverjen je izbirnik predloge, ne vsi grafični elementi ali stanja.`, 'Izberi temnejšo ali svetlejšo obrobo izbirnika.', { ratio: r, threshold: 3, blockId: b.id }));
+      out.push(check(`${b.id}-labels`, '1.4.1', 'A', 'Vidna besedilna oznaka pravilnosti', s.settings.labels ? 'pass' : 'fail',
+        s.settings.labels ? 'Predloga doda vidni odziv »Pravilno« ali »Poskusi znova«. Drugo vsebino preglej ročno.' : 'Pravilnost odgovora je v tej predlogi posredovana samo z barvo odzivnega polja.', 'Vključi besedilni odziv ob barvi.'));
+    }
+    if (s.blocks.some(b => /^h[123]$/.test(b.type))) out.push(check('headings', '1.3.1', 'A', 'Strukturne oznake naslovov v predlogi', s.settings.headingTags ? 'pass' : 'fail',
+      s.settings.headingTags ? 'Elementi, označeni kot naslovi, so izpisani kot H1–H3. Smiselnost hierarhije zahteva ročni pregled.' : 'Naslovi so izpisani kot oblikovani odstavki, brez ustrezne strukturne vloge.', 'Vključi strukturne naslove.'));
+    for (const m of MANUAL.filter(m => !m.applies || s.blocks.some(b => b.type === m.applies))) {
+      const r = s.manual[m.id]; const current = r && r.revision === s.revision;
+      let status = current && ['pass', 'fail'].includes(r.status) ? r.status : r ? 'stale' : 'manual';
+      out.push(check('manual-' + m.id, m.sc, m.level, m.name, status,
+        current && r.status !== 'pending' ? r.note : r ? 'Prejšnja ročna presoja po spremembi gradiva ni več aktualna. ' + (r.note || '') : 'Potreben je ročni preizkus in zapis ugotovitve.',
+        m.help, { method: 'manual', evidence: r || null }));
+    }
+    out.push(check('coverage', '', '', 'Celotna skladnost z WCAG', 'unverified', 'Preverjen je učni podnabor. Vsa merila WCAG, kompleksne slike, večpredstavnost, kompleksne tabele in zunanje povezane strani niso celovito preverjene.', '', { method: 'scope' }));
+    return out;
+  }
+  function recommendations(s) {
+    const a = []; const g = s.settings;
+    if (g.size < 18) a.push('Osnovno besedilo je manjše od priporočene začetne nastavitve aplikacije (18 px). Preizkusi berljivost; 18 px ni univerzalni minimum WCAG.');
+    if (g.line < 1.5) a.push('Primerjaj trenutni razmik s približno 1,5–1,6. Začetni razmik sam po sebi ni presoja merila 1.4.12.');
+    if (g.align === 'justify') a.push('Primerjaj obojestransko in levo poravnavo. Možnost prikaza brez obojestranske poravnave je del 1.4.8 na ravni AAA, ne samostojna zahteva AA.');
+    if (g.width > 80) a.push('Besedilni stolpec je širok. Nastavitev v ch ni natančno štetje znakov; primerjaj krajše vrstice.');
+    const fonts = new Set(s.blocks.map(b => blockStyle(s, b).font));
+    if (fonts.size > 2) a.push('V gradivu uporabljaš več kot dve pisavi. Preveri, ali raznolikost pomaga ali ovira hierarhijo.');
+    if (g.uppercase) a.push('Celotno besedilo je prikazano z velikimi črkami. Primerjaj z običajnim zapisom.');
+    if (s.blocks.filter(b => b.type === 'h1').length !== 1) a.push('Za to kratko učno stran priporočamo en glavni naslov H1. To opozorilo ni avtomatska ugotovitev kršitve WCAG.');
+    if (!g.underline) a.push('Podčrtavanje je jasen vidni znak povezave. Nepodčrtana povezava ni nujno kršitev: preglej kontekst, razlikovanje in fokus; aplikacija jo zato usmeri v ročni pregled.');
+    if (!a.length) a.push('Izhodiščna priporočila ne kažejo posebnih opozoril. Ustreznost za izbrano vsebino in učence še vedno utemelji in preizkusi.');
+    return a;
+  }
+  function suggestions(fg, bg, target, palette = []) {
+    const result = []; const add = (hexValue, name) => { const c = hex(hexValue); if (contrast(c, bg) >= target && !result.some(x => x.color === c)) result.push({ color: c, name, ratio: contrast(c, bg) }); };
+    palette.forEach(c => add(c.hex, c.name));
+    const original = hex(fg).slice(1); const rgb = [0,2,4].map(i => parseInt(original.slice(i,i+2),16));
+    for (const endpoint of [0,255]) for (let i=1;i<=100;i++) {
+      const c = '#' + rgb.map(v => Math.round(v + (endpoint-v)*i/100).toString(16).padStart(2,'0')).join('');
+      if (contrast(c,bg)>=target) { add(c, endpoint===0 ? 'Temnejši predlog' : 'Svetlejši predlog'); break; }
+    }
+    add('#000000','Črna'); add('#FFFFFF','Bela'); return result.slice(0,8);
+  }
+  const NUMBERS = {size:[10,72],h1Size:[12,96],h2Size:[12,80],weight:[400,700],line:[.9,3],paragraph:[0,4],letter:[-.05,.3],word:[0,.5],width:[25,100],boxHeight:[40,300]};
+  const COLORS = ['text','background','heading','link','panel','panelText','button','buttonText','indicator','fg','bg'];
+  const BOOLS = ['italic','uppercase','underline','labels','headingTags','fixedBox'];
+  function cleanSettings(input, partial = false) {
+    if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('Nastavitve niso veljaven objekt.');
+    const o = partial ? {} : clone(DEFAULTS);
+    for (const [k,v] of Object.entries(input)) {
+      if (COLORS.includes(k)) o[k] = hex(v);
+      else if (Object.hasOwn(NUMBERS,k)) { const [min,max] = NUMBERS[k]; if (!Number.isFinite(v) || v<min || v>max) throw new Error('Neveljavna številčna nastavitev: '+k); o[k]=v; }
+      else if (BOOLS.includes(k)) { if (typeof v!=='boolean') throw new Error('Neveljavna logična nastavitev: '+k); o[k]=v; }
+      else if (k==='font') { if (!Object.hasOwn(FONTS,v)) throw new Error('Neznana pisava.'); o[k]=v; }
+      else if (k==='align') { if (!['left','center','right','justify'].includes(v)) throw new Error('Neveljavna poravnava.'); o[k]=v; }
+    }
+    return o;
+  }
+  function string(v, max=5000) { return typeof v==='string' ? v.slice(0,max) : ''; }
+  function cleanBlocks(input) {
+    if (!Array.isArray(input) || !input.length || input.length>40) throw new Error('Projekt mora vsebovati od 1 do 40 elementov.');
+    const ids = new Set();
+    return input.map((b,i) => {
+      if (!b || !Object.hasOwn(TYPES,b.type)) throw new Error('Neznana vrsta elementa.');
+      let id = string(b.id,50); if (!/^[a-zA-Z][a-zA-Z\d_-]*$/.test(id) || ids.has(id) || ['constructor','prototype','__proto__'].includes(id)) id='block-'+i;
+      while(ids.has(id)) id+='x'; ids.add(id);
+      const out = {id,type:b.type,text:string(b.text,8000)};
+      if (b.type==='link') { out.url=safeURL(b.url); if (!out.url) throw new Error('Povezava mora uporabljati http ali https.'); }
+      if (b.type==='quiz') { if (!Array.isArray(b.answers) || b.answers.length<2 || b.answers.length>5) throw new Error('Vprašanje potrebuje 2–5 odgovorov.'); out.answers=b.answers.map(x=>string(x,1000)); out.correct=Number.isInteger(b.correct)&&b.correct>=0&&b.correct<out.answers.length?b.correct:0; }
+      if (['table','image'].includes(b.type)) out.caption=string(b.caption,1000);
+      if (b.type==='table') out.headerRow=b.headerRow!==false;
+      if (b.type==='image') { out.alt=string(b.alt,2000); out.decorative=b.decorative===true; out.imageData=string(b.imageData,2200000); if(out.imageData && !/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(out.imageData)) throw new Error('Slika mora biti lokalna rastrska slika PNG, JPEG, WebP ali GIF.'); }
+      return out;
+    });
+  }
+  function validateProject(raw) {
+    const p=raw?.kind==='dostopno-e-gradivo/project'?raw.project:raw;
+    if (!p || p.schemaVersion!==1) throw new Error('Nepodprta različica projekta.');
+    const out=createState(Object.hasOwn(TEMPLATES,p.template)?p.template:'passwords',['explore','fix','custom'].includes(p.mode)?p.mode:'explore');
+    out.title=string(p.title,160)||'Moje e-gradivo'; out.subject=string(p.subject,180); out.student=string(p.student,160);
+    out.scenario=Object.hasOwn(SCENARIOS,p.scenario)?p.scenario:'general'; out.settings=cleanSettings(p.settings); out.blocks=cleanBlocks(p.blocks);
+    out.overrides={}; for (const b of out.blocks) { if (p.overrides && Object.hasOwn(p.overrides,b.id)) out.overrides[b.id]=cleanSettings(p.overrides[b.id],true); }
+    out.revision=Number.isSafeInteger(p.revision)&&p.revision>=0?p.revision:0;
+    out.manual={}; for(const m of MANUAL) if(p.manual&&Object.hasOwn(p.manual,m.id)) { const v=p.manual[m.id]; if(v&&typeof v==='object') out.manual[m.id]={status:['pass','fail','pending'].includes(v.status)?v.status:'pending',note:string(v.note,5000),revision:Number.isSafeInteger(v.revision)?v.revision:-1,checkedAt:string(v.checkedAt,80)}; }
+    out.reflections=Array.from({length:3},(_,i)=>{const r=p.reflections?.[i]||{};return{change:string(r.change),why:string(r.why),kind:['requirement','recommendation','context'].includes(r.kind)?r.kind:'context',evidence:string(r.evidence)};});
+    out.precheck=string(p.precheck); out.priorities=string(p.priorities); out.hintsShown=Math.min(3,Math.max(0,Number(p.hintsShown)||0));
+    if(p.task&&typeof p.task==='object')out.task={title:string(p.task.title,160),instructions:string(p.task.instructions,8000),hints:Array.isArray(p.task.hints)?p.task.hints.slice(0,3).map(x=>string(x,2000)):[]};
+    if(p.baseline) { try {out.baseline={settings:cleanSettings(p.baseline.settings),overrides:{},blocks:cleanBlocks(p.baseline.blocks)}; for(const b of out.baseline.blocks) if(p.baseline.overrides&&Object.hasOwn(p.baseline.overrides,b.id))out.baseline.overrides[b.id]=cleanSettings(p.baseline.overrides[b.id],true);}catch {throw new Error('Začetni posnetek projekta ni veljaven.');} }
+    out.createdAt=string(p.createdAt,80)||out.createdAt;
+    out.checkedRevision=Number.isSafeInteger(p.checkedRevision)?p.checkedRevision:-1;out.checkedAt=string(p.checkedAt,80)||null;
+    out.history=Array.isArray(p.history)?p.history.slice(-200).map(x=>({at:string(x.at,80),text:string(x.text,500)})):[];
+    return out;
+  }
+  function invalidate(s, text) { s.revision++; s.checkedRevision=-1; s.history.push({at:new Date().toISOString(),text});s.history=s.history.slice(-200); }
+  function diff(s) {
+    const base=s.baseline; const out=[]; if(!base)return out;
+    for(const k of Object.keys(DEFAULTS))if(s.settings[k]!==base.settings[k])out.push({field:LABELS[k]||k,before:String(base.settings[k]),after:String(s.settings[k])});
+    const ids=new Set([...Object.keys(base.overrides||{}),...Object.keys(s.overrides)]);
+    for(const id of ids){const keys=new Set([...Object.keys(base.overrides?.[id]||{}),...Object.keys(s.overrides[id]||{})]);for(const k of keys)if(base.overrides?.[id]?.[k]!==s.overrides[id]?.[k])out.push({field:`${id}: ${LABELS[k]||k}`,before:String(base.overrides?.[id]?.[k]??'podedovano'),after:String(s.overrides[id]?.[k]??'podedovano')});}
+    if(JSON.stringify(base.blocks)!==JSON.stringify(s.blocks))out.push({field:'Vsebina in struktura',before:base.blocks.length+' elementov; glej začetni prikaz',after:s.blocks.length+' elementov; glej končni prikaz'});
+    return out;
+  }
+  const STATUS = {pass:'Preverjeno – ustrezno',fail:'Preverjeno – neustrezno',manual:'Potreben ročni pregled',stale:'Ponovi ročni pregled',unverified:'Ni preverjeno'};
+  function report(s) {
+    return {kind:'dostopno-e-gradivo/report',schemaVersion:1,appVersion:VERSION,ruleset:RULESET,exportedAt:new Date().toISOString(),
+      checkedAt:s.checkedAt,student:s.student,title:s.title,scenario:SCENARIOS[s.scenario],revision:s.revision,
+      disclaimer:'Preverjeni so bili navedeni vidiki oblikovanja. Poročilo ni potrdilo o popolni skladnosti z WCAG. Ročne ugotovitve so zapisi študenta, ne neodvisna verifikacija.',
+      checks:evaluate(s),recommendations:recommendations(s),changes:diff(s),reflections:clone(s.reflections),precheck:s.precheck,priorities:s.priorities,
+      project:clone(s),sources:clone(SOURCES)};
+  }
+  function csvCell(v){let s=String(v??''); if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+  function reportCSV(r){const rows=[['Področje','Element / vprašanje','Merilo','Raven','Način','Rezultat','Ugotovitev','Predlog / dokaz','Vir']];
+    r.checks.forEach(c=>rows.push(['Preverjanje',c.title,c.sc,c.level,c.method,STATUS[c.status],c.detail,c.suggestion,c.source]));
+    r.changes.forEach(c=>rows.push(['Sprememba',c.field,'','','','',c.before,c.after,'']));
+    r.reflections.forEach((x,i)=>rows.push(['Utemeljitev',i+1,'',x.kind,'','',x.change+' — '+x.why,x.evidence,'']));
+    rows.push(['Metapodatki','Študent','','','','',r.student,'',''],['Metapodatki','Gradivo','','','','',r.title,'',''],['Metapodatki','Izvoz','','','','',r.exportedAt,'',''],['Omejitev','','','','','',r.disclaimer,'','']);
+    return '\uFEFF'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');}
+  const api={VERSION,RULESET,SOURCES,FONTS,DEFAULTS,BAD,SCENARIOS,TYPES,TEMPLATES,MANUAL,LABELS,STATUS,NUMBERS,COLORS,BOOLS,clone,escapeHTML,hex,luminance,contrast,largeText,threshold,fmt,ratioLabel,safeURL,blockStyle,createState,evaluate,recommendations,suggestions,cleanSettings,cleanBlocks,validateProject,invalidate,diff,report,reportCSV};
+  if(typeof module!=='undefined'&&module.exports) module.exports=api; else root.LabCore=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+;
+/* Verified HEX values: official UL colour page, accessed 2026-09-10.
+   These are colour references, not a claim of institutional approval or a full CGP audit. */
+window.LabPalettes = {
+  ulredblue: { name: 'UL · rdeča in temnomodra', source: 'https://www.uni-lj.si/univerza/medijsko-sredisce/celostna-graficna-podoba/barve', note: 'Rdeča UL in ena sekundarna barva – temnomodra. Bela, črna in siva so nevtralne. Barve preveri v konkretni kombinaciji; lastniške pisave in logotipi niso vključeni.', colors: [
+    {name:'UL rdeča',hex:'#E03127'},{name:'UL temnomodra',hex:'#0033A0'},{name:'UL siva',hex:'#58595B'},
+    {name:'Bela',hex:'#FFFFFF'},{name:'Črna',hex:'#000000'}]},
+  learning: { name: 'Učna paleta', source: '', note: 'Primeri za raziskovanje. Barva sama po sebi ni dostopna ali nedostopna; pomembna je konkretna kombinacija.', colors: [
+    {name:'Temna zelena',hex:'#215847'},{name:'Temna modra',hex:'#17496B'},{name:'Vijolična',hex:'#674176'},
+    {name:'Opečnata',hex:'#A43D2C'},{name:'Zlata',hex:'#E6BC5C'},{name:'Svetla zelena',hex:'#EEF4F0'},
+    {name:'Bela',hex:'#FFFFFF'},{name:'Temno besedilo',hex:'#253831'},{name:'Siva za preizkus',hex:'#999999'} ] },
+  ul: { name: 'UL – preverjene sekundarne barve', source: 'https://www.uni-lj.si/univerza/medijsko-sredisce/celostna-graficna-podoba/barve',
+    note: 'Sekundarni odtenki iz uradne spletne palete UL. To ni celotna presoja CGP. UL za manj formalna gradiva navaja največ eno dodatno sekundarno barvo; upoštevaj priročnik in dovoljenja. Bela in črna sta dodani kot nevtralni možnosti. Logotipi in lastniške pisave niso vključeni.', colors: [
+    {name:'UL sinjemodra',hex:'#2878AC'},{name:'UL temnomodra',hex:'#0033A0'},
+    {name:'UL turkizna',hex:'#40AEAD'},{name:'UL zelena',hex:'#00694E'},
+    {name:'UL oranžna',hex:'#F25E24'},{name:'UL bordo rdeča',hex:'#B42E34'},
+    {name:'UL rumena',hex:'#F2D25C'},{name:'UL rožnata',hex:'#EC61A0'},
+    {name:'Nevtralna bela',hex:'#FFFFFF'},{name:'Nevtralna črna',hex:'#000000'} ] }
+};
+
+;
+(function(root){
+'use strict';
+const C=root.LabCore||require('./core.js'), e=C.escapeHTML;
+function style(v, zoom=false){return `font-family:${C.FONTS[v.font].css};font-size:${v.size*(zoom?2:1)}px;font-weight:${v.weight};font-style:${v.italic?'italic':'normal'};text-transform:${v.uppercase?'uppercase':'none'};line-height:${v.line};letter-spacing:${v.letter}em;word-spacing:${v.word}em;text-align:${v.align};color:${v.fg};background-color:${v.bg};margin-bottom:${v.paragraph}em;`;}
+function lesson(s, mode='normal', interactive=false){
+ const g=s.settings, accessible=mode==='accessible', neutral=mode==='neutral';
+ let p=s;if(accessible){p=C.clone(s);p.settings={...C.DEFAULTS};p.overrides={};}
+ const q=p.settings;
+ const blocks=p.blocks.map(b=>{
+  const v=C.blockStyle(p,b), a=`data-block="${e(b.id)}" class="block type-${e(b.type)}" style="${e(style(v,mode==='zoom'))}"`;
+  const text=e(b.text).replace(/\n/g,'<br>');
+  if(/^h[123]$/.test(b.type)){const tag=q.headingTags?b.type:'p';return `<${tag} ${a}>${text}</${tag}>`;}
+  if(b.type==='p')return `<p ${a}>${text}</p>`;
+  if(b.type==='callout')return `<aside ${a} aria-label="Učno navodilo"><p>${text}</p></aside>`;
+  if(b.type==='link')return `<p ${a}><a class="edu-link" href="${e(C.safeURL(b.url))}" target="_blank" rel="noopener noreferrer" style="color:inherit">${text}</a></p>`;
+  if(b.type==='list')return `<ul ${a}>${b.text.split('\n').filter(x=>x.trim()).map(x=>'<li>'+e(x)+'</li>').join('')}</ul>`;
+  if(b.type==='table'){
+   const rows=b.text.split('\n').filter(x=>x.trim()).map(x=>x.split('|').map(v=>v.trim()));
+   const n=Math.max(1,...rows.map(r=>r.length));
+   const tr=(r,head)=>'<tr>'+Array.from({length:n},(_,i)=>head?'<th scope="col">'+e(r[i]||'')+'</th>':'<td>'+e(r[i]||'')+'</td>').join('')+'</tr>';
+   return `<div ${a}><div class="table-wrap" role="region" aria-label="${e(b.caption||'Podatkovna tabela')}" tabindex="0"><table><caption>${e(b.caption||'Podatkovna tabela')}</caption>${b.headerRow?'<thead>'+tr(rows[0]||[],true)+'</thead>':''}<tbody>${rows.slice(b.headerRow?1:0).map(r=>tr(r,false)).join('')}</tbody></table></div></div>`;
+  }
+  if(b.type==='image')return `<figure ${a}>${b.imageData?'<img src="'+e(b.imageData)+'" alt="'+e(b.decorative?'':b.alt||'')+'">':'<p>Slika še ni naložena.</p>'}${b.caption?'<figcaption>'+e(b.caption)+'</figcaption>':''}</figure>`;
+  if(b.type==='quiz')return `<section ${a}><fieldset class="quiz" data-correct="${b.correct}" data-labels="${q.labels}" data-quiz="${e(b.id)}"><legend>${text}</legend>${b.answers.map((x,i)=>`<label class="choice"><input type="radio" name="quiz-${e(b.id)}" value="${i}"><span class="choice-marker" aria-hidden="true"></span><span>${e(x)}</span></label>`).join('')}<button type="button" class="quiz-submit" style="background:${q.button};color:${q.buttonText}">Preveri odgovor</button><div class="quiz-feedback" role="status" aria-live="polite" hidden></div></fieldset></section>`;
+  return '';
+ }).join('\n');
+ const semantic=mode==='structure'?`<nav class="structure" aria-label="Struktura gradiva"><h2>Strukturni pregled</h2><ol>${p.blocks.map(b=>`<li><strong>${/^h/.test(b.type)&&!q.headingTags?'Odstavek (vizualni naslov)':e(C.TYPES[b.type])}</strong>: ${e(b.text.slice(0,90))}</li>`).join('')}</ol></nav>`:'';
+ const css=`*{box-sizing:border-box}html{background:${q.background};color:${q.text};font-family:${C.FONTS[q.font].css};font-size:${q.size}px}body{margin:0}main{padding:32px 24px;width:100%;max-width:calc(${q.width}ch + 48px);margin:auto;overflow-wrap:anywhere}h1,h2,h3,p,figure,ul,section,aside{margin-top:0}.block{max-width:100%}.block p{margin:0}.type-callout{padding:18px 20px;border-left:4px solid currentColor;border-radius:0 10px 10px 0;${q.fixedBox?`height:${q.boxHeight}px;overflow:hidden;`:''}}.edu-link{text-decoration:${q.underline?'underline':'none'};text-underline-offset:3px}.edu-link:hover,.edu-link:focus{text-decoration:underline}fieldset{border:0;margin:0;padding:0;min-width:0;font:inherit}legend{font-weight:700;padding:0;margin-bottom:.7em;width:100%}.choice{display:flex;gap:.6em;align-items:flex-start;position:relative;margin:.55em 0;cursor:pointer;text-align:left}.choice input{position:absolute;opacity:0;width:24px;height:24px;margin:0}.choice-marker{flex:0 0 24px;width:24px;height:24px;border:2px solid ${q.indicator};border-radius:50%;margin-top:.15em}.choice input:checked+.choice-marker{background:${q.indicator};box-shadow:inset 0 0 0 4px ${q.background}}.choice input:focus-visible+.choice-marker,button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid black;outline-offset:4px;box-shadow:0 0 0 4px white}button{font:inherit;font-weight:700;line-height:inherit;padding:.65em 1em;border:1px solid transparent;border-radius:8px;cursor:pointer;margin-top:.75em;max-width:100%;white-space:normal;overflow-wrap:anywhere;letter-spacing:inherit;word-spacing:inherit}.quiz-feedback{padding:.6em;margin-top:.75em;min-height:1.8em}.quiz-feedback.good{background:#EEF2FA;color:#0033A0}.quiz-feedback.bad{background:#FDEEEB;color:#202124}.quiz-feedback.empty{background:#F4F4F5;color:#202124}table{border-collapse:collapse;width:100%;font:inherit}th,td{border:1px solid currentColor;padding:.5em;text-align:left}caption{text-align:left;font-weight:700;margin-bottom:.5em}.table-wrap{max-width:100%;overflow-x:auto}img{max-width:100%;height:auto}figcaption{margin-top:.5em}.structure{font:16px/1.6 system-ui,sans-serif;background:white;color:#202124;border:1px solid #71747D;padding:20px;margin:12px}.structure h2{font-size:20px}.structure li{margin:.4em 0}${mode==='spacing'?'.block,.block *{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}.block:is(p,ul,section,figure,aside),.block p{margin-bottom:2em!important}':''}${neutral?'.block,.block *,html{color:#202124!important;background-color:#FFFFFF!important;border-color:#202124!important}.choice-marker{border-color:#202124!important}.choice input:checked+.choice-marker{background:#202124!important}.quiz-feedback{background:#F2F2F2!important}':''}@media(max-width:400px){main{padding:22px 16px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media(forced-colors:active){.choice input{position:static;opacity:1}.choice-marker{display:none}button{border:2px solid ButtonText}.quiz-feedback{border:2px solid CanvasText}}@media print{main{max-width:100%;padding:0}button{display:none}}`;
+ const script=interactive?`<script>(${wireQuiz.toString()})(document);<\/script>`:'';
+ return `<!doctype html><html lang="sl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(s.title)}</title><style>${css}</style></head><body>${semantic}<main aria-label="Učno gradivo">${blocks}</main>${script}</body></html>`;
+}
+function wireQuiz(doc){
+ doc.querySelectorAll('.quiz-submit').forEach(button=>button.addEventListener('click',()=>{
+  const field=button.closest('fieldset'), selected=field.querySelector('input:checked'), feed=field.querySelector('.quiz-feedback');feed.hidden=false;
+  if(!selected){feed.className='quiz-feedback empty';feed.textContent='Najprej izberi odgovor.';return;}
+  const correct=Number(selected.value)===Number(field.dataset.correct),labels=field.dataset.labels==='true';
+  feed.className='quiz-feedback '+(correct?'good':'bad');feed.textContent=labels?(correct?'Pravilno. Pojasni, zakaj je ta odgovor ustrezen.':'Poskusi znova. Primerjaj možnosti in utemelji izbiro.'):'\u00A0';
+ }));
+}
+function reportHTML(r){
+ const checks=r.checks;
+ const table=level=>{const arr=checks.filter(c=>level==='AAA'?c.level==='AAA':c.level!=='AAA');return `<div class="table-scroll" role="region" tabindex="0" aria-label="Rezultati ${level}"><table><thead><tr><th scope="col">Preverjanje</th><th scope="col">Merilo / način</th><th scope="col">Rezultat in ugotovitev</th></tr></thead><tbody>${arr.map(c=>`<tr><th scope="row">${e(c.title)}</th><td>${c.source?`<a href="${e(c.source)}">${e(c.sc)}</a>`:'Obseg'} ${e(c.level)}<br>${c.method==='manual'?'Ročni zapis študenta':c.method==='automatic'?'Samodejno':'Ni preverjeno'}</td><td><strong>${e(C.STATUS[c.status])}</strong><br>${e(c.detail)}${c.suggestion?'<p>'+e(c.suggestion)+'</p>':''}</td></tr>`).join('')}</tbody></table></div>`;};
+ const baseline={...r.project,...r.project.baseline};
+ return `<!doctype html><html lang="sl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poročilo – ${e(r.title)}</title><style>${reportCSS()}</style></head><body><main><header><p class="eyebrow">DOSTOPNO E-GRADIVO / UČNI PORTFOLIO</p><h1>Poročilo o preverjanju</h1><p class="lead">${e(r.title)}</p><button type="button" onclick="window.print()">Natisni / shrani kot PDF</button></header><section aria-label="Podatki o izdelku"><dl><dt>Študent oziroma šifra</dt><dd>${e(r.student||'Ni navedeno')}</dd><dt>Scenarij</dt><dd>${e(r.scenario)}</dd><dt>Preverjanje</dt><dd>${e(r.checkedAt||'Ni izvedeno')}</dd><dt>Izvoz</dt><dd>${e(r.exportedAt)}</dd><dt>Različica</dt><dd>${e(r.appVersion)}; ${e(r.ruleset)}; revizija ${r.revision}</dd></dl><p class="notice">${e(r.disclaimer)}</p><p>PDF nastane s tiskanjem v brskalniku. Označenost in dostopnost ustvarjenega PDF nista preverjeni; primarni izvoz je strukturirano poročilo HTML.</p></section><h2>1. Zahteve A/AA in ročna preverjanja</h2>${table('AA')}<h2>2. Dodatni kontrast na ravni AAA</h2><p>Ti rezultati so ločeni od ciljne ravni AA. Niso presoja vseh meril AAA.</p>${table('AAA')}<h2>3. Priporočila za berljivost</h2><ul>${r.recommendations.map(x=>'<li>'+e(x)+'</li>').join('')}</ul><h2>4. Primerjava pred spremembami in po njih</h2>${r.changes.length?'<table><thead><tr><th scope="col">Nastavitev</th><th scope="col">Prej</th><th scope="col">Potem</th></tr></thead><tbody>'+r.changes.map(x=>`<tr><th scope="row">${e(x.field)}</th><td>${e(x.before)}</td><td>${e(x.after)}</td></tr>`).join('')+'</tbody></table>':'<p>Ni sprememb glede na začetni posnetek.</p>'}<details class="visual"><summary>Vizualni prikaz začetnega gradiva (lahko vsebuje ovire)</summary><iframe title="Začetno gradivo" sandbox srcdoc="${e(lesson(baseline))}"></iframe></details><details class="visual"><summary>Vizualni prikaz končnega gradiva</summary><iframe title="Končno gradivo" sandbox srcdoc="${e(lesson(r.project))}"></iframe></details><h2>5. Samostojna presoja in prednostne izboljšave</h2><h3>Začetna presoja</h3><p class="preserve">${e(r.precheck||'Ni vpisano.')}</p><h3>Prednostne izboljšave</h3><p class="preserve">${e(r.priorities||'Ni vpisano.')}</p><h2>6. Utemeljitve odločitev</h2>${r.reflections.map((x,i)=>`<section><h3>Odločitev ${i+1}</h3><dl><dt>Sprememba</dt><dd class="preserve">${e(x.change||'Ni vpisano.')}</dd><dt>Zakaj</dt><dd class="preserve">${e(x.why||'Ni vpisano.')}</dd><dt>Vrsta</dt><dd>${({requirement:'Zahteva WCAG',recommendation:'Priporočilo',context:'Kontekstualna presoja'})[x.kind]}</dd><dt>Dokaz / preizkus</dt><dd class="preserve">${e(x.evidence||'Ni vpisano.')}</dd></dl></section>`).join('')}<h2>7. Sled sprememb</h2><ol>${r.project.history.map(x=>'<li>'+e(x.at)+' — '+e(x.text)+'</li>').join('')||'<li>Ni zabeleženih sprememb.</li>'}</ol><h2>8. Viri in omejitve</h2><p>Kontrast je izračunan za neprosojne barve HEX na enobarvnih ozadjih v tej predlogi. Slike, prosojnosti, prelivi, zunanji dokumenti in druga spletna mesta niso samodejno preverjeni. Preverjanje prisotnosti strukture ne ocenjuje njene smiselnosti. Ročne ugotovitve niso dokaz neodvisne presoje. Poročilo ni digitalno podpisano in ga je mogoče spremeniti.</p><ul>${Object.entries(C.SOURCES).map(([k,v])=>`<li>WCAG ${e(k)}: <a href="${e(v)}">razlaga merila W3C</a></li>`).join('')}</ul><footer>Dostopno e-gradivo ${e(C.VERSION)} · lokalno ustvarjeno poročilo · brez skupnega odstotka dostopnosti</footer></main></body></html>`;
+}
+function reportCSS(){return `
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#F6F6F7;color:#202124;font:1.0625rem/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:67.5rem;margin:2rem auto;padding:2.5rem;background:white;border-top:5px solid #E03127;min-width:0}
+h1{font-size:2.25rem;line-height:1.3;color:#0033A0}h2{margin-top:2em;font-size:1.5625rem}h3{font-size:1.25rem}.eyebrow{font-size:.875rem;letter-spacing:.06em;font-weight:700}.lead{font-size:1.5rem}
+.notice{padding:1rem;border-left:4px solid #0033A0;background:#EEF2FA}table{width:100%;border-collapse:collapse;margin:1.25rem 0;overflow-wrap:anywhere;table-layout:fixed}th,td{padding:.75rem;text-align:left;vertical-align:top;border:1px solid #71747D}thead{background:#EEF2FA}.table-scroll{overflow:auto;max-width:100%;min-width:0}td p{margin-bottom:0}
+dl{display:grid;grid-template-columns:minmax(0,11.25rem) minmax(0,1fr);gap:.625rem}dt{font-weight:700}dd{margin:0;overflow-wrap:anywhere}.preserve{white-space:pre-wrap}button{font:inherit;line-height:inherit;padding:.75rem 1.25rem;background:#0033A0;color:white;border:2px solid #0033A0;border-radius:6px;cursor:pointer;min-height:44px;max-width:100%;white-space:normal}a{color:#0033A0;text-underline-offset:3px}:focus-visible{outline:3px solid #0033A0;outline-offset:3px;box-shadow:0 0 0 3px white}iframe{width:100%;height:620px;border:1px solid #71747D}summary{cursor:pointer;padding:1rem;background:#EEF2FA;min-height:44px}footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid #71747D;font-size:.875rem}
+@media(max-width:40rem){main{margin:0;padding:1rem}dl{display:block}dd{margin-bottom:.875rem}h1{font-size:1.8125rem}th,td{padding:.4rem}}@media(forced-colors:active){button{border:2px solid ButtonText}th,td,summary{border:1px solid CanvasText}:focus-visible{outline:3px solid Highlight}}
+@media print{@page{margin:18mm}body,main{background:white;margin:0;padding:0;font-size:10.5pt;border:0}button,.visual{display:none}h2,h3{break-after:avoid}tr,dl{break-inside:avoid}thead{display:table-header-group}a{color:inherit}main{max-width:none}.table-scroll{overflow:visible}th,td{padding:6px}}
+`;}
+const api={lesson,wireQuiz,reportHTML,reportCSS};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.LabPreview=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+;
+/* Personal presentation preferences. Kept outside the assessed project/schema.
+   No font downloads, account, external scripts or network calls. */
+(function (root) {
+  'use strict';
+  const KEY = 'dostopno-e-gradivo.accessibility.v1';
+  const SCALES = Object.freeze([100,112,125,150,175,200]);
+  const FONTS = Object.freeze({
+    system:'system-ui,-apple-system,"Segoe UI",sans-serif',
+    arial:'Arial,Helvetica,sans-serif',
+    verdana:'Verdana,Geneva,sans-serif',
+    tahoma:'Tahoma,Arial,sans-serif',
+    georgia:'Georgia,"Times New Roman",serif'
+  });
+  const DEFAULTS = Object.freeze({scale:100,font:'system',line:'default',contrast:'standard',spacing:false,motion:false});
+  function normalize(value) {
+    const p=value && typeof value==='object' && !Array.isArray(value) ? value : {};
+    return {
+      scale:SCALES.includes(Number(p.scale)) ? Number(p.scale) : DEFAULTS.scale,
+      font:Object.hasOwn(FONTS,p.font) ? p.font : DEFAULTS.font,
+      line:['default','1.6','1.8','2','2.4'].includes(String(p.line)) ? String(p.line) : DEFAULTS.line,
+      contrast:['standard','high-light','high-dark'].includes(p.contrast) ? p.contrast : DEFAULTS.contrast,
+      spacing:p.spacing===true,motion:p.motion===true
+    };
+  }
+  let preferences={...DEFAULTS};
+  const api={KEY,SCALES,FONTS,DEFAULTS,normalize,get:()=>({...preferences})};
+  if(typeof module!=='undefined' && module.exports) module.exports=api;
+  if(!root.document) return;
+  root.LabAccessibility=api;
+  const doc=root.document,html=doc.documentElement,$=id=>doc.getElementById(id);
+  let saveFailed=false;
+  try { const raw=root.localStorage.getItem(KEY); if(raw) preferences=normalize(JSON.parse(raw)); }
+  catch { saveFailed=true; }
+  function announce(message,error=false) {
+    const modal=[...doc.querySelectorAll('dialog[open]')].at(-1);
+    const out=modal?.querySelector(error?'.dialog-error':'.dialog-status') || $(error?'app-error':'app-status');
+    if(out) { out.textContent=''; root.requestAnimationFrame(()=>{out.textContent=message;}); }
+  }
+  api.announce=announce;
+  function layout() {
+    const width=html.clientWidth/parseFloat(root.getComputedStyle(html).fontSize);
+    html.dataset.uiLayout=width>=80?'wide':width>=56?'medium':'compact';
+  }
+  function syncControls() {
+    $('ui-scale').value=String(preferences.scale);
+    $('ui-font').value=preferences.font;
+    $('ui-line').value=preferences.line;
+    $('ui-contrast').value=preferences.contrast;
+    $('ui-spacing').checked=preferences.spacing;
+    $('ui-motion').checked=preferences.motion;
+    $('ui-scale-down').disabled=preferences.scale===SCALES[0];
+    $('ui-scale-up').disabled=preferences.scale===SCALES.at(-1);
+    const storage=$('accessibility-storage');
+    storage.textContent=saveFailed?'Nastavitve delujejo, vendar jih brskalnik ne more trajno shraniti. Veljajo do zaprtja strani. Učni projekt ni spremenjen.':'Nastavitve se shranijo samo v tem brskalniku. Ponastavitev ne izbriše učnega projekta.';
+  }
+  function apply(persist=false) {
+    html.style.fontSize=preferences.scale+'%';
+    html.style.setProperty('--ui-font',FONTS[preferences.font]);
+    html.style.setProperty('--ui-line',preferences.line==='default'?'1.6':preferences.line);
+    html.dataset.uiLines=preferences.line==='default'?'default':'custom';
+    html.dataset.uiFont=preferences.font;
+    html.dataset.uiSpacing=String(preferences.spacing);
+    html.dataset.uiContrast=preferences.contrast;
+    html.dataset.uiMotion=preferences.motion?'reduce':'system';
+    layout();syncControls();
+    if(persist) {
+      try { root.localStorage.setItem(KEY,JSON.stringify(preferences));saveFailed=false; }
+      catch { saveFailed=true; }
+      syncControls();
+    }
+    doc.dispatchEvent(new CustomEvent('lab:accessibilitychange',{detail:api.get()}));
+  }
+  function update(patch) { preferences=normalize({...preferences,...patch});apply(true); }
+  api.set=update;
+  api.clear=()=>{
+    preferences={...DEFAULTS};
+    try { root.localStorage.removeItem(KEY);saveFailed=false; } catch { saveFailed=true; }
+    apply(false);
+  };
+  api.applyToLesson=function(lessonDoc) {
+    // Only call this for the explicit readable alternative, NEVER the assessed view.
+    if(!lessonDoc?.body) return;
+    const p=preferences;
+    lessonDoc.documentElement.style.fontSize=p.scale+'%';
+    for(const block of lessonDoc.querySelectorAll('.block')) {
+      if(!block.dataset.readableSize) block.dataset.readableSize=String(parseFloat(block.style.fontSize)||18);
+      block.style.fontSize=(Number(block.dataset.readableSize)/16)+'rem';
+    }
+    let style=lessonDoc.getElementById('personal-reading-preferences');
+    if(!style){style=lessonDoc.createElement('style');style.id='personal-reading-preferences';lessonDoc.head.appendChild(style);}
+    const line=p.line==='default'?'1.6':p.line;
+    let css=`body,.block,.block *{font-family:${FONTS[p.font]}!important;line-height:${line}!important}main{max-width:70ch}button,label{min-height:44px}*{overflow-wrap:anywhere}`;
+    if(p.spacing)css+='.block,.block *{letter-spacing:.12em!important;word-spacing:.16em!important;line-height:'+Math.max(1.5,Number(line))+'!important}.block,p{margin-bottom:2em!important}';
+    if(p.contrast!=='standard') {
+      const fg=p.contrast==='high-dark'?'#FFFFFF':'#000000',bg=p.contrast==='high-dark'?'#000000':'#FFFFFF';
+      css+=`html,body,.block,.block *,button{background:${bg}!important;color:${fg}!important;border-color:${fg}!important}button,.quiz-feedback{border:2px solid ${fg}!important}.choice-marker{border:2px solid ${fg}!important}.choice input:checked+.choice-marker{background:${fg}!important}:focus-visible{outline:3px solid ${fg}!important;box-shadow:0 0 0 3px ${bg}!important}`;
+    }
+    style.textContent=css;
+  };
+  $('open-accessibility').addEventListener('click',()=>{
+    syncControls();$('accessibility-dialog').showModal();$('ui-scale').focus();
+  });
+  for(const [id,key] of [['ui-scale','scale'],['ui-font','font'],['ui-line','line'],['ui-contrast','contrast']]) {
+    $(id).addEventListener('change',ev=>{
+      update({[key]:ev.target.value});
+      announce('Nastavitev vmesnika je uporabljena. Učno gradivo ostaja nespremenjeno.');
+    });
+  }
+  for(const [id,key] of [['ui-spacing','spacing'],['ui-motion','motion']]) $(id).addEventListener('change',ev=>{
+    update({[key]:ev.target.checked});announce('Nastavitve dostopnosti so uporabljene.');
+  });
+  for(const [id,step] of [['ui-scale-up',1],['ui-scale-down',-1]]) $(id).addEventListener('click',()=>{
+    const index=SCALES.indexOf(preferences.scale),next=SCALES[index+step];
+    if(next!==undefined)update({scale:next});
+    if($(id).disabled)$('ui-scale').focus();
+    announce('Velikost besedila vmesnika: '+preferences.scale+' odstotkov.');
+  });
+  $('reset-accessibility').addEventListener('click',()=>{
+    api.clear();announce('Dostopnost vmesnika je ponastavljena. Učni projekt ni spremenjen.');
+  });
+  $('dismiss-notification').addEventListener('click',()=>{
+    $('notification').hidden=true;
+    const heading=doc.querySelector('#teacher-view:not([hidden]) h1')||$('app-title');
+    heading?.focus();
+  });
+  // Native dialog handles Escape and focus restoration. Explicit boundary cycling
+  // keeps Tab/Shift+Tab within each open modal, including at increased text sizes.
+  for(const dialog of doc.querySelectorAll('dialog')) {
+    dialog.addEventListener('keydown',ev=>{
+      if(ev.key!=='Tab')return;
+      const items=[...dialog.querySelectorAll('button,a[href],input,select,textarea,[tabindex]')]
+        .filter(el=>!el.disabled&&el.tabIndex>=0&&el.getClientRects().length&&!el.closest('[hidden]')&&getComputedStyle(el).visibility!=='hidden');
+      if(!items.length){ev.preventDefault();return;}
+      const first=items[0],last=items.at(-1),active=doc.activeElement;
+      if(ev.shiftKey&&(active===first||!dialog.contains(active))){ev.preventDefault();last.focus();}
+      else if(!ev.shiftKey&&(active===last||!dialog.contains(active))){ev.preventDefault();first.focus();}
+    });
+    dialog.addEventListener('close',()=>{
+      dialog.querySelectorAll('.dialog-status,.dialog-error').forEach(el=>el.textContent='');
+    });
+  }
+  // External link names retain the visible text and add an explicit new-tab notice.
+  function describeLinks(scope) {
+    for(const a of scope.querySelectorAll('a[target="_blank"]:not([data-new-tab-described])')) {
+      a.dataset.newTabDescribed='true';
+      if(!a.textContent.includes('novem zavihku')) {
+        const hint=doc.createElement('span');hint.className='sr-only';hint.textContent=' (odpre se v novem zavihku)';a.appendChild(hint);
+      }
+    }
+  }
+  describeLinks(doc.body);
+  let pendingLinks=false;
+  new MutationObserver(()=>{
+    if(pendingLinks)return;pendingLinks=true;
+    root.requestAnimationFrame(()=>{pendingLinks=false;describeLinks(doc.body);});
+  }).observe(doc.body,{childList:true,subtree:true});
+  root.addEventListener('resize',layout);
+  root.visualViewport?.addEventListener('resize',layout);
+  doc.fonts?.ready.then(layout);
+  apply(false);
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+;
+/* App orchestration. No remote requests, framework, build step or account required. */
+(function(){
+'use strict';
+const C=window.LabCore,P=window.LabPreview,e=C.escapeHTML,$=id=>document.getElementById(id);
+const STORAGE='dostopno-e-gradivo.v1',PALETTE_STORAGE='dostopno-e-gradivo.paleta.v1';
+const ui={selected:'all',tab:'type',filter:'issues',view:'normal',before:false,palette:'ulredblue',colorTarget:'text',lockPalette:false,undo:[],visited:{},review:null,toastTimer:null,renderTimer:null,saveTimer:null};
+let state=C.createState(),pendingConfirm=null,loadError='',saveEnabled=true;
+try{const saved=localStorage.getItem(STORAGE);if(saved)state=C.validateProject(JSON.parse(saved));const custom=localStorage.getItem(PALETTE_STORAGE);if(custom)loadPalette(JSON.parse(custom),false);}catch(err){loadError='Lokalnih podatkov ni bilo mogoče obnoviti. V tem okolju je lahko shranjevanje onemogočeno; uporabi datoteko projekta.';}
+const defaultHints=['Primerjaj barvo besedila in njegovega neposrednega ozadja. Velikost naslova sama po sebi ne zagotavlja ustreznega kontrasta.','Vključi preizkus razmikov in povečanje besedila. Ali je celotno navodilo še vidno?','Preveri, ali so naslovi res naslovi ter ali barvne oznake pravilnosti spremlja besedilo.'];
+function toast(message,error=false){
+ const box=$('toast');box.textContent=message;box.hidden=false;
+ $('notification').hidden=false;$('notification').classList.toggle('error',error);
+ window.LabAccessibility.announce(message,error);
+}
+function save(){saveEnabled=true;clearTimeout(ui.saveTimer);ui.saveTimer=setTimeout(()=>{try{localStorage.setItem(STORAGE,JSON.stringify(state));$('save-status').textContent='Lokalno shranjeno';}catch{$('save-status').textContent='Lokalno shranjevanje ni uspelo. Shrani projekt v datoteko.';}},300);}
+function confirmAction(message,fn){pendingConfirm=fn;$('confirm-message').textContent=message;$('confirm-dialog').showModal();$('confirm-cancel').focus();}
+$('confirm-cancel').addEventListener('click',()=>{pendingConfirm=null;$('confirm-dialog').close();syncSetup();});
+$('confirm-ok').addEventListener('click',()=>{const fn=pendingConfirm;pendingConfirm=null;$('confirm-dialog').close();if(fn)fn();});
+$('confirm-dialog').addEventListener('cancel',()=>{pendingConfirm=null;syncSetup();});
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).close()));
+function mutate(fn,description,{controls=false}={}){ui.undo.push(C.clone(state));if(ui.undo.length>35)ui.undo.shift();fn();C.invalidate(state,description);saveEnabled=true;ui.visited={};ui.before=false;syncBefore();save();$('undo').disabled=false;if(controls)renderControls();scheduleRefresh();}
+function scheduleRefresh(){clearTimeout(ui.renderTimer);ui.renderTimer=setTimeout(()=>{renderPreview();renderResults();renderManual();renderDescription();},90);}
+
+function preserveFocus(container, render, fallbackId=null){
+ const active=document.activeElement,hadFocus=container?.contains(active);let selector=null,start=null,end=null;
+ if(hadFocus){
+  if(active.id)selector='#'+CSS.escape(active.id);
+  else {const attr=[...active.attributes].find(a=>a.name.startsWith('data-'));if(attr)selector='['+attr.name+'="'+CSS.escape(attr.value)+'"]';}
+  try{start=active.selectionStart;end=active.selectionEnd;}catch{}
+ }
+ render();
+ if(hadFocus&&!active.isConnected){
+  const target=(selector&&container.querySelector(selector))||(fallbackId&&$(fallbackId))||container.querySelector('button,input,select,textarea,summary');
+  if(target){target.focus({preventScroll:true});if(start!==null)try{target.setSelectionRange(start,end);}catch{}}
+ }
+}
+function renderControls(){preserveFocus($('settings-content'),renderControlsInner,'element-select');}
+function renderManual(){preserveFocus($('manual-list'),renderManualInner,'manual-section');}
+function renderResults(){
+ const opened=new Set([...$('results-list').querySelectorAll('details[open]')].map(x=>x.dataset.check));
+ preserveFocus($('results-list'),()=>{renderResultsInner();$('results-list').querySelectorAll('details').forEach(x=>{if(opened.has(x.dataset.check))x.open=true;});},'run-check');
+}
+
+function selectedBlock(){return state.blocks.find(b=>b.id===ui.selected);}
+function selectionStyle(){const b=selectedBlock();return b?C.blockStyle(state,b):state.settings;}
+function updateSetting(key,value){
+ const current=selectionStyle()[key];if(current===value)return;
+ mutate(()=>{if(ui.selected==='all'||['width','underline','labels','headingTags','fixedBox','boxHeight','indicator','button','buttonText'].includes(key))state.settings[key]=value;else{state.overrides[ui.selected]??={};state.overrides[ui.selected][key]=value;}},`${ui.selected==='all'?'Celotno gradivo':C.TYPES[selectedBlock().type]}: ${C.LABELS[key]||key} → ${value}`);
+}
+function syncSetup(){document.querySelectorAll('[data-mode]').forEach(b=>{const active=state.mode===b.dataset.mode;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});$('template-select').value=state.template;$('scenario-select').value=state.scenario;$('precheck-panel').hidden=state.mode!=='fix';$('precheck').value=state.precheck;$('priorities').value=state.priorities;
+ $('task-brief').hidden=!state.task;if(state.task)$('task-brief').textContent=state.task.title+'\n'+state.task.instructions;
+ renderHints();}
+function setMode(mode,template=state.template){confirmAction('S tem odpreš novo učno dejavnost. Trenutni izdelek prej shrani s »Shrani projekt«. Nadaljuješ?',()=>{state=C.createState(template,mode);if(mode==='custom'){state.title='Moje e-gradivo';state.subject='Lastno učno gradivo';state.blocks=[{id:'title',type:'h1',text:'Naslov mojega e-gradiva'},{id:'body',type:'p',text:'Tukaj zapiši učno razlago. V zavihku Vsebina lahko urejaš, dodajaš in razvrščaš elemente.'}];state.baseline={settings:C.clone(state.settings),overrides:{},blocks:C.clone(state.blocks)};}ui.selected='all';ui.tab=mode==='custom'?'content':'type';ui.view='normal';ui.before=false;ui.undo=[];ui.visited={};saveEnabled=true;renderAll();save();toast('Odprta je nova dejavnost.');});}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{if(state.mode!==b.dataset.mode)setMode(b.dataset.mode);}));
+$('template-select').addEventListener('change',ev=>{const template=ev.target.value;setMode(state.mode,template);});
+$('scenario-select').innerHTML=Object.entries(C.SCENARIOS).map(([k,v])=>`<option value="${k}">${e(v)}</option>`).join('');
+$('scenario-select').addEventListener('change',ev=>{state.scenario=ev.target.value;save();});
+for(const id of ['precheck','priorities'])$(id).addEventListener('input',ev=>{state[id]=ev.target.value;save();});
+function renderHints(){const hints=state.task?state.task.hints:defaultHints;$('hint-count').textContent=`Odprtih ${Math.min(state.hintsShown,hints.length)} / ${hints.length} namigov`;$('show-hint').disabled=state.hintsShown>=hints.length;$('show-hint').hidden=!hints.length;$('hints-output').innerHTML=hints.slice(0,state.hintsShown).map((h,i)=>`<p class="hint-item"><strong>Namig ${i+1}.</strong> ${e(h)}</p>`).join('');}
+$('show-hint').addEventListener('click',()=>{state.hintsShown++;save();renderHints();toast('Odprt je naslednji namig.');});
+$('transfer-task').addEventListener('click',()=>confirmAction('Trenutni izdelek shrani pred prehodom. Novi primer bo namenjen samostojnemu prenosu znanja, brez postopnih namigov. Nadaljuješ?',()=>{const keys=Object.keys(C.TEMPLATES),next=keys[(keys.indexOf(state.template)+1)%keys.length];state=C.createState(next,'fix');state.task={title:'Prenos znanja: nov učni primer',instructions:'Brez namigov samostojno prepoznaj težave in jih odpravi. Pred vklopom preverjanja zapiši svoje ugotovitve. Nato opravi preizkuse in utemelji odločitve.',hints:[]};ui.selected='all';ui.undo=[];ui.before=false;ui.view='normal';renderAll();save();}));
+function renderSelection(){const val=ui.selected;if(val!=='all'&&!state.blocks.some(b=>b.id===val))ui.selected='all';$('element-select').innerHTML='<option value="all">Celotno gradivo</option>'+state.blocks.map(b=>`<option value="${e(b.id)}">${e(C.TYPES[b.type])}: ${e(b.text.slice(0,30))}</option>`).join('');$('element-select').value=ui.selected;$('clear-overrides').hidden=ui.selected==='all'||!Object.keys(state.overrides[ui.selected]||{}).length;}
+function selectBlock(id,focus=false){ui.selected=id;ui.colorTarget=id==='all'?'text':'fg';renderSelection();renderControls();if(focus)$('element-select').focus();}
+$('element-select').addEventListener('change',ev=>selectBlock(ev.target.value));
+function setTab(tab){ui.tab=tab;document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===tab;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;});$('settings-content').setAttribute('aria-labelledby','tab-'+tab);renderControls();}
+document.querySelectorAll('[data-tab]').forEach(b=>{b.addEventListener('click',()=>setTab(b.dataset.tab));b.addEventListener('keydown',ev=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return;ev.preventDefault();const tabs=[...document.querySelectorAll('[data-tab]')],idx=tabs.indexOf(b),next=ev.key==='Home'?0:ev.key==='End'?tabs.length-1:(idx+(ev.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;setTab(tabs[next].dataset.tab);tabs[next].focus();});});
+function range(key,title,min,max,step,unit='',help=''){const val=selectionStyle()[key]??state.settings[key];return `<div class="control"><div class="control-title"><label for="set-${key}">${e(title)}</label><span class="unit">${e(unit)}</span></div><div class="range-row"><input type="range" id="slider-${key}" data-setting="${key}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${e(title)} – drsnik"><input type="number" id="set-${key}" data-setting="${key}" min="${min}" max="${max}" step="${step}" value="${val}"></div>${help?'<small>'+e(help)+'</small>':''}</div>`;}
+function selectControl(key,title,options,help=''){const val=selectionStyle()[key]??state.settings[key];return `<div class="control"><label for="set-${key}">${e(title)}</label><select id="set-${key}" data-setting="${key}">${options.map(([k,n])=>`<option value="${e(k)}" ${String(val)===String(k)?'selected':''}>${e(n)}</option>`).join('')}</select>${help?'<small>'+e(help)+'</small>':''}</div>`;}
+function checkbox(key,title,help=''){const val=selectionStyle()[key]??state.settings[key];return `<label class="checkbox-row"><input type="checkbox" data-setting="${key}" ${val?'checked':''}><span>${e(title)}${help?'<small class="control-hint">'+e(help)+'</small>':''}</span></label>`;}
+function renderControlsInner(){renderSelection();const box=$('settings-content'),v=selectionStyle(),global=ui.selected==='all';
+ if(ui.tab==='type')box.innerHTML=selectControl('font','Družina pisave',Object.entries(C.FONTS).map(([k,x])=>[k,x.name]))+range('size',global?'Osnovna velikost':'Velikost elementa',10,72,1,'px')+(global?range('h1Size','Velikost glavnega naslova',12,96,1,'px')+range('h2Size','Velikost naslovov H2',12,80,1,'px'):'')+selectControl('weight','Krepkost',[['400','Običajno · 400'],['700','Krepko · 700']])+checkbox('italic','Ležeči tisk')+checkbox('uppercase','Prikaz z velikimi črkami')+`<div class="font-specimen" style="font-family:${e(C.FONTS[v.font].css)}">I l 1 · O 0<br>č š ž · Č Š Ž<small>Primerjaj oblike in razlikovanje znakov.</small></div><p id="font-detection" class="font-warning"></p><details class="info-box"><summary>Primerjaj tri pisave</summary>${['arial','verdana','georgia'].map(k=>`<p class="font-compare" style="font-family:${e(C.FONTS[k].css)}">I l 1 · O 0 · č š ž<span>${e(C.FONTS[k].name)}; če je nameščena</span></p>`).join('')}</details><div class="info-box"><strong>Pisava ni certifikat.</strong> WCAG ne določa ene obvezne pisave. 18 px je začetno priporočilo te aplikacije, ne univerzalna zahteva. <a href="${C.SOURCES['1.4.4']}" target="_blank" rel="noopener noreferrer">W3C: povečanje besedila</a></div>`;
+ if(ui.tab==='space')box.innerHTML=range('line','Razmik med vrsticami',.9,3,.05,'× velikost')+range('paragraph','Razmik za odstavkom',0,4,.1,'em')+range('letter','Razmik med črkami',-.05,.3,.01,'em')+range('word','Razmik med besedami',0,.5,.01,'em')+(global?range('width','Širina besedilnega stolpca',25,100,1,'ch','ch je širina znaka 0 v pisavi; ni natančno štetje znakov.'):'')+selectControl('align','Poravnava',[['left','Leva'],['center','Sredinska'],['right','Desna'],['justify','Obojestranska']])+checkbox('fixedBox','Omeji višino učnega navodila','Učna nastavitev za raziskovanje odrezane vsebine.')+(state.settings.fixedBox?range('boxHeight','Višina omejenega polja',40,300,1,'px'):'')+`<div class="info-box"><strong>Začetni razmik ≠ preizkus WCAG.</strong> Merilo 1.4.12 preverja izgubo vsebine pri uporabnikovi spremembi razmikov. <button type="button" class="text-button" id="test-spacing">Odpri preizkus razmikov</button><a href="${C.SOURCES['1.4.12']}" target="_blank" rel="noopener noreferrer">Razlaga W3C</a></div>`;
+ if(ui.tab==='color')renderColorControls(box);
+ if(ui.tab==='content')renderContentControls(box);
+ box.querySelectorAll('[data-setting]').forEach(input=>{
+  const handler=()=>{const key=input.dataset.setting;let val=input.type==='checkbox'?input.checked:input.value;
+   if(input.type==='number'||input.type==='range'||key==='weight'){val=Number(val);if(!Number.isFinite(val)||!input.checkValidity()){input.classList.add('invalid');input.setAttribute('aria-invalid','true');input.setAttribute('aria-describedby','toast');toast('Vnesi veljavno vrednost med '+input.min+' in '+input.max+' (korak '+input.step+').',true);return;}input.classList.remove('invalid');input.removeAttribute('aria-invalid');input.removeAttribute('aria-describedby');}
+   const sibling=box.querySelector(input.type==='range'?`#set-${key}`:`#slider-${key}`);if(sibling)sibling.value=val;
+   updateSetting(key,val);if(['font','fixedBox'].includes(key))renderControls();if(key==='font')detectFont();
+  };input.addEventListener(input.type==='range'?'input':'change',handler);
+ });
+ if($('test-spacing'))$('test-spacing').addEventListener('click',()=>activateTest('spacing','spacing'));
+ if(ui.tab==='type')detectFont();
+}
+function detectFont(){const out=$('font-detection');if(!out)return;const f=C.FONTS[selectionStyle().font];if(selectionStyle().font==='system'){out.textContent='Uporablja se sistemski nabor brskalnika/OS. Dejanski glifi so odvisni od naprave.';return;}try{const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),sample='mmmmmmmmmmlliI010čšž';let detected=false;for(const fallback of ['monospace','serif','sans-serif']){ctx.font=`72px ${fallback}`;const base=ctx.measureText(sample).width;ctx.font=`72px "${f.name}", ${fallback}`;if(Math.abs(ctx.measureText(sample).width-base)>.1)detected=true;}out.textContent=detected?`${f.name}: zaznana po primerjavi širine vzorca. Posamezni glifi lahko uporabljajo nadomestno pisavo.`:`${f.name}: ni zaznana; verjetno se uporablja nadomestna pisava iz nabora ${f.css}.`;}catch{out.textContent='Zahtevani nabor: '+f.css+'. Dejanske pisave ni bilo mogoče zaznati.';}}
+function colorOptions(){return ui.selected==='all'?['text','background','heading','link','panel','panelText','button','buttonText','indicator']:['fg','bg'];}
+function pair(){const v=selectionStyle(),g=state.settings,k=ui.colorTarget,b=selectedBlock();let variable=v[k]??g[k],other=g.background,target=C.threshold(g.size,g.weight);
+ if(k==='background'){other=g.text;}if(k==='heading')target=C.threshold(g.h2Size,700);
+ if(k==='panel')other=g.panelText;if(k==='panelText')other=g.panel;
+ if(k==='button'){other=g.buttonText;target=C.threshold(g.size,700);}if(k==='buttonText'){other=g.button;target=C.threshold(g.size,700);}
+ if(k==='indicator'){other=g.background;target=3;}
+ if(k==='fg'||k==='bg'){other=k==='fg'?v.bg:v.fg;target=C.threshold(v.size,v.weight);}
+ return{variable,other,target};}
+function renderColorControls(box){const opts=colorOptions();if(!opts.includes(ui.colorTarget))ui.colorTarget=opts[0];const {variable,other,target}=pair(),pal=window.LabPalettes[ui.palette];
+ box.innerHTML=`<div class="control"><label for="color-target">Barva za urejanje</label><select id="color-target">${opts.map(k=>`<option value="${k}" ${k===ui.colorTarget?'selected':''}>${e(C.LABELS[k])}</option>`).join('')}</select></div><div class="control"><label for="color-hex">Barva HEX</label><div class="color-row"><input type="color" id="color-picker" value="${variable}" aria-label="Izberi barvo"><input type="text" id="color-hex" value="${variable}" maxlength="7" pattern="#[0-9A-Fa-f]{6}" aria-describedby="color-help"></div><small id="color-help">Neprosojna barva #RRGGBB; brez prelivov ali slikovnih ozadij.</small></div><div class="info-box"><strong id="pair-ratio">${C.ratioLabel(C.contrast(variable,other),target)}</strong> v izbrani kombinaciji. Prag ${target.toLocaleString('sl-SI')} : 1. Druga barva: ${e(other)}.<br>${ui.colorTarget==='heading'?'Prag temelji na H2; vse naslove in njihove prilagoditve preveri v rezultatih.':''}</div><div class="control"><label for="palette-select">Barvna paleta</label><select id="palette-select">${Object.entries(window.LabPalettes).map(([k,p])=>`<option value="${k}" ${k===ui.palette?'selected':''}>${e(p.name)}</option>`).join('')}</select></div><div class="palette-grid">${pal.colors.map(x=>`<button type="button" class="swatch" data-swatch="${x.hex}" style="--swatch:${x.hex}" aria-label="${e(x.name)} ${x.hex}; uporabi za ${e(C.LABELS[ui.colorTarget])}" title="${e(x.name)} · ${x.hex}"></button>`).join('')}</div><p class="palette-source">${e(pal.note)} ${pal.source?`<a href="${e(pal.source)}" target="_blank" rel="noopener noreferrer">Vir palete</a>`:''}</p><button type="button" class="text-button" id="import-palette">Uvozi lastno paleto</button><label class="checkbox-row"><input id="lock-palette" type="checkbox" ${ui.lockPalette?'checked':''}><span>Predlagaj samo obstoječe odtenke palete</span></label><button type="button" id="suggest-colors" class="button secondary wide">Predlagaj izboljšavo</button><div id="color-suggestions"></div><div class="info-box">Predlog se ne uporabi sam. Izberi gumb »Uporabi«. Uporaba sekundarnih barv UL ni presoja skladnosti s celotnim CGP.</div>`;
+ box.querySelector('label[for="color-target"]').textContent='Barva za urejanje';$('color-picker').setAttribute('aria-label','Izberi barvo');
+ $('color-target').addEventListener('change',ev=>{ui.colorTarget=ev.target.value;renderControls();});
+ $('color-picker').addEventListener('change',ev=>{updateSetting(ui.colorTarget,C.hex(ev.target.value));renderControls();});
+ $('color-hex').addEventListener('change',ev=>{try{const c=C.hex(ev.target.value);ev.target.removeAttribute('aria-invalid');updateSetting(ui.colorTarget,c);renderControls();}catch(err){ev.target.setAttribute('aria-invalid','true');ev.target.classList.add('invalid');toast(err.message,true);}});
+ $('palette-select').addEventListener('change',ev=>{ui.palette=ev.target.value;renderControls();});
+ box.querySelectorAll('[data-swatch]').forEach(b=>b.addEventListener('click',()=>{updateSetting(ui.colorTarget,b.dataset.swatch);renderControls();toast('Barva je uporabljena za izbrano vlogo.');}));
+ $('lock-palette').addEventListener('change',ev=>{ui.lockPalette=ev.target.checked;});$('import-palette').addEventListener('click',()=>$('palette-file').click());
+ $('suggest-colors').addEventListener('click',()=>{const a=pair(),colors=window.LabPalettes[ui.palette].colors;let suggestions=C.suggestions(a.variable,a.other,a.target,colors);if(ui.lockPalette)suggestions=suggestions.filter(s=>colors.some(c=>c.hex.toUpperCase()===s.color));$('color-suggestions').innerHTML=suggestions.length?suggestions.map(s=>`<div class="suggestion-card"><span class="suggestion-dot" style="--swatch:${s.color}" aria-hidden="true"></span><span>${e(s.name)}<br><strong>${s.color}</strong><br>${C.ratioLabel(s.ratio,a.target)}</span><button type="button" class="button secondary small" data-apply-color="${s.color}">Uporabi</button></div>`).join(''):'<p class="notice">V izbrani paleti ni ustreznega odtenka za to kombinacijo. Spremeni ozadje ali vlogo barve.</p>';$('color-suggestions').querySelectorAll('[data-apply-color]').forEach(b=>b.addEventListener('click',()=>{updateSetting(ui.colorTarget,b.dataset.applyColor);renderControls();toast('Izbrani predlog je uporabljen.');}));});
+}
+function renderContentControls(box){const b=selectedBlock();box.innerHTML=`<label>Naslov projekta<input id="project-title" value="${e(state.title)}" maxlength="160"></label><p class="control-hint">Navadno besedilo se ne razlaga kot HTML. Do 40 elementov; brez zunanjih skript.</p><div class="content-list">${state.blocks.map(x=>`<button type="button" class="${x.id===ui.selected?'active':''}" data-edit-block="${e(x.id)}">${e(C.TYPES[x.type])} · ${e(x.text.slice(0,30))}</button>`).join('')}</div><div class="control"><label for="new-block-type">Nov element</label><select id="new-block-type">${Object.entries(C.TYPES).map(([k,v])=>`<option value="${k}" ${k==='p'?'selected':''}>${e(v)}</option>`).join('')}</select></div><button type="button" id="add-block" class="button secondary wide">Dodaj element</button>${b?`<form id="content-form" class="content-editor"><h3>Uredi izbrani element</h3><label>Strukturna vloga<select id="block-type">${Object.entries(C.TYPES).map(([k,v])=>`<option value="${k}" ${k===b.type?'selected':''}>${e(v)}</option>`).join('')}</select></label><label>${b.type==='table'?'Vrstice; stolpce loči z znakom |':b.type==='list'?'Vsaka postavka v svoji vrstici':'Besedilo / vprašanje'}<textarea id="block-text" rows="6" maxlength="8000">${e(b.text)}</textarea></label>${b.type==='link'?`<label>Naslov povezave<input type="url" id="block-url" value="${e(b.url)}" required></label>`:''}${b.type==='quiz'?`<label>Odgovori: vsak v svoji vrstici (2–5)<textarea id="block-answers" rows="4">${e(b.answers.join('\n'))}</textarea></label><label>Številka pravilnega odgovora<input type="number" id="block-correct" min="1" max="5" value="${b.correct+1}"></label>`:''}${['table','image'].includes(b.type)?`<label>Vidni naslov / opis<input id="block-caption" value="${e(b.caption||'')}" maxlength="1000"></label>`:''}${b.type==='table'?`<label class="checkbox-row"><input type="checkbox" id="block-header" ${b.headerRow?'checked':''}><span>Prva vrstica vsebuje stolpčne glave</span></label>`:''}${b.type==='image'?`<label>Alternativno besedilo<textarea id="block-alt" rows="3">${e(b.alt||'')}</textarea></label><label class="checkbox-row"><input type="checkbox" id="block-decorative" ${b.decorative?'checked':''}><span>Slika je dekorativna (alt je prazen)</span></label><button type="button" id="upload-image" class="button secondary small">Naloži sliko (največ 1,5 MB)</button><p class="control-hint">Pred menjavo slike najprej shrani besedilne spremembe. PNG, JPEG, WebP ali GIF; slika ostane lokalno.</p>`:''}<button type="submit" class="button primary wide">Shrani vsebino elementa</button><div class="row wrap"><button type="button" id="move-up" class="button secondary small">Premakni gor</button><button type="button" id="move-down" class="button secondary small">Premakni dol</button><button type="button" id="delete-block" class="text-button">Odstrani</button></div></form>`:'<p class="info-box">Izberi element, da urediš vsebino, strukturno vlogo in vrstni red.</p>'}<hr><label class="checkbox-row"><input type="checkbox" data-setting="headingTags" ${state.settings.headingTags?'checked':''}><span>Uporabi strukturne oznake H1–H3</span></label><label class="checkbox-row"><input type="checkbox" data-setting="underline" ${state.settings.underline?'checked':''}><span>Podčrtaj povezave</span></label><label class="checkbox-row"><input type="checkbox" data-setting="labels" ${state.settings.labels?'checked':''}><span>Ob barvi prikaži besedilni odziv</span></label>`;
+ $('project-title').addEventListener('change',ev=>{const title=ev.target.value.trim()||'Moje e-gradivo';mutate(()=>{state.title=title;},'Spremenjen naslov projekta.');});
+ box.querySelectorAll('[data-edit-block]').forEach(x=>x.addEventListener('click',()=>selectBlock(x.dataset.editBlock)));
+ $('add-block').addEventListener('click',()=>{if(state.blocks.length>=40){toast('Projekt lahko vsebuje največ 40 elementov.',true);return;}const type=$('new-block-type').value,id='element-'+Date.now().toString(36);mutate(()=>{const newB={id,type,text:type==='table'?'Kategorija | Vrednost\nPrimer | 1':type==='list'?'Prva postavka\nDruga postavka':'Novo besedilo'};initBlock(newB);state.blocks.push(newB);ui.selected=id;},'Dodan element: '+C.TYPES[type],{controls:true});});
+ if(!b)return;
+ $('block-type').addEventListener('change',ev=>{const type=ev.target.value;mutate(()=>{const x=selectedBlock();x.type=type;initBlock(x);},'Spremenjena strukturna vloga elementa.',{controls:true});});
+ $('content-form').addEventListener('submit',ev=>{ev.preventDefault();try{const x=C.clone(selectedBlock());x.text=$('block-text').value;
+  if(x.type==='link'){x.url=C.safeURL($('block-url').value);if(!x.url)throw new Error('Uporabi veljaven naslov https ali http.');}
+  if(x.type==='quiz'){x.answers=$('block-answers').value.split('\n').map(x=>x.trim()).filter(Boolean);x.correct=Number($('block-correct').value)-1;if(x.answers.length<2||x.answers.length>5||x.correct<0||x.correct>=x.answers.length)throw new Error('Vprašanje potrebuje 2–5 odgovorov in veljavno številko pravilnega odgovora.');}
+  if(['image','table'].includes(x.type))x.caption=$('block-caption').value;if(x.type==='table')x.headerRow=$('block-header').checked;
+  if(x.type==='image'){x.alt=$('block-alt').value;x.decorative=$('block-decorative').checked;}
+  const cleaned=C.cleanBlocks([x])[0];mutate(()=>{state.blocks[state.blocks.findIndex(y=>y.id===x.id)]=cleaned;},'Urejena vsebina: '+C.TYPES[x.type],{controls:true});toast('Vsebina elementa je shranjena.');
+ }catch(err){toast(err.message,true);}});
+ for(const [id,step]of [['move-up',-1],['move-down',1]]){$(id).disabled=state.blocks.indexOf(b)+step<0||state.blocks.indexOf(b)+step>=state.blocks.length;$(id).addEventListener('click',()=>mutate(()=>{const i=state.blocks.findIndex(x=>x.id===ui.selected);[state.blocks[i],state.blocks[i+step]]=[state.blocks[i+step],state.blocks[i]];},'Spremenjen vrstni red elementov.',{controls:true}));}
+ $('delete-block').addEventListener('click',()=>{if(state.blocks.length===1){toast('V gradivu mora ostati vsaj en element.',true);return;}confirmAction('Odstraniš izbrani element in njegove prilagoditve?',()=>mutate(()=>{state.blocks=state.blocks.filter(x=>x.id!==ui.selected);delete state.overrides[ui.selected];ui.selected='all';},'Odstranjen element.',{controls:true}));});
+ if($('upload-image'))$('upload-image').addEventListener('click',()=>$('image-file').click());
+}
+function initBlock(b){if(b.type==='link'&&!b.url)b.url='https://www.w3.org/WAI/';if(b.type==='quiz'){b.answers??=['Prvi odgovor','Drugi odgovor'];b.correct??=0;}if(b.type==='table'){b.caption??='Naslov podatkovne tabele';b.headerRow??=true;}if(b.type==='image'){b.caption??='';b.alt??='';b.decorative??=false;b.imageData??='';}}
+$('image-file').addEventListener('change',async ev=>{try{const f=ev.target.files[0];if(!f)return;if(f.size>1572864)throw new Error('Slika je večja od 1,5 MB. Zmanjšaj jo pred uvozom.');if(!['image/png','image/jpeg','image/webp','image/gif'].includes(f.type))throw new Error('Podprti so PNG, JPEG, WebP in GIF.');const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f);});const b=selectedBlock();if(!b||b.type!=='image')throw new Error('Najprej izberi slikovni element.');mutate(()=>{b.imageData=data;},'Naložena lokalna slika.',{controls:true});toast('Slika je dodana. Preveri alternativno besedilo.');}catch(err){toast(err.message,true);}finally{ev.target.value='';}});
+$('undo').addEventListener('click',()=>{if(!ui.undo.length)return;const previous=ui.undo.pop(),nextRev=state.revision+1;state=previous;state.revision=nextRev;state.checkedRevision=-1;state.history.push({at:new Date().toISOString(),text:'Razveljavljena zadnja sprememba; ročne presoje je treba ponoviti.'});ui.visited={};ui.before=false;renderAll();save();toast('Zadnja sprememba je razveljavljena.');});
+$('clear-overrides').addEventListener('click',()=>mutate(()=>{delete state.overrides[ui.selected];},'Odstranjene prilagoditve izbranega elementa.',{controls:true}));
+$('reset-settings').addEventListener('click',()=>confirmAction('Ponastavitev vrne začetno oblikovanje in vsebino te dejavnosti. Utemeljitve ostanejo, ročne presoje pa je treba ponoviti. Nadaljuješ?',()=>mutate(()=>{state.settings=C.clone(state.baseline.settings);state.overrides=C.clone(state.baseline.overrides);state.blocks=C.clone(state.baseline.blocks);ui.selected='all';},'Ponastavitev na začetno gradivo.',{controls:true})));
+$('readable-preview').addEventListener('click',()=>{
+ ui.view=ui.view==='accessible'?'normal':'accessible';ui.before=false;syncBefore();renderPreview();
+ toast(ui.view==='accessible'?'Berljiv prikaz je vključen. Uporabljene so osebne nastavitve dostopnosti; shranjeni izdelek ni spremenjen.':'Znova je prikazan izvirni videz izdelka za preverjanje.');
+});
+document.addEventListener('lab:accessibilitychange',()=>{if(ui.view==='accessible')renderPreview();});
+function syncBefore(){$('toggle-before').setAttribute('aria-pressed',String(ui.before));$('toggle-before').textContent=ui.before?'Pokaži potem':'Pokaži prej';}
+$('toggle-before').addEventListener('click',()=>{ui.before=!ui.before;syncBefore();renderPreview();});
+$('view-mode').addEventListener('change',ev=>{ui.view=ev.target.value;ui.before=false;syncBefore();renderPreview();});
+const viewTexts={normal:'Izberi element s klikom na besedilo ali s seznamom v nastavitvah. Povezave in učno vprašanje so interaktivni.',spacing:'Preizkus 1.4.12: vrstice 1,5; za odstavkom 2 em; črke 0,12 em; besede 0,16 em. Drugo oblikovanje se ne popravi. Preglej izgubo vsebine.',zoom:'Učni preizkus: velikosti besedila se podvojijo. To ni dejanski zoom brskalnika. Končno preverjanje opravi tudi v novem zavihku s povečavo brskalnika.',narrow:'Prikazni okvir ima širino 320 CSS px. Preveri vsebino in potrebo po pomikanju v obe smeri; tabele imajo lahko izjeme.',neutral:'Barve so nadomeščene z nevtralnimi. To ni simulacija vida konkretne osebe. Preizkusi pomen odzivov in drugih oznak.',structure:'Preglej seznam strukturnih vlog in njihovo smiselno zaporedje. Strukturna oznaka ni isto kot velikost besedila.',accessible:'Berljiv prikaz ohrani vsebino, uporabi varne začetne nastavitve, vidne oznake in tvoje osebne nastavitve dostopnosti. Shranjeni izdelek in rezultati preverjanja se ne spremenijo.'};
+function renderPreview(){$('readable-preview').setAttribute('aria-pressed',String(ui.view==='accessible'));const frame=$('lesson-frame'),s=ui.before?{...state,...state.baseline}:state;$('view-mode').value=ui.view;$('preview-canvas').classList.toggle('narrow',ui.view==='narrow');$('view-description').textContent=(ui.before?'PRIKAZ PRED SPREMEMBAMI. ':'')+viewTexts[ui.view];frame.srcdoc=P.lesson(s,ui.view,false);}
+$('lesson-frame').addEventListener('load',()=>{const frame=$('lesson-frame');try{const doc=frame.contentDocument;if(!doc?.body)return;if(ui.view==='accessible')window.LabAccessibility.applyToLesson(doc);P.wireQuiz(doc);
+ doc.addEventListener('click',ev=>{if(ev.target.closest('input,button,a,label'))return;const b=ev.target.closest('[data-block]');if(b&&!ui.before)selectBlock(b.dataset.block);});
+ const measure=()=>{const main=doc.querySelector('main');if(!main)return;const clipped=[...doc.querySelectorAll('.type-callout')].filter(x=>x.scrollHeight>x.clientHeight+2&&getComputedStyle(x).overflow==='hidden');const overflow=doc.documentElement.scrollWidth>doc.documentElement.clientWidth+2;
+  $('preview-diagnostic').textContent=clipped.length?`Diagnostični namig: ${clipped.length} polje/-i z odrezano vsebino. Zapiši ugotovitev v ročnem preizkusu.`:overflow?'Diagnostični namig: prikaz sega prek širine okvirja. Preveri vzrok in izjeme.':`Širina okvirja: ${doc.documentElement.clientWidth} CSS px. Ni zaznanega prelivanja s tem preprostim testom; ročni pregled ostaja potreben.`;
+  const needed=Math.max(650,Math.ceil(main.getBoundingClientRect().bottom+doc.defaultView.scrollY+24));if(Math.abs(frame.clientHeight-needed)>2)frame.style.height=needed+'px';
+ };requestAnimationFrame(measure);doc.fonts?.ready.then(measure);frame._resizeObserver?.disconnect();frame._resizeObserver=new ResizeObserver(measure);frame._resizeObserver.observe(doc.querySelector('main'));doc.addEventListener('click',()=>requestAnimationFrame(measure));
+ }catch{toast('Predogleda ni bilo mogoče pripraviti. Poskusi odpreti aplikacijo prek lokalnega strežnika.',true);}});
+function renderDescription(){$('text-description').innerHTML=`<p><strong>${e(state.title)}</strong>. Trenutna revizija ${state.revision}. ${e(C.SCENARIOS[state.scenario])}.</p><ol>${state.blocks.map(b=>{const v=C.blockStyle(state,b);return `<li><strong>${e(C.TYPES[b.type])}</strong>: ${e(b.text)}<br>Pisava ${e(C.FONTS[v.font].name)}, ${v.size.toLocaleString('sl-SI')} px; višina vrstice ${v.line.toLocaleString('sl-SI')}; barva ${v.fg} na ${v.bg}.${b.type==='image'?'<br>Alternativa: '+e(b.decorative?'označeno kot dekorativno':b.alt||'ni vpisana'):''}</li>`;}).join('')}</ol>`;}
+function renderResultsInner(){const hidden=state.mode==='fix'&&!state.checkedAt,checks=C.evaluate(state),base=checks.filter(c=>c.level!=='AAA'&&c.method!=='scope'),n={pass:0,fail:0,manual:0};base.forEach(c=>n[['pass','fail'].includes(c.status)?c.status:'manual']++);
+ $('audit-state').textContent=state.checkedRevision===state.revision?`Preverjeno: revizija ${state.revision}. Izvoz vsebuje trenutne izračune in ročne zapise.`:state.checkedAt?'Gradivo je spremenjeno. Za izvoz znova klikni »Preveri trenutno gradivo«.':state.mode==='fix'?'Najprej zapiši začetno presojo, nato vključi preverjanje.':'Samodejni izračuni se sproti osvežujejo. Za izvoz potrdi preverjanje.';
+ $('result-counts').innerHTML=hidden?'':`<div><strong>${n.pass}</strong><span>Ustrezno</span></div><div class="fail-count"><strong>${n.fail}</strong><span>Težave</span></div><div class="manual-count"><strong>${n.manual}</strong><span>Ročno</span></div>`;
+ document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b.dataset.filter===ui.filter);b.setAttribute('aria-pressed',String(b.dataset.filter===ui.filter));});
+ let arr=checks.filter(c=>ui.filter==='aaa'?c.level==='AAA':c.level!=='AAA'&&c.method!=='scope'&&(ui.filter==='all'||c.status!=='pass'));
+ $('results-list').innerHTML=hidden?'<div class="empty-state"><h3>Najprej tvoja presoja.</h3><p>Preglej primer ter zapiši težave in prednostne izboljšave. Samodejno povratno informacijo odpri z gumbom za preverjanje.</p></div>':arr.length?arr.map(c=>`<details class="result-item" data-check="${e(c.id)}"><summary>${e(c.title)}<span class="badge ${c.status}">${e(C.STATUS[c.status])}</span></summary><p class="result-meta">WCAG ${e(c.sc)} · ${e(c.level)} · ${c.method==='manual'?'ročni zapis študenta':'samodejno, omejen obseg'}</p><p>${e(c.detail)}</p>${c.suggestion?'<p>'+e(c.suggestion)+'</p>':''}${c.blockId?`<button type="button" class="text-button" data-result-element="${e(c.blockId)}">Uredi ta element</button>`:''}<p><a href="${e(c.source)}" target="_blank" rel="noopener noreferrer">Razlaga merila W3C ↗</a></p></details>`).join(''):'<div class="empty-state"><h3>V tem filtru ni odprtih težav.</h3><p>To ne potrjuje celotne skladnosti. Preglej ročne ugotovitve, ostala merila in končno gradivo.</p></div>';
+ $('results-list').querySelectorAll('[data-result-element]').forEach(b=>b.addEventListener('click',()=>{selectBlock(b.dataset.resultElement);setTab('color');$('settings-title').scrollIntoView({block:'start'});$('element-select').focus();}));
+ $('recommendations').innerHTML=hidden?'<p>Priporočila se odprejo po začetni presoji in prvem preverjanju.</p>':C.recommendations(state).map(x=>'<p>'+e(x)+'</p>').join('');
+}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{ui.filter=b.dataset.filter;renderResults();}));
+$('run-check').addEventListener('click',()=>{if(state.mode==='fix'&&!state.precheck.trim()){toast('Pred preverjanjem zapiši svojo začetno presojo.',true);$('precheck').setAttribute('aria-invalid','true');$('precheck').setAttribute('aria-describedby','toast');$('precheck').focus();return;}state.checkedRevision=state.revision;state.checkedAt=new Date().toISOString();save();renderResults();toast('Trenutno gradivo je preverjeno. Izvoz vključuje tudi odprte težave in ročne presoje.');});
+function activateTest(view,id){ui.view=view;ui.before=false;ui.visited[id]=state.revision;syncBefore();renderPreview();$('preview-section').scrollIntoView({block:'start'});$('view-mode').focus();toast('Preizkus je odprt. Preglej gradivo in nato zapiši svojo ugotovitev.');}
+function renderManualInner(){const previous=new Set([...$('manual-list').querySelectorAll('details[open]')].map(x=>x.dataset.manual));const applicable=C.MANUAL.filter(m=>!m.applies||state.blocks.some(b=>b.type===m.applies));let done=0;
+ $('manual-list').innerHTML=applicable.map(m=>{const r=state.manual[m.id],current=r&&r.revision===state.revision,status=current&&r.status!=='pending'?r.status:r?'stale':'manual';if(['pass','fail'].includes(status))done++;
+ return `<details class="manual-item" data-manual="${m.id}" ${previous.has(m.id)?'open':''}><summary>${e(m.name)} <span class="badge ${status}">${e(C.STATUS[status])}</span></summary><p class="manual-help">${e(m.help)}</p><div class="row wrap"><button type="button" class="button secondary small" data-test="${m.id}">Odpri preizkus</button><a href="${C.SOURCES[m.sc]}" target="_blank" rel="noopener noreferrer" class="small-text">WCAG ${m.sc} (${m.level})</a></div><label>Rezultat presoje<select id="manual-status-${m.id}"><option value="pending" ${!current?'selected':''}>Še ni preverjeno</option><option value="pass" ${current&&r.status==='pass'?'selected':''}>Preverjeno – ustrezno</option><option value="fail" ${current&&r.status==='fail'?'selected':''}>Preverjeno – neustrezno</option></select></label><label>Ugotovitev in dokaz (kaj in kako si preveril/-a)<textarea id="manual-note-${m.id}" rows="3" placeholder="Zapiši uporabljeni preizkus in opažanje.">${e(r?.note||'')}</textarea></label><button type="button" class="button primary small" data-save-manual="${m.id}">Shrani ročno presojo</button>${r&&!current?'<p class="control-hint">Prejšnja opomba je ohranjena, rezultat pa po spremembi ni več veljaven.</p>':''}</details>`;
+ }).join('');$('manual-progress').textContent=`${done} / ${applicable.length} zabeleženih presoj`;
+ $('manual-list').querySelectorAll('[data-test]').forEach(b=>b.addEventListener('click',()=>{const m=C.MANUAL.find(x=>x.id===b.dataset.test);activateTest(m.test,m.id);}));
+ $('manual-list').querySelectorAll('[data-save-manual]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.saveManual,status=$('manual-status-'+id).value,note=$('manual-note-'+id).value.trim();if(status==='pending'){toast('Izberi ugotovitev po opravljenem preizkusu.',true);$('manual-status-'+id).setAttribute('aria-invalid','true');$('manual-status-'+id).setAttribute('aria-describedby','toast');$('manual-status-'+id).focus();return;}if(!note){toast('Dodaj konkretno ugotovitev oziroma dokaz preizkusa.',true);$('manual-note-'+id).setAttribute('aria-invalid','true');$('manual-note-'+id).setAttribute('aria-describedby','toast');$('manual-note-'+id).focus();return;}state.manual[id]={status,note,revision:state.revision,checkedAt:new Date().toISOString()};save();renderManual();renderResults();const btn=$('manual-list').querySelector(`[data-save-manual="${id}"]`);btn.focus();toast('Ročna presoja je shranjena za trenutno revizijo.');}));
+}
+function renderReflections(){$('reflections-list').innerHTML=state.reflections.map((r,i)=>`<section class="reflection-card" aria-labelledby="reflection-title-${i}"><div class="reflection-number" aria-hidden="true">0${i+1}</div><div><h3 id="reflection-title-${i}">Odločitev ${i+1}</h3><div class="two-cols"><label>Spremenil/-a sem …<textarea data-reflection="${i}" data-field="change" rows="3" maxlength="5000">${e(r.change)}</textarea></label><label>To je pomembno, ker …<textarea data-reflection="${i}" data-field="why" rows="3" maxlength="5000">${e(r.why)}</textarea></label></div><div class="two-cols"><label>Vrsta odločitve<select class="reflection-kind" data-reflection="${i}" data-field="kind"><option value="requirement" ${r.kind==='requirement'?'selected':''}>Zahteva WCAG</option><option value="recommendation" ${r.kind==='recommendation'?'selected':''}>Priporočilo za berljivost</option><option value="context" ${r.kind==='context'?'selected':''}>Kontekstualna presoja</option></select></label><label>Učinek sem preveril/-a tako, da …<textarea data-reflection="${i}" data-field="evidence" rows="3" maxlength="5000">${e(r.evidence)}</textarea></label></div></div></section>`).join('');$('reflections-list').querySelectorAll('[data-reflection]').forEach(input=>input.addEventListener('input',()=>{state.reflections[Number(input.dataset.reflection)][input.dataset.field]=input.value;save();reflectionProgress();}));reflectionProgress();}
+function reflectionProgress(){const count=state.reflections.filter(r=>r.change.trim()&&r.why.trim()&&r.evidence.trim()).length;$('reflection-progress').textContent=`${count} / 3 utemeljitve`;}
+function renderAll(){syncSetup();renderSelection();setTab(ui.tab);syncBefore();renderPreview();renderResults();renderManual();renderReflections();renderDescription();$('undo').disabled=!ui.undo.length;}
+function fileName(suffix,ext){return 'dostopno-'+state.title.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').slice(0,50).replace(/-$/,'')+'-'+suffix+'.'+ext;}
+function download(content,name,type='application/json;charset=utf-8'){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+function openHTML(html){const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);}
+function saveProject(){download(JSON.stringify({kind:'dostopno-e-gradivo/project',schemaVersion:1,project:state},null,2),fileName('projekt','json'));toast('Projekt je pripravljen za shranjevanje v datoteko.');}
+$('save-project').addEventListener('click',saveProject);$('export-project-modal').addEventListener('click',saveProject);
+$('open-lesson').addEventListener('click',()=>openHTML(P.lesson(state,'normal',true)));
+$('export-lesson').addEventListener('click',()=>{download(P.lesson(state,'normal',true),fileName('gradivo','html'),'text/html;charset=utf-8');toast('Izvoženo gradivo ohrani trenutne nastavitve, tudi morebitne napake.');});
+function openExport(){const fresh=state.checkedRevision===state.revision,manual=C.evaluate(state).filter(c=>c.method==='manual'&&!['pass','fail'].includes(c.status)).length,ref=state.reflections.filter(r=>r.change.trim()&&r.why.trim()&&r.evidence.trim()).length;$('student-name').value=state.student;$('export-readiness').textContent=fresh?`Preverjanje je aktualno. Ročna področja za dopolnitev: ${manual}. Utemeljitve: ${ref}/3. Izvoz je možen tudi z odprtimi težavami; njihov status bo jasno naveden.`:'Pred izvozom rezultatov klikni »Preveri trenutno gradivo«. Gradivo in projekt lahko shraniš tudi brez tega.';$('export-readiness').classList.toggle('success',fresh);document.querySelectorAll('[data-export]').forEach(b=>b.disabled=!fresh);$('export-dialog').showModal();}
+$('open-export').addEventListener('click',openExport);$('step-export').addEventListener('click',openExport);
+$('student-name').addEventListener('input',ev=>{state.student=ev.target.value;save();});
+document.querySelectorAll('[data-export]').forEach(b=>b.addEventListener('click',()=>{if(state.checkedRevision!==state.revision){toast('Ponovno preveri spremenjeno gradivo.',true);return;}state.student=$('student-name').value;save();const r=C.report(state);switch(b.dataset.export){case'html':download(P.reportHTML(r),fileName('porocilo','html'),'text/html;charset=utf-8');break;case'print':openHTML(P.reportHTML(r));toast('V odprtem poročilu izberi »Natisni / shrani kot PDF«.');return;case'json':download(JSON.stringify(r,null,2),fileName('rezultati','json'));break;case'csv':download(C.reportCSV(r),fileName('rezultati','csv'),'text/csv;charset=utf-8');break;}toast('Rezultati so pripravljeni za shranjevanje.');}));
+$('import-project').addEventListener('click',()=>$('project-file').click());
+async function readJSON(file){if(!file)throw new Error('Datoteka ni izbrana.');if(file.size>25000000)throw new Error('Datoteka je večja od dovoljenih 25 MB.');try{return JSON.parse(await file.text());}catch{throw new Error('Datoteke ni mogoče prebrati kot JSON.');}}
+$('project-file').addEventListener('change',async ev=>{try{const raw=await readJSON(ev.target.files[0]);let imported;
+ if(raw.kind==='dostopno-e-gradivo/task'){if(raw.schemaVersion!==1)throw new Error('Nepodprta različica naloge.');imported=C.validateProject(raw.project);imported.mode='fix';imported.student='';imported.precheck='';imported.priorities='';imported.reflections=C.createState().reflections;imported.manual={};imported.checkedRevision=-1;imported.checkedAt=null;imported.hintsShown=0;imported.task={title:String(raw.title||'Učna naloga').slice(0,160),instructions:String(raw.instructions||'').slice(0,8000),hints:Array.isArray(raw.hints)?raw.hints.slice(0,3).map(x=>String(x).slice(0,2000)):[]};imported.baseline={settings:C.clone(imported.settings),overrides:C.clone(imported.overrides),blocks:C.clone(imported.blocks)};
+ }else{if(raw.kind!=='dostopno-e-gradivo/project')throw new Error('Izberi datoteko projekta ali naloge. Rezultate študenta odpri v razdelku Za izvajalca.');imported=C.validateProject(raw);imported.checkedRevision=-1;Object.values(imported.manual).forEach(x=>x.revision=-1);}
+ confirmAction('Uvoženi projekt bo nadomestil trenutno delo. Neshranjeno delo prej shrani v datoteko. Nadaljuješ?',()=>{state=imported;ui.selected='all';ui.view='normal';ui.before=false;ui.undo=[];ui.visited={};saveEnabled=true;renderAll();save();toast('Datoteka je odprta. Pred izvozom znova opravi preverjanje.');});
+ }catch(err){toast(err.message,true);}finally{ev.target.value='';}});
+function loadPalette(raw,persist=true){if(raw.kind!=='dostopno-e-gradivo/palette'||!Array.isArray(raw.colors)||!raw.colors.length||raw.colors.length>30)throw new Error('Paleta potrebuje kind in od 1 do 30 barv. Glej examples/paleta.json.');const p={name:String(raw.name||'Lastna paleta').slice(0,100),note:String(raw.note||'Uporabniško vnesena paleta; izvor preveri samostojno.').slice(0,2000),source:C.safeURL(raw.source||''),colors:raw.colors.map(c=>({name:String(c.name||c.hex).slice(0,80),hex:C.hex(c.hex)}))};window.LabPalettes.custom=p;if(persist){try{localStorage.setItem(PALETTE_STORAGE,JSON.stringify({...p,kind:'dostopno-e-gradivo/palette'}));}catch{toast('Paleta je odprta, ni pa je bilo mogoče lokalno shraniti.',true);}}}
+$('palette-file').addEventListener('change',async ev=>{try{loadPalette(await readJSON(ev.target.files[0]));ui.palette='custom';renderControls();toast('Lastna paleta je odprta.');}catch(err){toast(err.message,true);}finally{ev.target.value='';}});
+$('clear-local').addEventListener('click',()=>confirmAction('Izbrišeš lokalni projekt, osebne podatke, lastno paleto in nastavitve dostopnosti v tem brskalniku? Prenesene datoteke se ne izbrišejo.',()=>{clearTimeout(ui.saveTimer);window.LabAccessibility.clear();try{localStorage.removeItem(STORAGE);localStorage.removeItem(PALETTE_STORAGE);}catch{}state=C.createState();ui.undo=[];ui.review=null;ui.selected='all';ui.palette='ulredblue';delete window.LabPalettes.custom;saveEnabled=false;renderAll();$('review-output').innerHTML='<p class="empty-state">Še ni odprtega poročila.</p>';$('save-status').textContent='Lokalni podatki izbrisani';toast('Lokalni podatki so izbrisani. Nova sprememba bo začela nov projekt.');}));
+function showPage(page){const student=page==='student';$('student-view').hidden=!student;$('teacher-view').hidden=student;for(const [id,on]of [['nav-student',student],['nav-teacher',!student]]){$(id).classList.toggle('active',on);if(on)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current');}document.querySelectorAll('.student-skip').forEach(a=>a.hidden=!student);const title=$(student?'app-title':'teacher-title');title.setAttribute('tabindex','-1');title.focus({preventScroll:true});document.title=(student?'Učilnica':'Za izvajalca')+' · Dostopno e-gradivo';window.scrollTo({top:0});}
+$('nav-student').addEventListener('click',()=>showPage('student'));$('nav-teacher').addEventListener('click',()=>showPage('teacher'));
+$('task-form').addEventListener('submit',ev=>{ev.preventDefault();const clean=C.validateProject(state);clean.student='';clean.reflections=C.createState().reflections;clean.manual={};clean.history=[];clean.precheck='';clean.priorities='';clean.checkedRevision=-1;clean.checkedAt=null;clean.revision=0;clean.task=null;clean.hintsShown=0;clean.baseline={settings:C.clone(clean.settings),overrides:C.clone(clean.overrides),blocks:C.clone(clean.blocks)};
+ const task={kind:'dostopno-e-gradivo/task',schemaVersion:1,title:$('teacher-task-title').value,instructions:$('teacher-task-instructions').value,hints:[1,2,3].map(i=>$('teacher-hint-'+i).value).filter(x=>x.trim()),project:clean};download(JSON.stringify(task,null,2),'dostopno-ucna-naloga.json');toast('Naloga je pripravljena. Študent jo odpre z »Odpri projekt / nalogo«.');});
+$('import-report').addEventListener('click',()=>$('report-file').click());
+$('report-file').addEventListener('change',async ev=>{try{const raw=await readJSON(ev.target.files[0]);if(raw.kind!=='dostopno-e-gradivo/report'||raw.schemaVersion!==1)throw new Error('Izberi izvoz rezultati.json.');const s=C.validateProject(raw.project);ui.review=C.report(s);ui.review.exportedAt=String(raw.exportedAt||'').slice(0,80);renderReview();toast('Samodejni rezultati so ponovno izračunani; ročni del je prikazan kot izjava študenta.');}catch(err){toast(err.message,true);}finally{ev.target.value='';}});
+const rubricNames=['Prepoznavanje težav','Ustreznost rešitev','Izvedba preverjanj','Kakovost utemeljitve'];
+function renderReview(){const r=ui.review;if(!r)return;const c=r.checks.filter(c=>c.level!=='AAA'&&c.method!=='scope');$('review-output').innerHTML=`<div class="review-meta"><strong>${e(r.title)}</strong><p>Študent / šifra: ${e(r.student||'Ni navedeno')}<br>Izvoz: ${e(r.exportedAt)}<br>Težave A/AA: ${c.filter(x=>x.status==='fail').length}; potrebni ročni pregledi: ${c.filter(x=>!['pass','fail'].includes(x.status)).length}.</p><p>Samodejno ponovno izračunano iz priloženega projekta. Ročne presoje in avtorstvo niso neodvisno potrjeni.</p></div><div class="row wrap"><button type="button" id="review-open-html" class="button secondary small">Odpri poročilo</button><button type="button" id="review-open-lesson" class="button secondary small">Odpri gradivo</button></div><details><summary>Rezultati preverjanja</summary>${c.map(x=>`<div class="issue-mini"><strong>${e(x.title)}</strong> · ${e(C.STATUS[x.status])}<p>${e(x.detail)}</p></div>`).join('')}</details><details><summary>Utemeljitve študenta</summary>${r.reflections.map((x,i)=>`<h3>Odločitev ${i+1}</h3><p>${e(x.change||'Ni vpisano.')}<br>${e(x.why)}<br><strong>Dokaz:</strong> ${e(x.evidence)}</p>`).join('')}</details><form id="grade-form"><h3>Presoja izvajalca</h3><div class="two-cols">${rubricNames.map((n,i)=>`<label>${e(n)}<select id="grade-${i}" required><option value="">Izberi 0–3</option>${[0,1,2,3].map(v=>`<option value="${v}">${v} točk</option>`).join('')}</select></label>`).join('')}</div><label>Povratna informacija<textarea id="grade-comment" rows="4" required></textarea></label><p id="grade-total">Skupaj: še ni ocenjeno.</p><div class="row wrap"><button type="submit" class="button primary small">Izvozi presojo JSON</button><button type="button" id="grade-html" class="button secondary small">Izvozi presojo HTML</button></div></form>`;
+ $('review-open-html').addEventListener('click',()=>openHTML(P.reportHTML(r)));$('review-open-lesson').addEventListener('click',()=>openHTML(P.lesson(r.project,'normal',true)));
+ for(let i=0;i<4;i++)$('grade-'+i).addEventListener('change',()=>{$('grade-total').textContent='Skupaj: '+[0,1,2,3].reduce((sum,i)=>sum+Number($('grade-'+i).value||0),0)+' / 12 točk. To je pedagoška ocena, ne odstotek dostopnosti.';});
+ const grade=()=>({kind:'dostopno-e-gradivo/assessment',schemaVersion:1,assessedAt:new Date().toISOString(),student:r.student,title:r.title,originalExportedAt:r.exportedAt,rubric:rubricNames.map((name,i)=>({name,score:Number($('grade-'+i).value)})),comment:$('grade-comment').value,total:[0,1,2,3].reduce((sum,i)=>sum+Number($('grade-'+i).value),0),max:12});
+ $('grade-form').addEventListener('submit',ev=>{ev.preventDefault();download(JSON.stringify(grade(),null,2),'dostopno-presoja-izvajalca.json');});
+ $('grade-html').addEventListener('click',()=>{if(!$('grade-form').reportValidity())return;const a=grade();download(`<!doctype html><html lang="sl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Presoja izvajalca</title><style>${P.reportCSS()}</style></head><body><main><h1>Presoja izvajalca</h1><p>${e(a.title)} · ${e(a.student)}</p><p>${e(a.assessedAt)}</p><dl>${a.rubric.map(x=>'<dt>'+e(x.name)+'</dt><dd>'+x.score+' / 3</dd>').join('')}</dl><h2>Skupaj: ${a.total} / 12</h2><p class="preserve">${e(a.comment)}</p><p>Pedagoška ocena ni dokaz skladnosti z WCAG.</p></main></body></html>`,'dostopno-presoja-izvajalca.html','text/html;charset=utf-8');});
+}
+$('open-guide').addEventListener('click',()=>$('guide-dialog').showModal());
+$('guide-content').innerHTML=`<h3>Prilagodi aplikacijo sebi</h3><p>Gumb Dostopnost v glavi odpre povečavo 100–200 %, izbor pisave, razmike in visokokontrastna načina. Nastavitve veljajo za celoten vmesnik in se hranijo ločeno od projekta. Povečava brskalnika ostaja na voljo. Gumb Berljiv prikaz prilagodi le bralno različico učnega primera; izvirnik in izvoz se ne spremenita.</p><h3>1. Izberi način, primer in uporabnika</h3><p>V načinu Raziskuj so izračuni vidni sproti. V načinu Odpravi težave najprej zapiši svojo presojo. V načinu Oblikuj svoje gradivo v zavihku Vsebina sestavi kratko učno stran. Shrani projekt pred menjavo dejavnosti.</p><h3>2. Oblikuj in primerjaj</h3><p>Urejaj celotno gradivo ali izbrani element. Pisave so lokalne: ko pisava ni nameščena, se uporabi nadomestna. Natančna prisotnost posameznih glifov ni zagotovljena. Izbrana paleta vsebuje barvne reference, ne odobritve oblikovanja. Barva sama po sebi ni dostopna ali nedostopna.</p><h3>3. Pravilno razumi zahteve</h3><p>Za običajno besedilo je cilj AA najmanj 4,5 : 1, za veliko besedilo 3 : 1. Veliko besedilo pomeni vsaj 24 CSS px ali 18⅔ CSS px krepko. Pri odločanju se kontrast ne zaokroži. AAA se prikazuje ločeno. <a href="${C.SOURCES['1.4.3']}" target="_blank" rel="noopener noreferrer">Merilo 1.4.3</a></p><p>WCAG ne določa ene obvezne pisave ali univerzalne začetne velikosti. 18 px, širina 64 ch in razmik 1,6 so začetna priporočila laboratorija. Merilo 1.4.12 preverja ohranitev vsebine ob spremembi razmikov, ne zahtevanega začetnega videza. <a href="${C.SOURCES['1.4.12']}" target="_blank" rel="noopener noreferrer">Merilo 1.4.12</a></p><h3>4. Opravi ročne preizkuse</h3><p>Preklop predogleda sam po sebi ni uspešno preverjanje. Preglej vsebino in funkcionalnost ter zapiši dokaz. Pri povečanju uporabi tudi dejanski zoom brskalnika v samostojnem zavihku. Po spremembi oblikovanja ali vsebine se ročne presoje označijo za ponovitev. Dostopna alternativa v predogledu ne spremeni shranjenega projekta.</p><h3>5. Utemelji in izvozi</h3><p>Zapiši tri odločitve. Nato klikni Preveri trenutno gradivo in Izvozi rezultate. Poročilo HTML je primarni berljiv izvoz; JSON vsebuje projekt in dokaze za izvajalca; CSV je tabelarni pregled. Gumb Tisk / PDF odpre poročilo z gumbom za tiskanje, ne izdela certificiranega dostopnega PDF.</p><h3>6. Dostopnost orodja in meje</h3><p>Uporabi tipkovnico, številčna polja ob drsnikih in seznam elementov namesto klikanja v predogledu. Izbirnik barve ima vnos HEX. Navodila in rezultati so dostopni ločeno od namerno neustreznega primera. Preverjen je le navedeni podnabor WCAG, ne vse zahteve ali potrebe vseh učencev. Naslovi, alternative in tabele zahtevajo vsebinsko presojo.</p><h3>7. Zasebnost in podatki</h3><p>Aplikacija ne uporablja analitike, omrežnih pisav, računov, API-ključev ali zunanje baze. Projekt se shranjuje v localStorage tega brskalnika; zasebno brskanje, omejitev prostora in izbris podatkov lahko shranjevanje preprečijo. Varnostna kopija je izvožena datoteka projekta. Na skupnem računalniku po izvozu izberi Izbriši lokalne podatke. Vsebino in slike vnašaj brez občutljivih podatkov. Klik zunanje povezave odpre drugo spletno mesto. Gostovanje ima lahko lastne strežniške dnevnike.</p><h3>Viri</h3><ul>${Object.entries(C.SOURCES).map(([k,v])=>`<li><a href="${v}" target="_blank" rel="noopener noreferrer">WCAG ${k} – razlaga W3C</a></li>`).join('')}<li><a href="https://www.w3.org/WAI/standards-guidelines/atag/" target="_blank" rel="noopener noreferrer">ATAG – dostopna avtorska orodja</a></li><li><a href="https://www.w3.org/WAI/test-evaluate/tools/selecting/" target="_blank" rel="noopener noreferrer">Meje samodejnega preverjanja</a></li><li><a href="${window.LabPalettes.ul.source}" target="_blank" rel="noopener noreferrer">UL – izvor sekundarne barvne palete</a></li></ul><p class="notice">Ustreznost posameznih preverjanj ni potrdilo o popolni skladnosti gradiva ali aplikacije z WCAG.</p>`;
+document.addEventListener('invalid',ev=>{
+ const input=ev.target;input.setAttribute('aria-invalid','true');
+ const label=input.labels?.[0]?.textContent.trim().split('\n')[0]||'Polje';
+ toast(label+': '+(input.validationMessage||'Preveri vnos.'),true);
+},true);
+document.addEventListener('input',ev=>{if(ev.target.matches('input,textarea,select')){ev.target.removeAttribute('aria-invalid');ev.target.classList.remove('invalid');}});
+renderAll();if(loadError)toast(loadError,true);
+// Flush local changes on navigation without relying on a delayed timer.
+window.addEventListener('pagehide',()=>{clearTimeout(ui.saveTimer);if(saveEnabled)try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch{}});
+})();
+
+</script>
+</body>
+</html>

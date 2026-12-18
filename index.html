@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>atlasIKT za OPP</title>
+<meta name="description" content="Atlas učne snovi predmeta IKT v izobraževanju oseb s posebnimi potrebami (UL PEF): zemljevid predavanj, skupin in pojmov s poskusi, učnimi potmi in kvizom.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23fff'/%3E%3Cg fill='none' stroke-width='7'%3E%3Ccircle cx='32' cy='32' r='19' stroke='%23E6E7E8'/%3E%3Cpath d='M32 13a19 19 0 0 1 18 13' stroke='%23E03127'/%3E%3Cpath d='M50 26a19 19 0 0 1-9 22' stroke='%2321409A'/%3E%3Cpath d='M41 48a19 19 0 0 1-22-1' stroke='%2340AEAD'/%3E%3Cpath d='M19 47A19 19 0 0 1 32 13' stroke='%2358595B'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/atlas.css">
+</head>
+<body>
+<a class="skip" href="#vsebina">Preskoči na vsebino</a>
+<header class="glava" id="glava">
+  <div class="glava-vrsta">
+    <a class="znak" href="#/">
+      <svg class="znak-ikona" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><g id="znak-pike"></g></svg>
+      <span class="znak-ime">atlas<b>IKT</b> <span>za OPP</span></span><span class="sr-only">, celoten zemljevid</span>
+    </a>
+    <form class="iskalnik-glava" role="search" id="iskalnik-glava" autocomplete="off" aria-label="Hitro iskanje pojmov">
+      <label class="sr-only" for="isci-glava">Iskanje pojmov</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="isci-glava" name="q" placeholder="Išči pojem …" aria-describedby="predlogi-stanje" spellcheck="false">
+      <p id="predlogi-stanje" class="sr-only" aria-live="polite"></p>
+      <div class="predlogi" id="predlogi" hidden><ul></ul></div>
+    </form>
+    <button type="button" class="meni-gumb" id="meni-gumb" aria-expanded="false" aria-controls="glavni-meni">Meni</button>
+    <nav class="meni" id="glavni-meni" aria-label="Glavna navigacija">
+      <p class="stevec" id="stevec"></p>
+      <ul>
+        <li><button type="button" class="tableta" id="preseneti">Naključni pojem</button></li>
+        <li><a class="tableta" href="#/poti" data-nav="poti">Učne poti</a></li>
+        <li><a class="tableta" href="#/kviz" data-nav="kviz">Kviz</a></li>
+        <li><a class="tableta" href="#/kazalo" data-nav="kazalo">Kazalo</a></li>
+        <li><a class="tableta" href="#/liki" data-nav="liki">Učni primeri</a></li>
+        <li><a class="tableta" href="#/o-atlasu" data-nav="o-atlasu">O atlasu</a></li>
+        <li><button type="button" class="tableta" id="prikaz-gumb" aria-haspopup="dialog">Prilagodi prikaz</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p id="napoved" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+<main id="vsebina" tabindex="-1">
+  <noscript><div class="stran"><h1>atlasIKT za OPP</h1><p>Zemljevid atlasa potrebuje JavaScript. Omogočite ga v brskalniku ali odprite razširjene vodiče v mapi <a href="gradiva/">gradiva</a>.</p></div></noscript>
+</main>
+<footer class="noga" id="noga">
+  <div class="noga-vrsta">
+    <p><b>atlasIKT za OPP</b><br>Atlas učne snovi predmeta IKT v izobraževanju oseb s posebnimi potrebami, Univerza v Ljubljani, Pedagoška fakulteta.</p>
+    <p>Napredek in nastavitve prikaza ostanejo samo v tem brskalniku. Atlas ne uporablja piškotkov, analitike ali zunanjih pisav.</p>
+    <p><a href="#/o-atlasu">O atlasu in virih</a><br><button type="button" class="besedilni" id="ponastavi-napredek">Ponastavi napredek</button></p>
+  </div>
+</footer>
+
+<dialog id="pojem-dialog" class="pojem-dialog" aria-labelledby="pojem-naslov"></dialog>
+
+<dialog id="prikaz" class="mali-dialog" aria-labelledby="prikaz-naslov">
+  <form method="dialog" class="prikaz-obrazec">
+    <div class="dialog-glava">
+      <h2 id="prikaz-naslov">Prilagodi prikaz</h2>
+      <button type="submit" class="krog" aria-label="Zapri nastavitve prikaza">×</button>
+    </div>
+    <p>Nastavitve veljajo za ta atlas v tem brskalniku. Povečava brskalnika (Ctrl ali Cmd in +) deluje tudi naprej.</p>
+    <fieldset>
+      <legend>Velikost besedila</legend>
+      <div class="izbire">
+        <label><input type="radio" name="velikost" value="100"> 100 %</label>
+        <label><input type="radio" name="velikost" value="125"> 125 %</label>
+        <label><input type="radio" name="velikost" value="150"> 150 %</label>
+        <label><input type="radio" name="velikost" value="200"> 200 %</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Barve</legend>
+      <div class="izbire">
+        <label><input type="radio" name="tema" value="svetla"> Svetle</label>
+        <label><input type="radio" name="tema" value="temna"> Temne</label>
+        <label><input type="radio" name="tema" value="kontrast-svetel"> Visok kontrast, črno na belem</label>
+        <label><input type="radio" name="tema" value="kontrast-temen"> Visok kontrast, belo na črnem</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Branje in gibanje</legend>
+      <label class="kljukica"><input type="checkbox" name="razmiki"> Večji razmiki med vrsticami, besedami in črkami</label>
+      <label class="kljukica"><input type="checkbox" name="gibanje"> Brez animacij (zemljevid se premakne takoj)</label>
+    </fieldset>
+    <div class="dialog-noga">
+      <button type="button" class="gumb drugotni" id="prikaz-privzeto">Privzete nastavitve</button>
+      <button type="submit" class="gumb">Končano</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="data/poglavja.js"></script>
+<script src="data/p01.js"></script>
+<script src="data/p02.js"></script>
+<script src="data/p03.js"></script>
+<script src="data/p04.js"></script>
+<script src="data/p05.js"></script>
+<script src="data/p06.js"></script>
+<script src="data/p07.js"></script>
+<script src="data/p08.js"></script>
+<script src="data/p09.js"></script>
+<script src="data/p10.js"></script>
+<script src="data/poti.js"></script>
+<script src="data/slike.js"></script>
+<script src="assets/poskusi.js"></script>
+<script src="assets/atlas.js"></script>
+</body>
+</html>

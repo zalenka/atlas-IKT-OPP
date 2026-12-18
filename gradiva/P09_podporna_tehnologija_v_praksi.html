@@ -1,0 +1,1966 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Situacijski laboratorij za presojo podporne tehnologije. Izmišljeni učni primeri za študente specialne in rehabilitacijske pedagogike.">
+<meta name="color-scheme" content="light dark">
+<title>Podporna tehnologija v praksi</title>
+<style>
+/* UL red, dark blue and neutral surfaces. Accessibility modes intentionally override branding. */
+:root{--red:#E03127;--blue:#0033A0;--ink:#202124;--muted:#58595B;--paper:#F6F6F7;--surface:#FFFFFF;--pale:#EEF2FA;--line:#C9CDD6;--control:#71747D;--onblue:#FFFFFF;--focus:#0033A0;--halo:#FFFFFF;--warning:#FDEEEB;--font:system-ui,-apple-system,"Segoe UI",sans-serif;--lh:1.65;font-family:var(--font);font-size:100%;color:var(--ink);background:var(--paper);color-scheme:light}
+*{box-sizing:border-box}body{margin:0;line-height:var(--lh);font-family:var(--font)}h1,h2,h3,h4,p{margin:0 0 .75em}h1{font-size:2.55rem;line-height:1.18;letter-spacing:-.035em;max-width:25ch}h2{font-size:1.45rem;line-height:1.35}h3{font-size:1.13rem;line-height:1.4}h4{font-size:1rem}p,li,dd,label,summary,button,th,td{overflow-wrap:anywhere}a{color:var(--blue);text-underline-offset:3px}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;line-height:1.45;white-space:normal}input,select,textarea{display:block;width:100%;max-width:100%;min-height:44px;border:1px solid var(--control);border-radius:8px;padding:.7rem;background:var(--surface);color:var(--ink)}select{white-space:normal;text-overflow:clip}textarea{min-height:7rem;resize:vertical;line-height:inherit}input[type=checkbox],input[type=radio]{display:inline-block;width:1.25rem;height:1.25rem;min-height:1.25rem;flex:0 0 1.25rem;accent-color:var(--blue);margin:.2rem 0}label{display:block;font-weight:650;margin-bottom:.4rem}label>span{display:block;font-weight:400;font-size:.93rem;color:var(--muted);margin:.3rem 0}fieldset{border:0;padding:0;margin:0 0 1rem;min-width:0}legend{font-weight:700;margin-bottom:.65rem}ul,ol{padding-left:1.4em}li{margin:.4em 0}blockquote{margin:1rem 0;padding:1.15rem 1.25rem;border-left:4px solid var(--blue);background:var(--pale);font-size:1.08rem}dl{margin:0}dt{font-weight:700;margin-top:1rem}dd{margin:.25rem 0 1rem}hr{border:0;border-top:1px solid var(--line);margin:1.5rem 0}details{margin:.7rem 0}summary{cursor:pointer;font-weight:650;padding:.5rem;min-height:44px}details>div{padding:.75rem}table{width:100%;border-collapse:collapse;margin:1rem 0}th,td{border:1px solid var(--control);text-align:left;vertical-align:top;padding:.65rem}th{background:var(--pale)}caption{text-align:left;font-weight:700;margin-bottom:.6rem}small,.small{font-size:.9rem}[hidden]{display:none!important}button:disabled{cursor:not-allowed;opacity:.65}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:4px;box-shadow:0 0 0 3px var(--halo);scroll-margin:2rem}button:focus:not(:focus-visible){outline:none}.skip{position:absolute;top:-200px;left:1rem;z-index:1000;background:var(--surface);padding:1rem;border:2px solid var(--blue)}.skip:focus{top:1rem}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);border:0}
+.app-header{padding:1.2rem 3%;background:var(--surface);border-top:6px solid var(--red);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}.brand{display:flex;gap:.85rem;align-items:center;flex:1 1 16rem}.brand>div strong{display:block;font-size:1.05rem;line-height:1.3}.brand-sub{display:block;font-size:.78rem;letter-spacing:.11em;color:var(--muted);margin-top:.3rem}.brand-mark{position:relative;display:flex;align-items:center;justify-content:center;min-width:3rem;min-height:3rem;background:var(--blue);color:var(--onblue);border-radius:10px;font-weight:750;letter-spacing:-.03em}.brand-mark span{position:absolute;right:-4px;bottom:-4px;width:.85rem;height:.85rem;border:2px solid var(--surface);background:var(--red);border-radius:50%}.main-nav{display:flex;gap:.15rem;flex-wrap:wrap;align-items:center}.main-nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:4px 4px 0 0;padding:.65rem .75rem;min-height:44px;color:var(--muted);font-size:.92rem;font-weight:650}.main-nav button[aria-current=page]{background:var(--pale);border-bottom-color:var(--blue);color:var(--blue)}.status-bar{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 3%;font-size:.875rem;color:var(--muted);flex-wrap:wrap}.status-bar .version{font-variant-numeric:tabular-nums}.notice{margin:1rem 3%;padding:1rem;background:var(--warning);border:2px solid var(--ink)}#main{max-width:1660px;margin:auto;padding:1.75rem 3% 3rem;min-height:65vh;outline:none}.app-footer{padding:1.25rem 3%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.9rem}.app-footer p{margin:0}.eyebrow{font-size:.82rem;color:var(--blue);letter-spacing:.12em;font-weight:750;text-transform:uppercase}.lead{font-size:1.14rem;max-width:68ch;color:var(--muted)}.muted{color:var(--muted)}.button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:1px solid var(--control);border-radius:8px;padding:.65rem 1rem;background:var(--surface);color:var(--ink);font-weight:650;text-decoration:none}.primary{background:var(--blue);color:var(--onblue);border-color:var(--blue)}.secondary:hover,.button:not(.primary):hover{background:var(--pale)}.primary:hover{filter:brightness(.93)}.text-button{background:none;color:var(--blue);border:0;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:.4rem .3rem;font-size:inherit}.actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:1rem 0}.actions .push{margin-left:auto}.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.5rem;min-width:0;margin:0 0 1.2rem}.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.25rem;min-width:0}.inset{background:var(--pale);border:1px solid var(--line);padding:1rem;border-radius:8px;margin:1rem 0}.warning{background:var(--warning);border-left:5px solid var(--red);padding:1rem;margin:1rem 0}.callout{border-left:4px solid var(--blue);padding:1rem;background:var(--pale);margin:1rem 0}.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:2rem;align-items:center;margin-bottom:1.5rem}.hero-visual{border-left:1px solid var(--line);padding:1.5rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.hero-node{padding:1rem;background:var(--surface);border:1px solid var(--line);border-radius:10px}.hero-node strong{display:block;color:var(--blue);font-size:1.75rem}.hero-node span{display:block;font-size:.9rem}.hero-node.last{border-bottom:4px solid var(--red)}.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}.cases{display:grid;gap:1.25rem;grid-template-columns:repeat(3,minmax(0,1fr))}.case-card{display:flex;flex-direction:column;gap:.7rem}.case-card h2{font-size:1.25rem}.case-card p{margin-bottom:0}.case-card .actions{margin-top:auto}.case-top{display:flex;align-items:center;gap:1rem}.case-number{font-size:2rem;font-weight:750;color:var(--blue);min-width:3rem;line-height:1}.tags{display:flex;gap:.4rem;flex-wrap:wrap}.tag{display:inline-block;font-size:.83rem;padding:.25rem .55rem;border:1px solid var(--line);background:var(--pale);border-radius:5px;color:var(--ink)}.mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}.mode{display:flex;gap:.65rem;background:var(--surface);padding:1rem;border:1px solid var(--control);border-radius:9px;font-weight:400;cursor:pointer}.mode:has(input:checked){border:2px solid var(--blue);background:var(--pale);padding:calc(1rem - 1px)}.mode strong{display:block}.mode small{display:block;font-size:.88rem}.mode input{margin-top:.3rem}.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.5rem}.workspace{display:grid;grid-template-columns:13.5rem minmax(0,1fr) 18rem;gap:1.25rem;align-items:start}.step-nav ol{list-style:none;padding:0;margin:0}.step-nav button{display:flex;align-items:flex-start;gap:.7rem;width:100%;text-align:left;border:0;border-left:3px solid transparent;background:transparent;padding:.85rem .55rem;min-height:44px}.step-nav button[aria-current=step]{border-left-color:var(--blue);background:var(--pale);font-weight:750}.step-num{display:inline-flex;align-items:center;justify-content:center;min-width:1.8rem;min-height:1.8rem;line-height:1;background:var(--pale);color:var(--blue);border:1px solid var(--line);border-radius:50%;font-size:.83rem;font-weight:700}.step-nav small{display:block;font-size:.77rem;color:var(--muted);font-weight:400}.progress{font-size:.9rem;border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem}.stage-title{max-width:none;font-size:1.75rem;margin-top:.4rem}.fields{display:grid;gap:1.2rem}.fields.two{grid-template-columns:repeat(2,minmax(0,1fr))}.field{min-width:0}.hint{font-size:.9rem;color:var(--muted);margin:.3rem 0}.field-error{color:var(--ink);border-left:4px solid var(--red);padding-left:.7rem;font-weight:650}.error-summary{border:2px solid var(--red);background:var(--surface);padding:1rem;margin:1rem 0}.evidence{padding:1.1rem;border:1px solid var(--line);border-radius:8px;margin:1rem 0}.evidence .actions{margin:.4rem 0}.evidence-open{margin-top:.75rem;background:var(--pale);padding:1rem;border-radius:8px}.check{display:flex;align-items:flex-start;gap:.7rem;font-weight:500;margin:1rem 0;cursor:pointer}.option{border:1px solid var(--line);border-radius:10px;padding:1rem;margin:1rem 0}.option:has(input:checked){border-color:var(--blue)}.option .check{margin:.1rem 0}.matrix{display:grid;gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:1rem 0}.feedback{border:1px solid var(--control);border-left:5px solid var(--blue);padding:1rem;margin:1rem 0;border-radius:6px}.feedback.conflict{border-left-color:var(--red);background:var(--warning)}.feedback .kind{font-size:.84rem;font-weight:750;display:block;margin-bottom:.4rem}.feedback p:last-child{margin-bottom:0}.study-card{padding-bottom:1rem;border-bottom:1px solid var(--line);margin-bottom:1rem}.study-card:last-child{border-bottom:none}.side h2{font-size:1.12rem}.side h3{font-size:1rem}.side p,.side li{font-size:.92rem}.side details>div{padding:.4rem 0}.side blockquote{font-size:1rem;padding:.8rem}.side .source-line{font-size:.84rem}.source-line{font-size:.875rem;color:var(--muted);margin-top:1rem}.source-link{font-size:inherit}.stage-footer{border-top:1px solid var(--line);padding-top:1rem;margin-top:1.5rem}.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:start}.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.tool-card{display:flex;flex-direction:column}.tool-card h2{font-size:1.15rem}.flow{padding:.8rem;background:var(--pale);color:var(--blue);font-weight:700;border-radius:7px;margin:.5rem 0 1rem}.tool-card .source-line{margin-top:auto}.filters{display:flex;gap:1rem;flex-wrap:wrap;align-items:end;margin:1rem 0}.filters>div{flex:1 1 15rem}.demo-nav{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}.demo-panel{border:2px solid var(--blue);padding:1.5rem;border-radius:12px;background:var(--surface);margin:1.5rem 0}.scan-grid,.aac-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0}.scan-cell{padding:1.1rem;border:2px solid var(--control);border-radius:8px;min-height:4rem}.scan-cell.current{background:var(--blue);color:var(--onblue);border:3px solid var(--ink)}.aac-grid button{min-height:4.5rem;text-align:center}.aac-grid.large{grid-template-columns:repeat(2,minmax(0,1fr));font-size:1.3rem}.demo-output{padding:1rem;border:2px solid var(--blue);margin:1rem 0;min-height:4rem;background:var(--pale)}.image-example{width:100%;max-width:27rem;height:auto}.rubric-score{display:grid;grid-template-columns:1fr 10rem;gap:1rem;align-items:start;padding:1rem 0;border-bottom:1px solid var(--line)}.rubric-score p{margin:0}.reading-card .scope{padding:1rem;border-left:4px solid var(--blue);background:var(--pale)}.reading-card strong{color:var(--ink)}.reference{padding:1rem 0;border-bottom:1px solid var(--line)}.reference a{overflow-wrap:anywhere}.summary-list>div{border-bottom:1px solid var(--line);padding:.7rem 0}.summary-list strong{display:block}.report-preview{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem}.report-preview h1{font-size:1.7rem;max-width:none}.report-preview h2{font-size:1.3rem}.report-preview p{white-space:pre-wrap}.report-preview .note{padding:1rem;background:var(--pale)}dialog{border:1px solid var(--control);border-radius:14px;background:var(--surface);color:var(--ink);padding:1.5rem;width:min(50rem,95vw);max-height:90vh;overflow:auto}dialog::backdrop{background:#20212499}.dialog-head{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1.25rem}.dialog-head h2{margin:.25rem 0}.dialog-head button{flex-shrink:0}.a11y-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.a11y-grid label{font-weight:600}.a11y-grid .full{grid-column:1/-1}.a11y-sample{background:var(--pale);border:1px solid var(--line);padding:1rem;margin:1rem 0}.a11y-spaced p,.a11y-spaced li,.a11y-spaced label,.a11y-spaced button,.a11y-spaced input,.a11y-spaced textarea,.a11y-spaced select,.a11y-spaced h1,.a11y-spaced h2,.a11y-spaced h3,.a11y-spaced summary,.a11y-spaced td,.a11y-spaced th{letter-spacing:.12em;word-spacing:.16em;line-height:var(--lh)}.a11y-spaced p{margin-bottom:2em}.a11y-custom-line h1,.a11y-custom-line h2,.a11y-custom-line h3,.a11y-custom-line button,.a11y-custom-line input,.a11y-custom-line textarea,.a11y-custom-line select,.a11y-custom-line label{line-height:var(--lh)}.large-ui .cases,.large-ui .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.large-ui .workspace{grid-template-columns:1fr}.large-ui .step-nav ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.large-ui .side{order:3}.large-ui .hero,.large-ui .setup,.large-ui .two-col,.large-ui .mode-grid{grid-template-columns:1fr}.large-ui .hero-visual{border:0;padding:0}.high-light{--red:#000;--blue:#000;--ink:#000;--muted:#000;--paper:#fff;--surface:#fff;--pale:#fff;--line:#000;--control:#000;--onblue:#fff;--focus:#000;--halo:#fff;--warning:#fff;color-scheme:light}.high-dark{--red:#fff;--blue:#fff;--ink:#fff;--muted:#fff;--paper:#000;--surface:#000;--pale:#000;--line:#fff;--control:#fff;--onblue:#000;--focus:#fff;--halo:#000;--warning:#000;color-scheme:dark}.high-light .card,.high-dark .card,.high-light .panel,.high-dark .panel{border-width:2px}.high-dark .main-nav button[aria-current],.high-light .main-nav button[aria-current]{text-decoration:underline}.reduce-motion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(max-width:78em){.workspace{grid-template-columns:12rem minmax(0,1fr)}.side{grid-column:1/-1}.side .side-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.app-header{align-items:flex-start}.main-nav{order:3;flex-basis:100%}}@media(max-width:62em){.cases,.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero,.two-col{grid-template-columns:1fr}.hero-visual{border:0;padding:0}.setup{grid-template-columns:1fr}.mode-grid{grid-template-columns:1fr}.workspace{grid-template-columns:1fr}.step-nav ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side{grid-column:auto}}@media(max-width:42em){h1{font-size:2rem}.cases,.tool-grid,.large-ui .cases,.large-ui .tool-grid,.matrix,.fields.two,.a11y-grid,.side .side-grid,.large-ui .step-nav ol{grid-template-columns:1fr}.step-nav ol{grid-template-columns:1fr}.card,.panel{padding:1rem}.hero-node{padding:.75rem}.main-nav button{flex:1 1 9rem}.brand{flex-basis:12rem}.rubric-score{grid-template-columns:1fr}.scan-grid,.aac-grid,.aac-grid.large{grid-template-columns:repeat(2,minmax(0,1fr))}.actions>*{max-width:100%}.dialog-head{flex-wrap:wrap}.dialog-head button{margin-left:auto}.fields input,.fields textarea{max-width:100%}.table-scroll{overflow:auto;max-width:100%;border:1px solid var(--line)}.large-ui .hero-visual{grid-template-columns:1fr}.report-preview table,.report-preview tbody,.report-preview tr,.report-preview th,.report-preview td{display:block}.report-preview thead{display:none}.report-preview td:before{content:attr(data-label) ': ';font-weight:bold}}@media(forced-colors:active){button,.button,.card,.panel,.scan-cell,.option{border:1px solid CanvasText}.primary,.scan-cell.current{background:Highlight;color:HighlightText}.main-nav button[aria-current],.step-nav button[aria-current]{border:2px solid Highlight}.brand-mark{forced-color-adjust:auto}}@media print{.app-header,.status-bar,.app-footer,.actions,.step-nav,.side,.demo-nav{display:none}#main{padding:0}.workspace,.two-col,.cases{display:block}.card,.panel{break-inside:avoid;box-shadow:none}body{background:white;color:black}a{color:inherit}}
+/* Long Slovenian words must reflow even with very large letter spacing. */
+h1,h2,h3,h4,.callout,.brand,.brand>div{overflow-wrap:anywhere;min-width:0}
+.large-ui .tool-grid,.large-ui .cases{grid-template-columns:1fr}
+@media(max-width:42em){.brand{min-width:0}.brand>div{min-width:0}.filters>*{min-width:0;flex-basis:100%}.hero-visual{grid-template-columns:1fr}}
+.case-top{flex-wrap:wrap}.tags{min-width:0;max-width:100%}.tag{max-width:100%;overflow-wrap:anywhere}
+.scan-cell.current::before{content:"Trenutno: ";font-weight:750}
+.check{min-height:44px;padding-top:.25rem;padding-bottom:.25rem}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Preskoči na vsebino</a>
+<header class="app-header">
+ <div class="brand"><span class="brand-mark" aria-hidden="true">PT<span></span></span><div><strong>Podporna tehnologija</strong><span class="brand-sub">V PRAKSI · SRP · UL PEF</span></div></div>
+ <nav aria-label="Glavni razdelki" class="main-nav">
+  <button data-view="stories" aria-current="page">Situacijske zgodbe</button><button data-view="tools">Orodjarna</button><button data-view="portfolio">Moja mapa</button><button data-view="teacher">Za izvajalca</button><button data-view="guide">Vodič in literatura</button>
+ </nav>
+ <button class="button secondary" id="a11y-open" data-act="a11y">Aa Dostopnost</button>
+</header>
+<div id="save-banner" class="notice" hidden><strong>Lokalno shranjevanje ni na voljo.</strong> Delo je trenutno v pomnilniku. Pred zapiranjem izvozi projekt. <button class="button" data-act="save">Shrani projekt</button></div>
+<div class="status-bar"><span id="status" role="status" aria-live="polite">Brez prijave · odgovori ostanejo v tem brskalniku.</span><span class="version">1.0.0 · izmišljeni učni primeri</span></div>
+<main id="main" tabindex="-1"></main>
+<footer class="app-footer"><p>Učno okolje za strokovno presojo, ne klinični svetovalec. Ne vnašaj podatkov resničnih otrok.</p><p><button class="text-button" data-view="guide">Viri, dostopnost in omejitve</button> · <button class="text-button" data-act="import">Odpri projekt / nalogo</button></p></footer>
+<dialog id="modal" aria-labelledby="modal-title"><div class="dialog-head"><h2 id="modal-title"></h2><button class="button secondary" id="modal-close" data-act="close">Zapri</button></div><div id="modal-body"></div></dialog>
+<input id="file-input" type="file" accept="application/json,.json" hidden>
+<noscript><section class="card"><h1>Vklopi JavaScript</h1><p>Interaktivna aplikacija uporablja JavaScript. V mapi gradiva je na voljo tudi samostojen besedilni pregled predavanja in literature.</p></section></noscript>
+<script>
+/* Original fictional teaching cases; see docs/VIRI.md. */
+(function(g){ g.AT_DATA={
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "checked": "2026-09-11",
+  "references": [
+    {
+      "id": "WHO",
+      "short": "WHO, 2024",
+      "full": "World Health Organization. (2024, 2. januar). Assistive technology.",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/assistive-technology",
+      "note": "Temeljna opredelitev podporne tehnologije; izdelki, storitve in sodelovanje.",
+      "accessed": "11. 9. 2026"
+    },
+    {
+      "id": "SETT",
+      "short": "Zabala, 2002",
+      "full": "Zabala, J. S. (2002, marec). A brief introduction to the SETT framework.",
+      "url": "https://www.joyzabala.com/_files/ugd/f175f6_f2bae0b2b12942eda4fd66c7467059d0.pdf",
+      "note": "Okvir za sodelovalno urejanje informacij; izvirni dokument, vsebina na str. 1–2.",
+      "accessed": "11. 9. 2026"
+    },
+    {
+      "id": "QIAT2",
+      "short": "QIAT, b. d.-a",
+      "full": "The QIAT Leadership Team. (b. d.-a). Indicator 2: Assessment of assistive technology needs.",
+      "url": "https://qiat.org/indicators/indicator-2-assessment-of-at-needs/",
+      "note": "Presoja potreb v običajnih okoljih; tim in dokazi.",
+      "accessed": "11. 9. 2026"
+    },
+    {
+      "id": "QIAT4",
+      "short": "QIAT, b. d.-b",
+      "full": "The QIAT Leadership Team. (b. d.-b). Indicator 4: AT implementation.",
+      "url": "https://qiat.org/indicators/indicator-4-at-implementation/",
+      "note": "Načrt uporabe, odgovornosti, usposabljanje in vzdrževanje.",
+      "accessed": "11. 9. 2026"
+    },
+    {
+      "id": "QIAT5",
+      "short": "QIAT, b. d.-c",
+      "full": "The QIAT Leadership Team. (b. d.-c). Indicator 5: Evaluation of effectiveness of AT.",
+      "url": "https://qiat.org/indicators/indicator-5-evaluation-of-effectiveness-of-at/",
+      "note": "Kazalniki, opisni in številčni podatki, ponovna presoja.",
+      "accessed": "11. 9. 2026"
+    },
+    {
+      "id": "QIAT6",
+      "short": "QIAT, b. d.-d",
+      "full": "The QIAT Leadership Team. (b. d.-d). Indicator 6: AT in transition.",
+      "url": "https://qiat.org/indicators/indicator-6-at-in-transition/",
+      "note": "Kontinuiteta podpore pri prehodu med okolji.",
+      "accessed": "11. 9. 2026"
+    },
+    {
+      "id": "AAC",
+      "short": "ASHA, b. d.",
+      "full": "American Speech-Language-Hearing Association. (b. d.). Augmentative and alternative communication (AAC). Practice Portal.",
+      "url": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/",
+      "note": "AAC: funkcije sporazumevanja, ujemanje lastnosti in potreb, vključevanje sogovornikov.",
+      "accessed": "11. 9. 2026"
+    },
+    {
+      "id": "CAST",
+      "short": "CAST, 2024",
+      "full": "CAST. (2024). CAST Universal Design for Learning Guidelines, version 3.0: Consideration 4.2.",
+      "url": "https://udlguidelines.cast.org/action-expression/interaction/assistive-technologies/",
+      "note": "Dostop do gradiv in tehnologij brez nenamernega zniževanja učnega cilja.",
+      "accessed": "11. 9. 2026"
+    },
+    {
+      "id": "WAI",
+      "short": "W3C WAI, 2024a",
+      "full": "W3C Web Accessibility Initiative. (2024a, 25. junij). Tools and techniques.",
+      "url": "https://www.w3.org/WAI/people-use-web/tools-techniques/",
+      "note": "Pregled načinov dostopanja do digitalne tehnologije.",
+      "accessed": "11. 9. 2026"
+    },
+    {
+      "id": "PERCEPTION",
+      "short": "W3C WAI, 2024b",
+      "full": "W3C Web Accessibility Initiative. (2024b). Perception – hearing, feeling and seeing.",
+      "url": "https://www.w3.org/WAI/people-use-web/tools-techniques/perception/",
+      "note": "Izhodne tehnologije: zvok, vidni in tipni prikaz.",
+      "accessed": "11. 9. 2026"
+    },
+    {
+      "id": "PRESENTATION",
+      "short": "W3C WAI, 2024c",
+      "full": "W3C Web Accessibility Initiative. (2024c). Presentation – distinguishing and understanding.",
+      "url": "https://www.w3.org/WAI/people-use-web/tools-techniques/presentation/",
+      "note": "Prilagajanje prikaza, organizacije in razumljivosti vsebine.",
+      "accessed": "11. 9. 2026"
+    },
+    {
+      "id": "INPUT",
+      "short": "W3C WAI, 2024d",
+      "full": "W3C Web Accessibility Initiative. (2024d). Input – typing, writing, and clicking.",
+      "url": "https://www.w3.org/WAI/people-use-web/tools-techniques/input/",
+      "note": "Alternativni vnos, stikala, tipkovnice in govor.",
+      "accessed": "11. 9. 2026"
+    },
+    {
+      "id": "NAVIGATION",
+      "short": "W3C WAI, 2024e",
+      "full": "W3C Web Accessibility Initiative. (2024e). Interaction – navigating and finding.",
+      "url": "https://www.w3.org/WAI/people-use-web/tools-techniques/navigation/",
+      "note": "Semantika, orientacija, tipkovnično upravljanje.",
+      "accessed": "11. 9. 2026"
+    },
+    {
+      "id": "NIDCD",
+      "short": "NIDCD, 2019",
+      "full": "National Institute on Deafness and Other Communication Disorders. (2019, 12. november). Assistive devices for people with hearing, voice, speech, or language disorders.",
+      "url": "https://www.nidcd.nih.gov/health/assistive-devices-people-hearing-voice-speech-or-language-disorders",
+      "note": "Osnovni mehanizmi prenosa zvoka in drugih podpor sporazumevanju; ni aktualen katalog izdelkov.",
+      "accessed": "11. 9. 2026"
+    },
+    {
+      "id": "WCAG",
+      "short": "W3C, 2024",
+      "full": "World Wide Web Consortium. (2024, 12. december). Web Content Accessibility Guidelines (WCAG) 2.2. W3C Recommendation.",
+      "url": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/",
+      "note": "Normativna izhodišča za digitalno dostopnost.",
+      "accessed": "11. 9. 2026"
+    },
+    {
+      "id": "UL",
+      "short": "Univerza v Ljubljani, b. d.",
+      "full": "Univerza v Ljubljani. (b. d.). Barve. Celostna grafična podoba.",
+      "url": "https://www.uni-lj.si/univerza/medijsko-sredisce/celostna-graficna-podoba/barve",
+      "note": "Primarna rdeča in siva ter izbrana sekundarna temnomodra.",
+      "accessed": "11. 9. 2026"
+    },
+    {
+      "id": "TAP",
+      "short": "WHO, 2026",
+      "full": "World Health Organization. (2026). Learning on TAP.",
+      "url": "https://www.who.int/teams/health-product-policy-and-standards/assistive-and-medical-technology/assistive-technology/learning-on-tap",
+      "note": "Dodatno strokovno usposabljanje; spletne vsebine niso nadomestilo za vodeno prakso.",
+      "accessed": "11. 9. 2026"
+    }
+  ],
+  "readings": [
+    {
+      "id": "L1",
+      "kind": "Obvezno",
+      "refs": [
+        "WHO"
+      ],
+      "title": "Kaj štejemo med podporno tehnologijo?",
+      "scope": "Razdelki »Overview«, »Who can benefit from assistive technology?« in »Benefits of assistive technology«; 3 razdelki. Drugih razdelkov ni treba podrobno predelati.",
+      "content": "Razmerje med izdelkom, storitvijo, funkcioniranjem in sodelovanjem.",
+      "task": "Na primeru pojasni, zakaj sam nakup naprave ni celotna podpora.",
+      "minutes": 8
+    },
+    {
+      "id": "L2",
+      "kind": "Obvezno",
+      "refs": [
+        "SETT"
+      ],
+      "title": "SETT: učenec, okolja, naloge, orodja",
+      "scope": "Strani 1–2 v dokumentu iz marca 2002; obe vsebinski strani v celoti. PDF ima 3 strani, tretja ne vsebuje učne vsebine.",
+      "content": "Ključni elementi sodelovanja, štiri področja podatkov in ponovno preverjanje predpostavk.",
+      "task": "Izpolni SETT za Luko; pod vsak sklop dodaj dokaz in odprto vprašanje.",
+      "minutes": 12
+    },
+    {
+      "id": "L3",
+      "kind": "Obvezno",
+      "refs": [
+        "QIAT2"
+      ],
+      "title": "Kakovostna presoja potreb",
+      "scope": "»Indicator Statements«: vseh 7 kazalnikov z razlagami »Intent«; nato »Common Errors« v celoti. Navigacija, knjige in povezani viri niso obvezni.",
+      "content": "Timska funkcionalna presoja v običajnih okoljih in dokumentirane utemeljitve.",
+      "task": "Izberi dva kazalnika, ki ju prvotni predlog v zgodbi še ne izpolnjuje.",
+      "minutes": 12
+    },
+    {
+      "id": "L4",
+      "kind": "Obvezno",
+      "refs": [
+        "QIAT4",
+        "QIAT5"
+      ],
+      "title": "Od uvajanja do preverjanja učinka",
+      "scope": "Na obeh straneh vseh 7 kazalnikov z razlagami »Intent« in celoten razdelek »Common Errors«. Skupaj 14 kazalnikov; ameriške pravne omembe razumemo kot kontekst vira.",
+      "content": "Odgovornosti, učenje uporabe, vzdrževanje, načrt zbiranja podatkov in spreminjanje podpore.",
+      "task": "Pripravi načrt z nosilcem, rokom, rezervno rešitvijo ter enim številčnim in enim opisnim kazalnikom.",
+      "minutes": 22
+    },
+    {
+      "id": "L5",
+      "kind": "Obvezno",
+      "refs": [
+        "CAST"
+      ],
+      "title": "Dostop in učni cilj",
+      "scope": "Samo vsebina priporočila 4.2: trije vsebinski odstavki in pet primerov pod njimi. Splošna navigacija po vseh smernicah ni del obsega.",
+      "content": "Združljivost gradiv s podporno tehnologijo in podpora njeni uporabi.",
+      "task": "Primerjaj cilj »pojasni pojav« s ciljem »dekodira besedilo«; kako se spremeni presoja podpore?",
+      "minutes": 6
+    },
+    {
+      "id": "L6",
+      "kind": "Obvezno",
+      "refs": [
+        "AAC"
+      ],
+      "title": "AAC: možnosti izražanja in ujemanje lastnosti",
+      "scope": "Pet podrazdelkov: »Overview«, »Feature-Matching Assessment«, »Eligibility for Services«, »Communication Partner Involvement and Training« in »Linguistic Considerations«. Celotne klinične smernice in celoten seznam literature niso obvezni.",
+      "content": "Dopolnilno in nadomestno sporazumevanje, lastnosti sistema, brez izključevanja zaradi domnevnih predpogojev, sogovorniki in jezik.",
+      "task": "Pri Niki pojasni potrebo po sporočilu za zavrnitev in načrt učenja uporabe; pri Amirju preveri jezikovno dostopnost.",
+      "minutes": 18
+    },
+    {
+      "id": "L7",
+      "kind": "Obvezno",
+      "refs": [
+        "WAI",
+        "PERCEPTION",
+        "PRESENTATION",
+        "INPUT",
+        "NAVIGATION"
+      ],
+      "title": "Kako delujejo digitalne podpore?",
+      "scope": "Uvod »Tools and preferences« na strani Tools and techniques ter vsebinsko jedro štirih podstrani Perception, Presentation, Input in Interaction (brez navigacije in povezanih zgodb).",
+      "content": "Razlika med vnosom, izhodom, prikazom in krmarjenjem; podporne in vgrajene funkcije.",
+      "task": "Razvrsti štiri kartice orodjarne in pri vsaki zapiši en pogoj delovanja.",
+      "minutes": 22
+    },
+    {
+      "id": "L8",
+      "kind": "Priporočeno ob zgodbi",
+      "refs": [
+        "QIAT6"
+      ],
+      "title": "Amir: prehod v novo okolje",
+      "scope": "Kazalniki 1–6 z razlagami »Intent« in celoten razdelek »Common Errors«.",
+      "content": "Prenos opreme, nastavitev, znanja in odgovornosti med okolji.",
+      "task": "Pripravi kontrolni seznam pred prehodom, ob prehodu in po njem.",
+      "minutes": 10
+    },
+    {
+      "id": "L9",
+      "kind": "Priporočeno ob zgodbi",
+      "refs": [
+        "NIDCD"
+      ],
+      "title": "Vid: prenos zvoka in skupinski pogovor",
+      "scope": "Razdelka »What types of assistive devices are available?« in »What types of assistive listening devices are available?«. Tehničnih številk ne pomnimo; beremo mehanizme in omejitve.",
+      "content": "Poslušanje, komunikacijske rešitve ter različni načini prenosa zvoka.",
+      "task": "Nariši pot zvoka in označi, kaj se spremeni, ko govori sošolec.",
+      "minutes": 12
+    },
+    {
+      "id": "L10",
+      "kind": "Dodatno",
+      "refs": [
+        "WCAG"
+      ],
+      "title": "Dostopnost digitalnega gradiva",
+      "scope": "Merila 1.1.1, 1.3.1, 1.4.3, 1.4.4, 1.4.10, 1.4.12, 2.1.1, 2.4.7 in 4.1.2. Preberi besedilo merila in raven; celoten standard ni obvezen.",
+      "content": "Besedilne alternative, struktura, kontrast, povečava, razmiki, tipkovnica in semantika.",
+      "task": "Pri Sari loči oviro pripomočka od ovire v izvirnem gradivu.",
+      "minutes": 15
+    },
+    {
+      "id": "L11",
+      "kind": "Dodatno",
+      "refs": [
+        "TAP"
+      ],
+      "title": "Nadaljnje strokovno usposabljanje",
+      "scope": "Samo razdelki »Overview«, »TAP audience« in »TAP content and delivery« na predstavitveni strani. Posamezni tečaji niso obvezna literatura tega predavanja.",
+      "content": "Povezava spletnega učenja z vodeno prakso; področja nadaljnjega razvoja znanja.",
+      "task": "Izberi področje nadaljnjega usposabljanja in navedi, katera znanja potrebuješ pod mentorstvom.",
+      "minutes": 5
+    }
+  ],
+  "cases": [
+    {
+      "id": "nika",
+      "version": "1.0.0",
+      "name": "Nika",
+      "title": "Nika želi povedati svoje mnenje",
+      "domain": "Sporazumevanje",
+      "grade": "4. razred",
+      "level": "Vodeni začetek",
+      "story": "Nika pri skupinskem načrtovanju rada sodeluje. Z gestami in pogledom pokaže zanimanje, njen govor pa sogovornikom ni vedno razumljiv. Odrasli ji večinoma postavljajo vprašanja z odgovoroma da ali ne. Med izbiro razrednega izleta želi izraziti tudi drugačen predlog.",
+      "voice": "Rada bi povedala svojo zamisel in tudi, kadar se ne strinjam.",
+      "strengths": "Dobro pozna razredno rutino; vztraja pri posredovanju sporočila; zanima jo narava.",
+      "evidence": [
+        {
+          "id": "e1",
+          "title": "Nikin pogled",
+          "kind": "Izjava učenca",
+          "text": "Z gestami in ob podpori znanega sogovornika izrazi, da želi več možnosti kot da/ne in dovolj časa za odgovor."
+        },
+        {
+          "id": "e2",
+          "title": "Izmenjava v skupini",
+          "kind": "Opažanje",
+          "text": "Med pogovorom odrasli pogosto dopolnijo njeno sporočilo, še preden ga dokonča."
+        },
+        {
+          "id": "e3",
+          "title": "Dosedanja tabla",
+          "kind": "Vzorec izdelka",
+          "text": "Tabla vsebuje 6 predmetov in besedi da/ne. Ni sporočil za vprašanje, komentar ali zavrnitev."
+        },
+        {
+          "id": "e4",
+          "title": "Dostop do izbire",
+          "kind": "Podatek preizkusa",
+          "text": "Na večjih poljih izbira neposredno; pri majhnih poljih je izbira manj zanesljiva. To ni celovita presoja dostopa."
+        },
+        {
+          "id": "e5",
+          "title": "Domače okolje",
+          "kind": "Izjava družine",
+          "text": "Družina želi uporabljati ista ključna sporočila doma. Potrebuje prikaz in skupno učenje uporabe."
+        }
+      ],
+      "needs": [
+        "Različne komunikacijske funkcije",
+        "Zanesljiv način izbire",
+        "Dostop v razredu in doma",
+        "Učenje uporabe s sogovorniki"
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "title": "Razširjena komunikacijska tabla",
+          "detail": "Fizična tabla z možnostmi za komentar, vprašanje, zavrnitev in lastno zamisel; načrt modeliranja z učencem.",
+          "cards": [
+            "aac-board"
+          ],
+          "condition": "Potrebuje načrt besedišča in partnerje, ki počakajo; tabla sama ne zagotovi pogovora.",
+          "evidence": "e2",
+          "risk": "conditional"
+        },
+        {
+          "id": "o2",
+          "title": "Elektronski sistem AAC",
+          "detail": "Prilagodljiv nabor sporočil z govornim izhodom, preizkusom velikosti polj in rezervno tablo.",
+          "cards": [
+            "aac-device",
+            "mount"
+          ],
+          "condition": "Preveri način izbire, sporočila, polnjenje in podporo v obeh okoljih.",
+          "evidence": "e4",
+          "risk": "conditional"
+        },
+        {
+          "id": "o3",
+          "title": "Obstoječa tabla da/ne",
+          "detail": "Uporaba samo obstoječih vprašanj da/ne in predmetnih simbolov brez dopolnitve.",
+          "cards": [
+            "aac-board"
+          ],
+          "condition": "Sama ne omogoča vprašanj in komentarjev, ki jih Nika želi izraziti.",
+          "evidence": "e3",
+          "risk": "conflict"
+        },
+        {
+          "id": "o4",
+          "title": "Oblak brez rezervne možnosti",
+          "detail": "Izključno spletni komunikator; uporaba je dovoljena samo med vodenim poukom.",
+          "cards": [
+            "aac-device"
+          ],
+          "condition": "Omejitev na pouk ni skladna s potrebo po sporazumevanju doma in v različnih dejavnostih.",
+          "evidence": "e5",
+          "risk": "conflict"
+        }
+      ],
+      "trial": [
+        [
+          "Razširjena tabla + čakanje sogovornika",
+          "V treh pogovorih: 5, 6 in 6 samostojno začetih sporočil.",
+          "Nika uporabi tudi »ne strinjam se«. Število brez vsebine sporočil ne zadošča za sklep."
+        ],
+        [
+          "Elektronski AAC, večja polja",
+          "Pri petih poskusih izbire je enkrat potrebovala pomoč.",
+          "Niki je govorni izhod všeč; doma še ni podatkov o uporabi."
+        ],
+        [
+          "Elektronski AAC brez polnjenja",
+          "Med izletom naprava ni delovala.",
+          "S pripravljeno tablo se je pogovor nadaljeval; potrebna je odgovornost za polnjenje."
+        ]
+      ],
+      "hints": [
+        "Katera sporočila Nika sploh lahko oblikuje z obstoječo tablo?",
+        "Loči način izbire od razpoložljivega besedišča.",
+        "Kdo se mora naučiti čakati, modelirati in preveriti pomen sporočila?"
+      ],
+      "refs": [
+        "SETT",
+        "AAC",
+        "QIAT4"
+      ],
+      "focus": "Ne enači števila simbolov s kakovostjo sporazumevanja. Ni predpogoja, ki bi upravičil odlaganje podpore AAC.",
+      "instructions": "Analiziraj situacijo, primerjaj najmanj dve možnosti in pripravi preizkus. Po razkritju izmišljenih opažanj ponovno presodi svoj predlog. Uporabi dokaz iz zgodbe; odprte utemeljitve presoja izvajalec."
+    },
+    {
+      "id": "luka",
+      "version": "1.0.0",
+      "name": "Luka",
+      "title": "Luka zna, vendar težko zapiše",
+      "domain": "Izražanje in zapis",
+      "grade": "6. razred",
+      "level": "Vodeni začetek",
+      "story": "Luka pri naravoslovju ustno dobro pojasni kroženje vode. Pri daljšem rokopisu se utrudi in del zamisli ostane nezapisan. Želi pripraviti svojo razlago. Ima prenosni računalnik, razred je pogosto hrupen, domača povezava pa ni zanesljiva.",
+      "voice": "Želim, da je to moja razlaga, ne besedilo, ki ga namesto mene sestavi nekdo drug.",
+      "strengths": "Razume naravoslovne pojme; ustno povezuje vzroke in posledice; želi sam urejati zapis.",
+      "evidence": [
+        {
+          "id": "e1",
+          "title": "Učni cilj",
+          "kind": "Podatek o nalogi",
+          "text": "Učitelj ocenjuje pojasnilo kroženja vode in povezavo ključnih pojmov, ne hitrosti rokopisa."
+        },
+        {
+          "id": "e2",
+          "title": "Rokopis in tipkanje",
+          "kind": "Opažanje",
+          "text": "Pri rokopisu se po nekaj minutah ustavlja. Ob uporabi tipkovnice dela počasneje, a sam popravlja zapis."
+        },
+        {
+          "id": "e3",
+          "title": "Hrup med sodelovanjem",
+          "kind": "Opažanje",
+          "text": "Pri skupinskem delu se glasovi prekrivajo. Miren prostor ni vedno na voljo."
+        },
+        {
+          "id": "e4",
+          "title": "Dostop doma",
+          "kind": "Izjava družine",
+          "text": "Prenosnik je na voljo, omrežje pa pogosto prekinja. Preveriti je treba delovanje konkretne rešitve brez povezave."
+        },
+        {
+          "id": "e5",
+          "title": "Lukova izbira",
+          "kind": "Izjava učenca",
+          "text": "Rad bi preizkusil narekovanje, vendar hoče obdržati možnost tipkanja in samostojnega popravljanja."
+        }
+      ],
+      "needs": [
+        "Zajem lastne razlage",
+        "Samostojno popravljanje",
+        "Uporaba v hrupu",
+        "Delovanje brez povezave"
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "title": "Prilagojen tipkovnični vnos",
+          "detail": "Preizkus tipkovnice, predvidevanja besed in postavitve; vzporedno spremljanje utrujenosti.",
+          "cards": [
+            "keyboard",
+            "prediction"
+          ],
+          "condition": "Preveri hitrost, utrujenost in ustreznost predlogov besed; počasnejše ni nujno slabše.",
+          "evidence": "e2",
+          "risk": "conditional"
+        },
+        {
+          "id": "o2",
+          "title": "Narekovanje + urejanje s tipkovnico",
+          "detail": "Kombinacija govora v besedilo in tipkanja, z izrecnim preizkusom jezika, okolja in delovanja brez povezave.",
+          "cards": [
+            "stt",
+            "keyboard"
+          ],
+          "condition": "Primernost je odvisna od hrupa, popravkov in jezikovne podpore; obe poti ostaneta na voljo.",
+          "evidence": "e3",
+          "risk": "conditional"
+        },
+        {
+          "id": "o3",
+          "title": "Samo spletno narekovanje",
+          "detail": "Pisanje izključno s spletno storitvijo, ki zahteva stalno povezavo; brez tipkovnične alternative.",
+          "cards": [
+            "stt"
+          ],
+          "condition": "Nasprotuje nezanesljivi domači povezavi in učenčevi želji po obeh načinih vnosa.",
+          "evidence": "e4",
+          "risk": "conflict"
+        },
+        {
+          "id": "o4",
+          "title": "Samo branje besedila na glas",
+          "detail": "Besedilo v govor kot edina rešitev problema zapisovanja razlage.",
+          "cards": [
+            "tts"
+          ],
+          "condition": "Pretvorba besedila v govor sama ne zajame učenčevih zamisli v zapis.",
+          "evidence": "e1",
+          "risk": "conflict"
+        }
+      ],
+      "trial": [
+        [
+          "Narekovanje v miru",
+          "V treh nalogah Luka zajame 4/5, 5/5 in 4/5 dogovorjenih pojmov.",
+          "Potrebuje začetno učenje popravljanja prepoznanih besed."
+        ],
+        [
+          "Narekovanje v skupini",
+          "Pri dveh od treh nalog potrebuje pomoč pri popravkih.",
+          "Podatki o hrupu in pomoči ne dokazujejo, da je narekovanje neuporabno v vseh okoljih."
+        ],
+        [
+          "Tipkovnica z nastavitvami",
+          "Zapis je počasnejši; popravke v treh nalogah opravi sam.",
+          "Luka želi izbirati oba načina glede na nalogo; utrujenost je treba še spremljati."
+        ]
+      ],
+      "hints": [
+        "Ali preverjamo rokopis ali znanje naravoslovja?",
+        "Primerjaj smer pretvorbe pri TTS in STT.",
+        "Doma in v skupini sta različna pogoja; razmisli o kombinaciji in rezervi."
+      ],
+      "refs": [
+        "SETT",
+        "CAST",
+        "INPUT",
+        "QIAT5"
+      ],
+      "focus": "Cilj ni najhitrejše pisanje, temveč vsebinsko ustrezno izražanje z učenčevim nadzorom.",
+      "instructions": "Analiziraj situacijo, primerjaj najmanj dve možnosti in pripravi preizkus. Po razkritju izmišljenih opažanj ponovno presodi svoj predlog. Uporabi dokaz iz zgodbe; odprte utemeljitve presoja izvajalec."
+    },
+    {
+      "id": "eva",
+      "version": "1.0.0",
+      "name": "Eva",
+      "title": "Eva želi samostojno priti do vsebine",
+      "domain": "Dostop do besedila",
+      "grade": "5. razred",
+      "level": "Samostojna presoja",
+      "story": "Eva z zanimanjem razpravlja o živalih, dolgo besedilo o prehranjevalnih spletih pa prebere počasi. Pri predmetni nalogi mora primerjati odnose med organizmi. V drugi uri posebej vadi branje. Vsi digitalni viri niso pripravljeni enako.",
+      "voice": "Rada bi najprej razumela, kaj piše, in se potem pogovorila o živalih.",
+      "strengths": "Dobro razume ustno razlago; postavlja vsebinska vprašanja; opazi povezave med pojmi.",
+      "evidence": [
+        {
+          "id": "e1",
+          "title": "Dva različna cilja",
+          "kind": "Podatek o nalogi",
+          "text": "Pri naravoslovju primerja prehranjevalne odnose; pri bralni vaji posebej razvija dekodiranje."
+        },
+        {
+          "id": "e2",
+          "title": "Učni list",
+          "kind": "Vzorec izdelka",
+          "text": "En vir vsebuje izbirljivo besedilo z naslovi, drugi je le fotografija strani."
+        },
+        {
+          "id": "e3",
+          "title": "Evina izkušnja",
+          "kind": "Izjava učenca",
+          "text": "Pri poslušanju lažje sledi, če lahko ustavi in ponovno odpre isti odstavek."
+        },
+        {
+          "id": "e4",
+          "title": "Razmere pri pouku",
+          "kind": "Opažanje",
+          "text": "Zvok brez slušalk moti skupino; na voljo so slušalke in možnost branja iste vsebine."
+        },
+        {
+          "id": "e5",
+          "title": "Predhodni preizkus",
+          "kind": "Podatek preizkusa",
+          "text": "Ob sočasnem poslušanju in označevanju besedila pravilno pojasni več povezav; to ni test izboljšanja dekodiranja."
+        }
+      ],
+      "needs": [
+        "Dostop do iste vsebine",
+        "Nadzor hitrosti in ponovitve",
+        "Uporaben besedilni vir",
+        "Ločevanje učnih ciljev"
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "title": "Besedilo v govor z nadzorom",
+          "detail": "Izbirljivo strukturirano besedilo, poslušanje, ustavljanje in ponavljanje odstavkov.",
+          "cards": [
+            "tts",
+            "structured"
+          ],
+          "condition": "Najprej preveri vir in poslušanje po odsekih; uspeh pri vsebini ni dokaz izboljšanja dekodiranja.",
+          "evidence": "e5",
+          "risk": "conditional"
+        },
+        {
+          "id": "o2",
+          "title": "Prilagodljiv prikaz + zvočna alternativa",
+          "detail": "Enaka vsebina v berljivem prikazu z možnostjo zvočne podpore in samostojne izbire.",
+          "cards": [
+            "display",
+            "audio"
+          ],
+          "condition": "Ne znižaj vsebinskega cilja; preizkusi, kako Eva uporablja obe poti.",
+          "evidence": "e1",
+          "risk": "conditional"
+        },
+        {
+          "id": "o3",
+          "title": "Fotografija v običajnem TTS",
+          "detail": "Nespremenjena fotografija strani v bralniku brez OCR ali besedilne alternative.",
+          "cards": [
+            "tts"
+          ],
+          "condition": "V konkretnem načrtu ni besedilne plasti; potreben je dostopen vir ali preverjen OCR.",
+          "evidence": "e2",
+          "risk": "conflict"
+        },
+        {
+          "id": "o4",
+          "title": "Skrajšanje cilja za polovico",
+          "detail": "Odstranitev vseh zahtevnejših odnosov in ocenjevanje samo poimenovanja živali.",
+          "cards": [
+            "structured"
+          ],
+          "condition": "To spremeni učni cilj in ni samo sprememba dostopa do istega znanja.",
+          "evidence": "e1",
+          "risk": "conflict"
+        }
+      ],
+      "trial": [
+        [
+          "TTS z ustavljanjem",
+          "V treh nalogah pojasni 3/4, 4/4 in 4/4 odnosov.",
+          "Eva samostojno ponovi dva odstavka; o dekodiranju s tem nismo merili."
+        ],
+        [
+          "OCR fotografije",
+          "V vzorcu so napačno prepoznana tri imena organizmov.",
+          "Napake je pred poukom popravil avtor; OCR ni zagotovilo pravilnega besedila."
+        ],
+        [
+          "Prilagojen prikaz brez zvoka",
+          "Eva ga izbere za kratek odlomek, za daljšega pa poslušanje.",
+          "Izbira ni ista za vse dolžine in namene branja."
+        ]
+      ],
+      "hints": [
+        "Poišči razliko med ciljem pri naravoslovju in bralno vajo.",
+        "Kaj dejansko vsebuje digitalna datoteka?",
+        "Katere možnosti nadzora poslušanja bi morala Eva imeti?"
+      ],
+      "refs": [
+        "CAST",
+        "PERCEPTION",
+        "PRESENTATION",
+        "QIAT5"
+      ],
+      "focus": "Dostop do vsebine ne dokazuje razvoja vseh bralnih spretnosti.",
+      "instructions": "Analiziraj situacijo, primerjaj najmanj dve možnosti in pripravi preizkus. Po razkritju izmišljenih opažanj ponovno presodi svoj predlog. Uporabi dokaz iz zgodbe; odprte utemeljitve presoja izvajalec."
+    },
+    {
+      "id": "vid",
+      "version": "1.0.0",
+      "name": "Vid",
+      "title": "Vid želi slediti skupinski razpravi",
+      "domain": "Poslušanje in pogovor",
+      "grade": "7. razred",
+      "level": "Samostojna presoja",
+      "story": "Vid uporablja dogovorjeno slušno podporo. Pri učiteljevi razlagi mu ustreza prenos zvoka, v skupini pa težko sledi hitri izmenjavi govorcev. Naslednja naloga je skupinsko načrtovanje eksperimenta, ne poslušanje predavanja.",
+      "voice": "Ko začnejo govoriti vsi naenkrat, izgubim, kdo je kaj predlagal.",
+      "strengths": "Aktivno prispeva ideje; ob jasni izmenjavi govorcev povzema bistvo.",
+      "evidence": [
+        {
+          "id": "e1",
+          "title": "Pot zvoka",
+          "kind": "Podatek o opremi",
+          "text": "Učitelj uporablja mikrofon. Govor sošolcev ni samodejno zajet v istem sistemu."
+        },
+        {
+          "id": "e2",
+          "title": "Izmenjava govorcev",
+          "kind": "Opažanje",
+          "text": "Pri razpravi se govor večkrat prekriva; govorci se ne označijo."
+        },
+        {
+          "id": "e3",
+          "title": "Vidova izbira",
+          "kind": "Izjava učenca",
+          "text": "Želi spremljati sošolce; pisni ključni sklepi mu pomagajo preveriti razumevanje."
+        },
+        {
+          "id": "e4",
+          "title": "Podnapisi",
+          "kind": "Podatek preizkusa",
+          "text": "Samodejni podnapisi v preizkusu zamenjajo dva strokovna izraza in imajo zamik."
+        },
+        {
+          "id": "e5",
+          "title": "Strokovno sodelovanje",
+          "kind": "Podatek o okolju",
+          "text": "Za združljivost in nastavitve slušne opreme je potrebno sodelovanje pristojnega strokovnjaka; šola usklajuje pedagoško uporabo."
+        }
+      ],
+      "needs": [
+        "Zajem različnih govorcev",
+        "Razumljiva izmenjava",
+        "Preverljivi ključni sklepi",
+        "Združljivost slušne podpore"
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "title": "Mikrofon za govorce + pravila razprave",
+          "detail": "Dogovorjena izmenjava, prenos mikrofona, vidni ključni sklepi in strokovna preveritev združljivosti.",
+          "cards": [
+            "microphone",
+            "visual-notes"
+          ],
+          "condition": "Preveri dejansko pot zvoka do Vida in uporabo opreme pri vrstnikih.",
+          "evidence": "e1",
+          "risk": "conditional"
+        },
+        {
+          "id": "o2",
+          "title": "Preverjeni zapisi in podnapisi kot dopolnilo",
+          "detail": "Pisni ključni sklepi, preverjanje izrazov in dogovor o tempu; povezava z obstoječo slušno podporo.",
+          "cards": [
+            "captions",
+            "visual-notes"
+          ],
+          "condition": "Podnapisi so dopolnilo; zamik in napake je treba upoštevati pri izmenjavi.",
+          "evidence": "e4",
+          "risk": "conditional"
+        },
+        {
+          "id": "o3",
+          "title": "Samo učiteljev mikrofon",
+          "detail": "Nespremenjena uporaba učiteljevega mikrofona med razpravo, ko govorijo sošolci.",
+          "cards": [
+            "microphone"
+          ],
+          "condition": "Ne zajame nujno glasov tistih, ki so pri tej dejavnosti glavni govorci.",
+          "evidence": "e1",
+          "risk": "conflict"
+        },
+        {
+          "id": "o4",
+          "title": "Samo samodejni podnapisi",
+          "detail": "Avtomatski prepis brez preverjanja izrazov ali dogovora o govoru.",
+          "cards": [
+            "captions"
+          ],
+          "condition": "Podatki kažejo napake in zamik; predlog ne naslovi prekrivanja govorcev.",
+          "evidence": "e4",
+          "risk": "conflict"
+        }
+      ],
+      "trial": [
+        [
+          "Mikrofon + en govorec",
+          "Vid pravilno povzame štiri od petih dogovorov.",
+          "En dogovor zamudi, ker govorec začne pred prevzemom mikrofona."
+        ],
+        [
+          "Podnapisi v živo",
+          "Zabeleženi so trije napačni strokovni izrazi.",
+          "Pri razpravi podnapisi pomagajo preveriti temo, ne nadomestijo vseh pogojev poslušanja."
+        ],
+        [
+          "Zapis dogovorov",
+          "Vid sam preveri in dopolni dva zapisa.",
+          "Poroča o lažjem sodelovanju, a želi jasnejši znak zamenjave govorca."
+        ]
+      ],
+      "hints": [
+        "Kdo govori pri tej nalogi in kje je mikrofon?",
+        "Loči prenos zvoka od prepoznavanja govora.",
+        "Katero prilagoditev lahko načrtuje pedagog in kje potrebuje strokovnjaka?"
+      ],
+      "refs": [
+        "NIDCD",
+        "PERCEPTION",
+        "QIAT4"
+      ],
+      "focus": "Ne spreminjamo kliničnih nastavitev slušne opreme. Presojamo pogoje sodelovanja in vključitev pristojnih strokovnjakov.",
+      "instructions": "Analiziraj situacijo, primerjaj najmanj dve možnosti in pripravi preizkus. Po razkritju izmišljenih opažanj ponovno presodi svoj predlog. Uporabi dokaz iz zgodbe; odprte utemeljitve presoja izvajalec."
+    },
+    {
+      "id": "sara",
+      "version": "1.0.0",
+      "name": "Sara",
+      "title": "Sara odpre učni list, ki je samo slika",
+      "domain": "Digitalna dostopnost",
+      "grade": "8. razred",
+      "level": "Samostojna presoja",
+      "story": "Sara pri učenju uporablja bralnik zaslona in tipkovnico. Samostojno dela z urejenimi digitalnimi dokumenti. Nov učni list je fotografija strani s tabelo in grafom, dodana v PDF. V bralniku ne najde naslovov ali nalog.",
+      "voice": "Ne potrebujem druge snovi. Potrebujem datoteko, po kateri se lahko premikam.",
+      "strengths": "Obvlada krmarjenje po naslovih; samostojno uporablja tipkovnico; razume predmetno vsebino.",
+      "evidence": [
+        {
+          "id": "e1",
+          "title": "Zgradba datoteke",
+          "kind": "Vzorec izdelka",
+          "text": "PDF vsebuje eno sliko. Ni označenih naslovov, besedilne plasti ali pomenske strukture tabele."
+        },
+        {
+          "id": "e2",
+          "title": "Sarin način dela",
+          "kind": "Izjava učenca",
+          "text": "Pri dostopni strani si pomaga z naslovi in se po obrazcu premika s tipkovnico."
+        },
+        {
+          "id": "e3",
+          "title": "Graf",
+          "kind": "Podatek o nalogi",
+          "text": "Za odgovor je treba primerjati trend; kratek opis »graf« ni dovolj. Potrebni so podatki in ustrezna razlaga prikaza."
+        },
+        {
+          "id": "e4",
+          "title": "Preizkus OCR",
+          "kind": "Podatek preizkusa",
+          "text": "OCR prebere večino besed, vendar pomeša stolpce tabele in eno decimalno vejico."
+        },
+        {
+          "id": "e5",
+          "title": "Možnost izvirnika",
+          "kind": "Podatek o okolju",
+          "text": "Učitelj ima urejevalno izvorno datoteko in jo lahko objavi v strukturirani obliki."
+        }
+      ],
+      "needs": [
+        "Strukturirana vsebina",
+        "Krmarjenje s tipkovnico",
+        "Pomenska alternativa grafu",
+        "Preverjena pravilnost podatkov"
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "title": "Popravljen izvirnik",
+          "detail": "Strukturirana vsebina z naslovi, tabelo, podatki grafa in preverjenim zaporedjem; preizkus z učenko.",
+          "cards": [
+            "structured",
+            "screen-reader"
+          ],
+          "condition": "Preveri uporabnost izvoznega formata, ne samo videza izvornega dokumenta.",
+          "evidence": "e5",
+          "risk": "conditional"
+        },
+        {
+          "id": "o2",
+          "title": "OCR + ročno urejanje",
+          "detail": "Prepoznava besedila, poprava podatkov in strukture ter preverjanje z bralnikom in tipkovnico.",
+          "cards": [
+            "ocr",
+            "structured"
+          ],
+          "condition": "OCR je vmesni korak, ne dokončna potrditev dostopnosti.",
+          "evidence": "e4",
+          "risk": "conditional"
+        },
+        {
+          "id": "o3",
+          "title": "Drug bralnik za isto sliko",
+          "detail": "Zamenjava bralnika brez spremembe datoteke ali zagotovljene prepoznave in strukturiranja.",
+          "cards": [
+            "screen-reader"
+          ],
+          "condition": "Vsebina ostane brez pomenske strukture, ki jo Sara uporablja za delo.",
+          "evidence": "e1",
+          "risk": "conflict"
+        },
+        {
+          "id": "o4",
+          "title": "Večja fotografija",
+          "detail": "Povečanje fotografije kot edina podpora za Sarin način branja z bralnikom zaslona.",
+          "cards": [
+            "magnifier"
+          ],
+          "condition": "Povečava ne doda naslovov, besedilne plasti ali pomena tabele.",
+          "evidence": "e2",
+          "risk": "conflict"
+        }
+      ],
+      "trial": [
+        [
+          "Strukturiran izvirnik",
+          "Sara samostojno najde vse štiri naloge.",
+          "Pri tabeli potrebuje pravilno povezane glave; videz sam ni zadoščal."
+        ],
+        [
+          "OCR brez preverjanja",
+          "Napačna decimalna vejica vodi do drugačnega odgovora.",
+          "Napaka je v obdelavi gradiva, ne dokaz nerazumevanja vsebine."
+        ],
+        [
+          "Besedilna alternativa grafu",
+          "Sara iz podatkov utemelji trend.",
+          "Ni potrebe po zniževanju cilja; preveriti je treba, da opis ne razkrije rešitve namesto podatkov."
+        ]
+      ],
+      "hints": [
+        "Kaj bralnik lahko prebere iz datoteke, ki vsebuje samo sliko?",
+        "Ali prepoznava besedila že ohrani tabelo in podatke?",
+        "Kdo ima izvirnik in lahko odstrani oviro pri viru?"
+      ],
+      "refs": [
+        "NAVIGATION",
+        "WCAG",
+        "CAST"
+      ],
+      "focus": "Ovire ne pripiši učenki ali pripomočku, preden pregledaš izvorno gradivo.",
+      "instructions": "Analiziraj situacijo, primerjaj najmanj dve možnosti in pripravi preizkus. Po razkritju izmišljenih opažanj ponovno presodi svoj predlog. Uporabi dokaz iz zgodbe; odprte utemeljitve presoja izvajalec."
+    },
+    {
+      "id": "nejc",
+      "version": "1.0.0",
+      "name": "Nejc",
+      "title": "Nejc se izgubi med koraki naloge",
+      "domain": "Organizacija dejavnosti",
+      "grade": "3. razred",
+      "level": "Samostojna presoja",
+      "story": "Nejc z zanimanjem izdeluje modele. Pri nalogi s petimi koraki po prekinitvi pogosto ne ve, kje nadaljevati. Posamezen korak razume, ko ga izvajata skupaj z učiteljem. Na tablici ga več opomnikov hkrati zmoti.",
+      "voice": "Pokaži mi, kje sem ostal, ne začni vsakič od začetka.",
+      "strengths": "Natančno sestavlja dele; zapomni si praktično prikazan korak; želi nadaljevati sam.",
+      "evidence": [
+        {
+          "id": "e1",
+          "title": "Vsebina naloge",
+          "kind": "Opažanje",
+          "text": "Ko dobi en konkreten korak, ga izvede. Težava se kaže pri prehodu po prekinitvi, ne pri vseh spretnostih."
+        },
+        {
+          "id": "e2",
+          "title": "Nejčeva izbira",
+          "kind": "Izjava učenca",
+          "text": "Želi označiti opravljeno in videti naslednji korak."
+        },
+        {
+          "id": "e3",
+          "title": "Digitalni opomniki",
+          "kind": "Podatek preizkusa",
+          "text": "Več sočasnih obvestil preusmeri pozornost z izdelovanja na zaslon."
+        },
+        {
+          "id": "e4",
+          "title": "Delovna miza",
+          "kind": "Podatek o okolju",
+          "text": "Za laminirano zaporedje je prostor; tablica je skupna trem učencem."
+        },
+        {
+          "id": "e5",
+          "title": "Uporaba doma",
+          "kind": "Izjava družine",
+          "text": "Pri kratkem seznamu sam označi pospravljeno; zvočni opomniki ga včasih vznemirijo."
+        }
+      ],
+      "needs": [
+        "Označevanje opravljenega",
+        "Jasen naslednji korak",
+        "Malo motenj",
+        "Dostopnost ob prekinitvah"
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "title": "Fizično zaporedje s premično oznako",
+          "detail": "Pet jasnih korakov, oznaka trenutnega koraka in učenje vračanja po prekinitvi.",
+          "cards": [
+            "visual-schedule",
+            "checklist"
+          ],
+          "condition": "Preveri razumljivost znakov in samostojno označevanje; število slik ni merilo uspeha.",
+          "evidence": "e2",
+          "risk": "conditional"
+        },
+        {
+          "id": "o2",
+          "title": "Digitalni seznam brez obvestil",
+          "detail": "Pregleden seznam z označevanjem, brez nepotrebnih alarmov; načrt dostopa do skupne tablice.",
+          "cards": [
+            "checklist",
+            "focus"
+          ],
+          "condition": "Tablica mora biti dosegljiva ob potrebi; načrtuj fizično rezervo.",
+          "evidence": "e4",
+          "risk": "conditional"
+        },
+        {
+          "id": "o3",
+          "title": "Več alarmov za vsak korak",
+          "detail": "Hkratni zvočni in vizualni opomniki ob vsakem prehodu brez preizkusa.",
+          "cards": [
+            "reminder"
+          ],
+          "condition": "Že obstoječi preizkus kaže, da več obvestil preusmeri pozornost.",
+          "evidence": "e3",
+          "risk": "conflict"
+        },
+        {
+          "id": "o4",
+          "title": "Odrasli stalno narekuje vsak korak",
+          "detail": "Brez opore za lastno označevanje; odrasli začne celotno navodilo ob vsaki prekinitvi.",
+          "cards": [
+            "visual-schedule"
+          ],
+          "condition": "Ne naslovi želje po lastnem nadaljevanju in lahko ohranja odvisnost od usmerjanja.",
+          "evidence": "e2",
+          "risk": "conflict"
+        }
+      ],
+      "trial": [
+        [
+          "Fizično zaporedje",
+          "V treh dejavnostih po prekinitvi dvakrat nadaljuje sam, enkrat po namigu.",
+          "Oznako opravljenega uporabi sam; peti korak mu ni dovolj jasen."
+        ],
+        [
+          "Digitalni seznam",
+          "Pri eni uri tablica ni na voljo.",
+          "Papirna rezerva omogoči nadaljevanje; potrebna je organizacija deljenja."
+        ],
+        [
+          "Spremenjen peti korak",
+          "Po prikazu z jasno fotografijo nadaljuje lažje.",
+          "Izboljšava je povezana tudi z jasnostjo navodila, ne samo z medijem."
+        ]
+      ],
+      "hints": [
+        "Na kateri točki dejavnosti nastane ovira?",
+        "Ali dodatno obvestilo zmanjša ali poveča motnjo v tem primeru?",
+        "Kako bo učenec po prekinitvi sam našel naslednji korak?"
+      ],
+      "refs": [
+        "PRESENTATION",
+        "QIAT4",
+        "QIAT5"
+      ],
+      "focus": "Preprost pripomoček je lahko utemeljena izbira; digitalnost sama ni dokaz ustreznosti.",
+      "instructions": "Analiziraj situacijo, primerjaj najmanj dve možnosti in pripravi preizkus. Po razkritju izmišljenih opažanj ponovno presodi svoj predlog. Uporabi dokaz iz zgodbe; odprte utemeljitve presoja izvajalec."
+    },
+    {
+      "id": "tia",
+      "version": "1.0.0",
+      "name": "Tia",
+      "title": "Tia želi sodelovati pri poskusu",
+      "domain": "Telesni dostop",
+      "grade": "5. razred",
+      "level": "Prenos znanja",
+      "story": "Tia pri poskusu z električnim vezjem želi sama vključiti varen demonstracijski element in primerjati opazovanja. Zanesljivo izvede dogovorjen gib roke, pri majhnem gumbu pa pogosto zgreši. Višina mize ji ne ustreza. Skupina običajno preizkus izvede namesto nje.",
+      "voice": "Hočem jaz sprožiti poskus, ne samo povedati, kdaj naj ga nekdo drug.",
+      "strengths": "Utemelji napoved; zanesljivo izvede en večji gib; sodeluje pri opazovanju sprememb.",
+      "evidence": [
+        {
+          "id": "e1",
+          "title": "Dogovorjen gib",
+          "kind": "Podatek preizkusa",
+          "text": "Na večji stabilni površini izvede namerni pritisk. Podatek še ne določa vrste stikala ali položaja."
+        },
+        {
+          "id": "e2",
+          "title": "Postavitev",
+          "kind": "Opažanje",
+          "text": "Pri obstoječi mizi so materiali zunaj udobnega dosega; opora za pripomoček se premika."
+        },
+        {
+          "id": "e3",
+          "title": "Varnost in strokovnjaki",
+          "kind": "Podatek o okolju",
+          "text": "Uporablja se varen šolski demonstracijski komplet. Spremembe položaja, nosilcev in dostopa uskladi tim z ustreznimi strokovnjaki."
+        },
+        {
+          "id": "e4",
+          "title": "Tiin cilj",
+          "kind": "Izjava učenca",
+          "text": "Želi sama izbrati trenutek sprožitve in povedati opažanje."
+        },
+        {
+          "id": "e5",
+          "title": "Utrujenost",
+          "kind": "Opažanje",
+          "text": "Pri več ponovitvah se natančnost spremeni; potreben je počitek in spremljanje obremenitve."
+        }
+      ],
+      "needs": [
+        "Namerni dostop",
+        "Stabilna in varna postavitev",
+        "Nadzor sprožitve",
+        "Spremljanje utrujenosti"
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "title": "Prilagojeno stikalo in postavitev",
+          "detail": "Timski preizkus primernega stikala, stabilne namestitve in dosega pri varnem demonstracijskem kompletu.",
+          "cards": [
+            "switch",
+            "mount"
+          ],
+          "condition": "Potrebna je strokovna presoja dostopa in varne namestitve; ne improviziramo kliničnega položaja.",
+          "evidence": "e3",
+          "risk": "conditional"
+        },
+        {
+          "id": "o2",
+          "title": "Dostopen digitalni vmesnik za poskus",
+          "detail": "Večji kontrolnik ali tipkovnični dostop do ustreznega simulatorja; ločeno preveri cilj praktične dejavnosti.",
+          "cards": [
+            "keyboard",
+            "switch"
+          ],
+          "condition": "Simulator lahko omogoči del cilja; utemelji, kateri praktični cilj še ostane in kako ga omogočiti.",
+          "evidence": "e4",
+          "risk": "conditional"
+        },
+        {
+          "id": "o3",
+          "title": "Majhen gumb na isti mizi",
+          "detail": "Brez spremembe postavitve; le več ponovitev istega nedostopnega gumba.",
+          "cards": [
+            "switch"
+          ],
+          "condition": "Opažena sta ovira dosega in nestabilna opora, ne le pomanjkanje vaje.",
+          "evidence": "e2",
+          "risk": "conflict"
+        },
+        {
+          "id": "o4",
+          "title": "Sošolec vedno sproži namesto Tie",
+          "detail": "Tia sme opazovati, sošolec pa prevzame vse izvedbene odločitve.",
+          "cards": [
+            "mount"
+          ],
+          "condition": "Ne dosega njenega izrecnega cilja nadzora trenutka sprožitve.",
+          "evidence": "e4",
+          "risk": "conflict"
+        }
+      ],
+      "trial": [
+        [
+          "Stabilno stikalo v dosegu",
+          "V štirih kratkih poskusih sama sproži tri dogodke.",
+          "Četrtič prosi za pomoč; tim preveri utrujenost in položaj."
+        ],
+        [
+          "Nestabilna opora",
+          "Pri premiku mize se spremeni doseg.",
+          "Uspeha pri prvem preizkusu ni mogoče avtomatično prenesti na drugo postavitev."
+        ],
+        [
+          "Tiin pogled",
+          "Tia želi ohraniti stikalo in imeti možnost odmora.",
+          "Sodelovanje ni odvisno samo od deleža samostojnih pritiskov."
+        ]
+      ],
+      "hints": [
+        "Kateri del dejavnosti naj učenka nadzira?",
+        "Preglej hkrati gib, doseg, oporo in utrujenost.",
+        "Loči pedagoški preizkus od strokovne presoje telesnega položaja."
+      ],
+      "refs": [
+        "SETT",
+        "INPUT",
+        "QIAT2",
+        "QIAT5"
+      ],
+      "focus": "Praktični primer ni navodilo za izdelavo medicinskega pripomočka ali spreminjanje električne opreme.",
+      "instructions": "Analiziraj situacijo, primerjaj najmanj dve možnosti in pripravi preizkus. Po razkritju izmišljenih opažanj ponovno presodi svoj predlog. Uporabi dokaz iz zgodbe; odprte utemeljitve presoja izvajalec."
+    },
+    {
+      "id": "amir",
+      "version": "1.0.0",
+      "name": "Amir",
+      "title": "Amir prehaja v novo učno okolje",
+      "domain": "Prehod in kontinuiteta",
+      "grade": "6. razred",
+      "level": "Prenos znanja",
+      "story": "Amir v znanem razredu uporablja elektronsko komunikacijsko podporo z nekaj ključnimi besedami v slovenščini in domačem jeziku. Prehaja k predmetnemu pouku. Naprava ostaja ista, učitelji, prostori in zahteve pa se spreminjajo.",
+      "voice": "Nočem v vsaki učilnici znova razlagati, kako se pogovarjam.",
+      "strengths": "Sam pokaže osnovne funkcije; izrazi preference; z domačimi uporablja raznoliko besedišče.",
+      "evidence": [
+        {
+          "id": "e1",
+          "title": "Nova okolja",
+          "kind": "Podatek o okolju",
+          "text": "Poučujejo različni učitelji; pri laboratoriju in športu običajna postavitev ni na voljo."
+        },
+        {
+          "id": "e2",
+          "title": "Jezik doma",
+          "kind": "Izjava družine",
+          "text": "Družina potrebuje domači jezik in sodelovanje pri izbiri novih sporočil; slovenščina ni edini jezik uporabe."
+        },
+        {
+          "id": "e3",
+          "title": "Amirjeva vloga",
+          "kind": "Izjava učenca",
+          "text": "Želi kratek osebni vodič, ki ga lahko sam dopolni in pokaže učiteljem."
+        },
+        {
+          "id": "e4",
+          "title": "Prenos nastavitev",
+          "kind": "Podatek o opremi",
+          "text": "Na novi tablici so privzete nastavitve; dogovorjeno besedišče in način dostopa še nista prenesena."
+        },
+        {
+          "id": "e5",
+          "title": "Rezervna podpora",
+          "kind": "Opažanje",
+          "text": "Ob izpadu naprave je na voljo stara tabla, ki nima besedišča za nove predmete."
+        }
+      ],
+      "needs": [
+        "Kontinuiteta nastavitev",
+        "Večjezično sporazumevanje",
+        "Podpora več odraslih",
+        "Rezerva v novih dejavnostih"
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "title": "Prehodni načrt s preizkusom",
+          "detail": "Prenos nastavitev, osebni vodič, dogovor učiteljev, nova rezerva in spremljanje z Amirjem.",
+          "cards": [
+            "aac-device",
+            "aac-board",
+            "passport"
+          ],
+          "condition": "Preveri delovanje v novih prostorih in jezike; prenos datoteke ni celoten prehod.",
+          "evidence": "e1",
+          "risk": "conditional"
+        },
+        {
+          "id": "o2",
+          "title": "Obstoječa naprava z razširitvijo podpore",
+          "detail": "Ohranitev znanega načina dostopa, dopolnitev besedišča in usposabljanje ekipe pred menjavo naprave.",
+          "cards": [
+            "aac-device",
+            "passport"
+          ],
+          "condition": "Preveri, ali obstoječa oprema doseže nove zahteve; vključitev uporabnika ostaja ključna.",
+          "evidence": "e3",
+          "risk": "conditional"
+        },
+        {
+          "id": "o3",
+          "title": "Nova tablica samo v slovenščini",
+          "detail": "Zamenjava naprave z enakimi privzetimi nastavitvami za vse; odstranitev domačega jezika.",
+          "cards": [
+            "aac-device"
+          ],
+          "condition": "Ne upošteva domačega sporazumevanja in že dogovorjenih nastavitev.",
+          "evidence": "e2",
+          "risk": "conflict"
+        },
+        {
+          "id": "o4",
+          "title": "Predaja naprave brez dogovora",
+          "detail": "Oprema prispe prvi dan; ni prenosa besedišča, usposabljanja ali nosilca podpore.",
+          "cards": [
+            "passport"
+          ],
+          "condition": "V zgodbi manjkajo nastavitve in rezerva; sama fizična predaja ne reši tega.",
+          "evidence": "e4",
+          "risk": "conflict"
+        }
+      ],
+      "trial": [
+        [
+          "Prenos nastavitev pred začetkom",
+          "Amir pri treh predmetih uporabi znan dostop.",
+          "Pri laboratoriju ni stabilne namestitve; potrebna je prilagoditev okolja."
+        ],
+        [
+          "Učenje uporabe pri učiteljih",
+          "Dva učitelja v pogovoru počakata na odgovor, tretji še zaključuje namesto njega.",
+          "Spremljanje mora zajeti ravnanje sogovornikov, ne samo učenca."
+        ],
+        [
+          "Domači in šolski jezik",
+          "Amir doma doda novo sporočilo in ga pokaže timu.",
+          "Rezervna tabla potrebuje posodobitev; uporabnik sodeluje pri izboru."
+        ]
+      ],
+      "hints": [
+        "Kaj se spreminja, če ostane naprava ista?",
+        "Kdo mora poznati nastavitve, besedišče in rezervni načrt?",
+        "Kako bo učenec vplival na prehod in uporabo v obeh jezikih?"
+      ],
+      "refs": [
+        "QIAT6",
+        "AAC",
+        "QIAT4"
+      ],
+      "focus": "Podpora sledi človeku in dejavnosti, ne zgolj napravi.",
+      "instructions": "Analiziraj situacijo, primerjaj najmanj dve možnosti in pripravi preizkus. Po razkritju izmišljenih opažanj ponovno presodi svoj predlog. Uporabi dokaz iz zgodbe; odprte utemeljitve presoja izvajalec."
+    }
+  ],
+  "cards": [
+    {
+      "id": "tts",
+      "title": "Besedilo v govor",
+      "group": "Dostop do vsebine",
+      "flow": "Besedilo → sintetizirani govor",
+      "definition": "Omogoča poslušanje digitalnega besedila.",
+      "requires": "Besedilna plast, primeren glas, nadzor predvajanja.",
+      "limits": "Ne zapisuje narekovane razlage; ne razume slike brez dodatne obdelave.",
+      "question": "Ali je mogoče ustaviti, ponoviti in izbrati odstavek?",
+      "refs": [
+        "PERCEPTION"
+      ]
+    },
+    {
+      "id": "stt",
+      "title": "Govor v besedilo",
+      "group": "Izražanje in vnos",
+      "flow": "Govor → predlog besedilnega zapisa",
+      "definition": "Zajame govor v zapis, ki ga uporabnik preveri.",
+      "requires": "Mikrofon, podpora jeziku, preizkus hrupa in zasebnosti.",
+      "limits": "Ne zagotovi pravilnega prepisa ali dobre vsebinske razlage.",
+      "question": "Kako uporabnik sam popravi napako in dela brez povezave?",
+      "refs": [
+        "INPUT"
+      ]
+    },
+    {
+      "id": "screen-reader",
+      "title": "Bralnik zaslona",
+      "group": "Dostop do vsebine",
+      "flow": "Struktura vmesnika → govor ali brajica",
+      "definition": "Omogoča branje in krmarjenje po elementih vmesnika.",
+      "requires": "Smiselna struktura, imena kontrolnikov, tipkovnični dostop.",
+      "limits": "Nedostopna vsebina ne postane nujno dostopna z menjavo bralnika.",
+      "question": "Ali je mogoče najti naslove, izpolniti polja in razumeti tabelo?",
+      "refs": [
+        "NAVIGATION",
+        "PERCEPTION"
+      ]
+    },
+    {
+      "id": "magnifier",
+      "title": "Zaslonska povečava",
+      "group": "Dostop do vsebine",
+      "flow": "Vidni prikaz → povečan del ali celota",
+      "definition": "Poveča prikaz po uporabnikovih nastavitvah.",
+      "requires": "Prilagoditev prikaza, orientacija, primeren zaslon.",
+      "limits": "Ne nadomesti semantike ali besedilne alternative.",
+      "question": "Ali uporabnik ohrani pregled in ne izgublja vsebine?",
+      "refs": [
+        "PRESENTATION"
+      ]
+    },
+    {
+      "id": "display",
+      "title": "Prilagodljiv prikaz",
+      "group": "Dostop do vsebine",
+      "flow": "Besedilo → uporabniku prilagojen prikaz",
+      "definition": "Omogoča osebno nastavitev pisave, razmikov in kontrasta.",
+      "requires": "Gradivo, ki dopušča povečavo in preoblikovanje.",
+      "limits": "Ni ene pisave ali barve, ki bi bila najboljša za vse.",
+      "question": "Ali sprememba povzroči prekrivanje ali izgubo funkcije?",
+      "refs": [
+        "PRESENTATION",
+        "WCAG"
+      ]
+    },
+    {
+      "id": "structured",
+      "title": "Strukturirano digitalno gradivo",
+      "group": "Dostop do vsebine",
+      "flow": "Vsebina → pomensko označena vsebina",
+      "definition": "Naslovi, seznami, oznake polj in alternative omogočajo več načinov dostopa.",
+      "requires": "Urejen izvirnik in preverjen izvoz.",
+      "limits": "To je dostopno gradivo, ne individualno predpisan pripomoček.",
+      "question": "Kaj lahko avtor odpravi v samem viru?",
+      "refs": [
+        "CAST",
+        "NAVIGATION"
+      ]
+    },
+    {
+      "id": "ocr",
+      "title": "Optična prepoznava besedila (OCR)",
+      "group": "Dostop do vsebine",
+      "flow": "Slika besedila → prepoznani znaki",
+      "definition": "Iz slike poskuša pridobiti besedilo za nadaljnje urejanje.",
+      "requires": "Kakovosten vir, preverjanje znakov, vrstnega reda in strukture.",
+      "limits": "Prepoznano besedilo lahko vsebuje napake; tabela se lahko premeša.",
+      "question": "Kdo bo preveril imena, številke in zaporedje?",
+      "refs": [
+        "PERCEPTION"
+      ]
+    },
+    {
+      "id": "audio",
+      "title": "Zvočna različica gradiva",
+      "group": "Dostop do vsebine",
+      "flow": "Vsebina → posnet ali sintetiziran zvok",
+      "definition": "Ponudi drug način dostopa do iste vsebine.",
+      "requires": "Nadzor poslušanja, prepis in jasna navigacija.",
+      "limits": "Zvok sam ni dostopen vsem in ni vedno enakovreden grafu ali tabeli.",
+      "question": "Ali je vsebina enakovredna in ima uporabnik besedilno možnost?",
+      "refs": [
+        "PERCEPTION",
+        "CAST"
+      ]
+    },
+    {
+      "id": "keyboard",
+      "title": "Prilagojena tipkovnica",
+      "group": "Izražanje in vnos",
+      "flow": "Nameren pritisk → znak ali ukaz",
+      "definition": "Spremeni fizični ali zaslonski način vnosa.",
+      "requires": "Preizkus razporeditve, dosega in združljivosti.",
+      "limits": "Učinka ni mogoče določiti samo iz diagnoze.",
+      "question": "Ali so popravki, utrujenost in namerni vnosi ustrezni?",
+      "refs": [
+        "INPUT"
+      ]
+    },
+    {
+      "id": "prediction",
+      "title": "Predvidevanje besed",
+      "group": "Izražanje in vnos",
+      "flow": "Del besede → seznam predlogov",
+      "definition": "Omogoča izbor predloga namesto celotnega zapisa.",
+      "requires": "Ustrezni jezik, besedišče in dostopen seznam.",
+      "limits": "Predlogi zahtevajo presojo; lahko vnesejo napačen pomen.",
+      "question": "Ali izbor zmanjša napor brez izgube nadzora nad besedilom?",
+      "refs": [
+        "INPUT"
+      ]
+    },
+    {
+      "id": "pointer",
+      "title": "Alternativna kazalna naprava",
+      "group": "Izražanje in vnos",
+      "flow": "Namerni gib → položaj kazalca",
+      "definition": "Omogoča drugačen nadzor kazalca kot običajna miška.",
+      "requires": "Preizkus položaja, natančnosti in dostopnih tarč.",
+      "limits": "Večja občutljivost sama ne pomeni boljšega upravljanja.",
+      "question": "Kako uporabnik izvede klik, popravek in povlečenje?",
+      "refs": [
+        "INPUT"
+      ]
+    },
+    {
+      "id": "switch",
+      "title": "Stikalo s pregledovanjem možnosti",
+      "group": "Izražanje in vnos",
+      "flow": "Aktivacija → izbira označene možnosti",
+      "definition": "Omogoča posredno izbiranje z enim ali več vhodnimi dogodki.",
+      "requires": "Nameren način aktivacije, ustrezno zaporedje in tempo.",
+      "limits": "Ni nujno najhitrejši način; napačen tempo oteži izbiro.",
+      "question": "Ali uporabnik izbira zanesljivo in lahko ustavi ali popravi?",
+      "refs": [
+        "INPUT"
+      ]
+    },
+    {
+      "id": "eye",
+      "title": "Upravljanje s pogledom",
+      "group": "Izražanje in vnos",
+      "flow": "Pogled → kazalec ali izbira",
+      "definition": "Ponudi alternativni vnos prek sledenja pogledu.",
+      "requires": "Individualni preizkus, kalibracija in primerna postavitev.",
+      "limits": "Oprema ne zagotovi primernosti za vsako nalogo ali uporabnika.",
+      "question": "Kaj se zgodi ob spremembi položaja, svetlobe in utrujenosti?",
+      "refs": [
+        "INPUT"
+      ]
+    },
+    {
+      "id": "aac-board",
+      "title": "Komunikacijska tabla",
+      "group": "Sporazumevanje",
+      "flow": "Izbira sporočila → sporazumevanje",
+      "definition": "Fizični nosilec besed, simbolov ali drugih znakov.",
+      "requires": "Smiselno besedišče, dostop do izbire in odzivni sogovorniki.",
+      "limits": "Ni le tabla predmetov ali preizkus poimenovanja.",
+      "question": "Ali omogoča komentar, vprašanje, zavrnitev in lastno zamisel?",
+      "refs": [
+        "AAC"
+      ]
+    },
+    {
+      "id": "aac-device",
+      "title": "Elektronski sistem AAC",
+      "group": "Sporazumevanje",
+      "flow": "Izbira ali vnos → sporočilo",
+      "definition": "Omogoča izražanje z elektronsko podprtimi sporočili.",
+      "requires": "Ujemanje lastnosti, jezikov in dostopa; učenje uporabe.",
+      "limits": "Govorni izhod sam ne zagotovi avtonomnega sporazumevanja.",
+      "question": "Katera sporočila lahko uporabnik oblikuje in kdo se uči uporabe?",
+      "refs": [
+        "AAC"
+      ]
+    },
+    {
+      "id": "partner-scan",
+      "title": "Pregledovanje s sogovornikom",
+      "group": "Sporazumevanje",
+      "flow": "Sogovornik ponuja → uporabnik potrdi",
+      "definition": "Dogovorjen postopek izbire z zanesljivim signalom uporabnika.",
+      "requires": "Jasen signal, tempo in preverjanje sporočila.",
+      "limits": "Sogovornik ne sme voditi vsebine ali ugibanja predstavljati kot uporabnikov odgovor.",
+      "question": "Kako preverimo, da izbira in avtorstvo ostajata pri uporabniku?",
+      "refs": [
+        "AAC"
+      ]
+    },
+    {
+      "id": "microphone",
+      "title": "Mikrofonski prenos zvoka",
+      "group": "Poslušanje",
+      "flow": "Glas govorca → sprejemnik uporabnika",
+      "definition": "Podpira prenos zvoka od govorca do poslušalca.",
+      "requires": "Združljiva oprema in strokovno preverjena uporaba.",
+      "limits": "Ne zajame samodejno vsakega govorca v skupini.",
+      "question": "Kdo ima mikrofon in kako se prenaša pri razpravi?",
+      "refs": [
+        "NIDCD"
+      ]
+    },
+    {
+      "id": "captions",
+      "title": "Podnapisi in prepis",
+      "group": "Poslušanje",
+      "flow": "Govor in pomembni zvoki → zapis",
+      "definition": "Ponudijo besedilni dostop do zvočnega dogajanja.",
+      "requires": "Pravilnost, časovna usklajenost in preglednost.",
+      "limits": "Avtomatski zapis lahko vsebuje napake in zamik.",
+      "question": "Kdo preveri strokovne izraze in označitev govorcev?",
+      "refs": [
+        "PERCEPTION"
+      ]
+    },
+    {
+      "id": "visual-notes",
+      "title": "Vidni ključni sklepi",
+      "group": "Poslušanje",
+      "flow": "Dogovor → pregleden zapis",
+      "definition": "Ohranijo bistvo pogovora za preverjanje razumevanja.",
+      "requires": "Dogovor o zapisovanju in učenčeva možnost popravka.",
+      "limits": "Ne zajamejo vsega pogovora in niso popolni podnapisi.",
+      "question": "Ali učenec lahko preveri, popravi in dopolni zapis?",
+      "refs": [
+        "CAST"
+      ]
+    },
+    {
+      "id": "visual-schedule",
+      "title": "Vizualno zaporedje",
+      "group": "Organizacija",
+      "flow": "Koraki → pregledna pot dejavnosti",
+      "definition": "Označuje trenutno dejavnost in nadaljevanje.",
+      "requires": "Razumljivi znaki in dostopno označevanje.",
+      "limits": "Več slik ali animacij ne zagotovi boljšega razumevanja.",
+      "question": "Ali po prekinitvi pomaga samostojno nadaljevati?",
+      "refs": [
+        "PRESENTATION"
+      ]
+    },
+    {
+      "id": "checklist",
+      "title": "Kontrolni seznam",
+      "group": "Organizacija",
+      "flow": "Naloge → označene opravljene postavke",
+      "definition": "Podpre spremljanje izvedbe korakov.",
+      "requires": "Jasni koraki, vidno stanje in možnost popravka.",
+      "limits": "Odkljukanje ne dokazuje vsebinske kakovosti izdelka.",
+      "question": "Ali so koraki smiselni in učenec nadzoruje oznake?",
+      "refs": [
+        "PRESENTATION"
+      ]
+    },
+    {
+      "id": "reminder",
+      "title": "Časovni opomnik",
+      "group": "Organizacija",
+      "flow": "Časovni pogoj → opozorilo",
+      "definition": "Opozori na dogovorjen dogodek ali prehod.",
+      "requires": "Izbran način opozorila in možnost ustavitve.",
+      "limits": "Preveč opozoril lahko v konkretnem primeru postane motnja.",
+      "question": "Kdaj opozorilo pomaga in kdaj prekinja?",
+      "refs": [
+        "PRESENTATION"
+      ]
+    },
+    {
+      "id": "focus",
+      "title": "Prikaz brez nepotrebnih motenj",
+      "group": "Organizacija",
+      "flow": "Vmesnik → manj moteč prikaz",
+      "definition": "Zmanjša nerelevantna obvestila in elemente.",
+      "requires": "Ohranjene potrebne funkcije in možnost povrnitve.",
+      "limits": "Ne sme skriti informacij, ki jih učenec potrebuje.",
+      "question": "Ali uporabnik še lahko najde nalogo in pomembna sporočila?",
+      "refs": [
+        "PRESENTATION"
+      ]
+    },
+    {
+      "id": "mount",
+      "title": "Nosilec in prilagoditev delovne postavitve",
+      "group": "Telesni dostop",
+      "flow": "Postavitev → dosegljiv pripomoček",
+      "definition": "Stabilizira položaj pripomočka in omogoča dostop pri dejavnosti.",
+      "requires": "Strokovno preverjeni varnost, doseg in namestitev.",
+      "limits": "Pedagoški primer ni navodilo za klinično pozicioniranje.",
+      "question": "Ali je dostop varen in uporaben tudi po premiku mize?",
+      "refs": [
+        "QIAT2"
+      ]
+    },
+    {
+      "id": "passport",
+      "title": "Osebni komunikacijski vodič",
+      "group": "Sporazumevanje",
+      "flow": "Preference → skupen dogovor",
+      "definition": "Opredeli, kako uporabnik želi sporazumevati in kako ga podpreti.",
+      "requires": "Uporabnikovo sodelovanje, posodabljanje in omejen dostop do podatkov.",
+      "limits": "Vodič ne sme nadomestiti neposrednega pogovora z uporabnikom.",
+      "question": "Kdo vodič posodablja in katere podatke je res treba deliti?",
+      "refs": [
+        "QIAT6"
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "title": "Analiza situacije",
+      "levels": [
+        "Analize ni.",
+        "Navede le splošno težavo ali diagnozo.",
+        "Opiše del situacije, vendar manjka pomemben podatek.",
+        "Poveže učenca, okolja in nalogo s konkretnimi dokazi.",
+        "Primerja vire, prepozna predpostavke in pomembne vrzeli."
+      ]
+    },
+    {
+      "title": "Cilj in kazalniki",
+      "levels": [
+        "Cilj in kazalniki manjkajo.",
+        "Cilj je zgolj uporaba naprave.",
+        "Cilj je smiseln, vendar premalo opazljiv.",
+        "Cilj sodelovanja in kazalniki so jasni ter povezani.",
+        "Določi izhodišče, okoliščine in mejo smiselnega sklepanja."
+      ]
+    },
+    {
+      "title": "Primerjava možnosti",
+      "levels": [
+        "Primerjave ni.",
+        "Izbira temelji na imenu izdelka ali splošnem vtisu.",
+        "Primerja lastnosti, a jih le delno poveže s potrebami.",
+        "Utemelji najmanj dve poti, pogoje in omejitve.",
+        "Utemeljeno kombinira možnosti ter obravnava negotovosti."
+      ]
+    },
+    {
+      "title": "Načrt uvajanja",
+      "levels": [
+        "Načrta ni.",
+        "Navedena je samo nabava pripomočka.",
+        "Načrt ima nekaj korakov, a nima nosilca ali spremljanja.",
+        "Opredeli uporabo, usposabljanje, odgovornosti, rok in rezervo.",
+        "Načrt poveže več okolij, vzdrževanje in uporabnikov nadzor."
+      ]
+    },
+    {
+      "title": "Presoja rezultatov",
+      "levels": [
+        "Ni razlage podatkov.",
+        "Podatke le prepiše ali sprejme brez presoje.",
+        "Predlaga spremembo, vendar z nepopolno utemeljitvijo.",
+        "Sklep poveže z novimi podatki in primerno prilagodi podporo.",
+        "Obravnava alternativne razlage in določi naslednji preverljivi korak."
+      ]
+    },
+    {
+      "title": "Glas učenca, etika in tim",
+      "levels": [
+        "Uporabnik in strokovne meje niso obravnavani.",
+        "Omenjeni so le na splošno.",
+        "Vključene so nekatere preference ali sodelavci.",
+        "Upošteva izbiro, zasebnost, avtorstvo in ustrezno strokovno sodelovanje.",
+        "Prepozna napetosti med pogoji ter utemelji vključujoč in varen dogovor."
+      ]
+    }
+  ],
+  "steps": [
+    "Spoznaj situacijo",
+    "Pridobi dokaze",
+    "Cilj in ovira",
+    "Primerjaj podporo",
+    "Načrtuj preizkus",
+    "Presodi opažanja",
+    "Utemelji in izvozi"
+  ]
+}; if(typeof module!=="undefined")module.exports=g.AT_DATA;})(typeof window!=="undefined"?window:globalThis);
+
+</script><script>
+/* Deterministic learning support, not a clinical recommender or essay grader. */
+(function(g){'use strict';
+const D=g.AT_DATA||(typeof require==='function'?require('./data.js'):null);
+const V='1.0.0', SCHEMA=1, MAX=2000000;
+const FIELDS=[
+ [['initial','Moja začetna presoja'],['uncertainty','Česa še ne vem?']],
+ [['evidenceWhy','Najpomembnejši dokazi in zakaj'],['missing','Kaj moram še izvedeti?']],
+ [['learner','Učenec: močne strani, potrebe in preference'],['environment','Okolja in obstoječa podpora'],['task','Konkretna dejavnost'],['barrier','Ovire pri tej dejavnosti'],['goal','Opazljiv cilj sodelovanja ali učenja'],['indicators','Po čem bom prepoznal/-a uspeh?']],
+ [['needsNote','Katere lastnosti podpore potrebujem in zakaj?'],['choiceReason','Zakaj predlagam izbrano možnost ali kombinacijo?'],['conditions','Pogoji, omejitve in dopolnitve predloga'],['alternative','Moj dodatni predlog (neobvezno)']],
+ [['activity','Kaj in kje bomo preizkusili?'],['roles','Kdo je za kaj odgovoren?'],['training','Kako se učijo učenec in podporniki?'],['dataPlan','Izhodišče ter številčni in opisni kazalniki'],['schedule','Obdobje, ponovitve in datum oziroma pogoj pregleda'],['backup','Rezervna rešitev in vzdrževanje'],['ethics','Učenčev glas, zasebnost, varnost in strokovni sodelavci']],
+ [['interpretation','Kako razumem nova opažanja?'],['nextStep','Kaj sledi in kaj moramo še preveriti?']],
+ [['finalChoice','Končni predlog podpore'],['finalReason','Utemeljitev z dokazi'],['changed','Kako in zakaj se je spremenila moja presoja?'],['limits','Meje predloga in odprta vprašanja'],['peer','Delo v paru: ločeni presoji, razlike in skupen sklep (neobvezno)']]
+];
+const rates={'':'Izberi presojo','fits':'Izpolnjuje potrebo','adapt':'Izpolnjuje ob prilagoditvi','no':'Ne izpolnjuje','unknown':'Ni dovolj podatkov'};
+function clone(v){return JSON.parse(JSON.stringify(v));}
+function text(v,max=8000){return typeof v==='string'?v.slice(0,max):'';}
+function uid(){return 'at-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function now(){return new Date().toISOString();}
+function newAttempt(c,mode='guided',student=''){
+return {id:uid(),caseData:clone(c),mode:['guided','independent','transfer'].includes(mode)?mode:'guided',student:text(student,80),created:now(),updated:now(),revision:0,step:0,answers:{},opened:[],selected:[],recommended:[],matrix:{},optionReasons:{},confirmed:{},hints:0,history:[],action:'',readings:[],snapshots:[]};
+}
+function event(a,type,detail){a.history.push({at:now(),revision:a.revision,type,detail:text(detail,300)});if(a.history.length>200)a.history.shift();}
+function touch(a,step,detail='Sprememba odgovora'){
+ const invalid=Object.keys(a.confirmed).filter(k=>Number(k)>=step);for(const k of invalid)delete a.confirmed[k];
+ a.revision++;a.updated=now();
+ if(invalid.length) event(a,'Ponovni pregled',detail+'; razveljavljene potrditve korakov '+invalid.map(k=>Number(k)+1).join(', '));
+ return invalid.length;
+}
+function setAnswer(a,key,value,step){value=text(value);if(a.answers[key]!==value){touch(a,step,key);a.answers[key]=value;}}
+function original(c){const x=D.cases.find(x=>x.id===c.id);if(!x)return false;const keys=['story','voice','strengths','evidence','needs','options','trial','focus'];return keys.every(k=>JSON.stringify(x[k])===JSON.stringify(c[k]));}
+function missing(a,step){
+ const m=[],req=(k,label)=>{if(!text(a.answers[k]).trim())m.push(label);};
+ if(step===0){req('initial','Zapiši začetno presojo.');req('uncertainty','Navedi vsaj eno odprto vprašanje.');}
+ if(step===1){if(a.opened.length<2)m.push('Razkrij najmanj dva vira informacij.');req('evidenceWhy','Pojasni, kateri dokazi so najpomembnejši.');req('missing','Navedi manjkajoč podatek oziroma pojasni, zakaj ga ne potrebuješ.');}
+ if(step===2)FIELDS[2].forEach(([k,l])=>req(k,l));
+ if(step===3){
+ req('needsNote','Opredeli potrebne lastnosti podpore.');
+ if(a.selected.length<2||a.selected.length>3)m.push('Primerjaj dve ali tri možnosti.');
+ for(const id of a.selected){const o=a.caseData.options.find(o=>o.id===id);if(!o)continue;
+  if(!text(a.optionReasons[id]).trim())m.push('Utemelji primerjavo: '+o.title);
+  a.caseData.needs.forEach((n,j)=>{if(!['fits','adapt','no','unknown'].includes(a.matrix[id+'-'+j]))m.push('Izberi presojo »'+n+'« za možnost '+o.title);});
+ }
+ if(!a.recommended.length && !text(a.answers.alternative).trim())m.push('Izberi predlog za preizkus ali zapiši lastno alternativo.');
+ if(a.recommended.some(x=>!a.selected.includes(x)))m.push('Predlog mora biti med primerjanimi možnostmi.');
+ req('choiceReason','Utemelji izbrani predlog.');req('conditions','Navedi pogoje in omejitve.');
+ }
+ if(step===4){if(!a.confirmed[2]||!a.confirmed[3])m.push('Najprej potrdi cilj (korak 3) in primerjavo (korak 4).');FIELDS[4].forEach(([k,l])=>req(k,l));}
+ if(step===5){if(!a.confirmed[4])m.push('Najprej potrdi načrt preizkusa v koraku 5.');if(!['keep','adapt','combine','reassess','more'].includes(a.action))m.push('Izberi nadaljnje ukrepanje.');FIELDS[5].forEach(([k,l])=>req(k,l));}
+ if(step===6){if(!a.confirmed[5])m.push('Najprej potrdi presojo opažanj v koraku 6.');FIELDS[6].filter(x=>x[0]!=='peer').forEach(([k,l])=>req(k,l));}
+ return m;
+}
+function feedback(a){
+ const rows=[];if(!a.confirmed[3]||(a.mode==='transfer'&&!a.confirmed[6]))return rows;
+ if(!original(a.caseData))return [{type:'manual',title:'Avtorska različica: potreben pregled izvajalca',body:'Vsebina se razlikuje od vgrajenega primera. Pravila izvirne zgodbe niso uporabljena. Pregledana je samo izpolnjenost obrazca.'}];
+ for(const id of a.recommended){const o=a.caseData.options.find(x=>x.id===id);if(!o)continue;const e=a.caseData.evidence.find(x=>x.id===o.evidence);
+ rows.push({type:o.risk==='conflict'?'conflict':'conditional',title:o.title,body:o.condition,evidence:e?e.title+': '+e.text:''});}
+ if(text(a.answers.alternative).trim())rows.push({type:'manual',title:'Lastni predlog za pregled izvajalca',body:'Aplikacija nima strokovnega pravila za prosto zapisano rešitev. Izvajalec presodi povezavo z dokazi, pogoji in preizkusom.'});
+ return rows;
+}
+function confirm(a,s){const errors=missing(a,s);if(errors.length)return {ok:false,errors};a.confirmed[s]={at:now(),revision:a.revision};a.updated=now();event(a,'Potrditev','Korak '+(s+1)+': '+D.steps[s]);a.snapshots.push({at:now(),step:s,revision:a.revision,answers:clone(a.answers),selected:[...a.selected],recommended:[...a.recommended],matrix:clone(a.matrix),optionReasons:clone(a.optionReasons),action:a.action});if(a.snapshots.length>50)a.snapshots.shift();return {ok:true,errors:[]};}
+function rejectPoison(o,depth=0){if(depth>18)throw Error('Datoteka ima pregloboko zgradbo.');if(!o||typeof o!=='object')return;for(const k of Object.keys(o)){if(['__proto__','prototype','constructor'].includes(k))throw Error('Datoteka vsebuje nedovoljeno polje.');rejectPoison(o[k],depth+1);}}
+function normalizeCase(c){
+ if(!c||typeof c!=='object'||!Array.isArray(c.evidence)||!Array.isArray(c.options)||!Array.isArray(c.needs)||!Array.isArray(c.trial))throw Error('Manjka veljavna situacijska zgodba.');
+ const base=D.cases.find(x=>x.id===c.id);if(!base)throw Error('Nepodprta predloga zgodbe. Izberi eno od osmih predlog.');
+ if(c.evidence.length!==5||c.options.length!==4||c.needs.length!==4||c.trial.length!==3)throw Error('Zgodba mora imeti 5 dokazov, 4 možnosti, 4 potrebe in 3 opažanja.');
+ const z=clone(base);for(const k of ['title','story','voice','strengths','instructions','focus','version'])z[k]=text(c[k],k==='story'?12000:8000)||z[k];
+ z.evidence=c.evidence.map((e,j)=>({id:'e'+(j+1),title:text(e.title,200),kind:text(e.kind,80),text:text(e.text)}));
+ z.needs=c.needs.map(n=>text(n,200));
+ z.options=c.options.map((o,j)=>({id:'o'+(j+1),title:text(o.title,200),detail:text(o.detail),cards:Array.isArray(o.cards)?o.cards.filter(k=>D.cards.some(x=>x.id===k)).slice(0,6):[],condition:text(o.condition),evidence:['e1','e2','e3','e4','e5'].includes(o.evidence)?o.evidence:'e1',risk:['conditional','conflict'].includes(o.risk)?o.risk:'conditional'}));
+ z.trial=c.trial.map(t=>{if(!Array.isArray(t)||t.length!==3)throw Error('Neveljavna oblika opažanj.');return t.map(v=>text(v));});
+ z.hints=Array.isArray(c.hints)?c.hints.slice(0,3).map(x=>text(x,1000)):z.hints;
+ if(!z.title.trim()||!z.story.trim()||z.evidence.some(e=>!e.text.trim())||z.options.some(o=>!o.title.trim()))throw Error('Obvezna vsebina zgodbe ne sme biti prazna.');
+ return z;
+}
+function normalizeAttempt(x){
+ if(!x||typeof x!=='object')throw Error('Poskus ni veljaven.');const a=newAttempt(normalizeCase(x.caseData),x.mode,x.student);
+ a.id=text(x.id,100)||a.id; a.created=text(x.created,40)||a.created;a.updated=text(x.updated,40)||a.updated;a.revision=Number.isSafeInteger(x.revision)?Math.max(0,x.revision):0;a.step=Number.isInteger(x.step)?Math.max(0,Math.min(6,x.step)):0;
+ const keys=FIELDS.flat().map(x=>x[0]);for(const k of keys)a.answers[k]=text(x.answers?.[k]);
+ a.opened=Array.isArray(x.opened)?[...new Set(x.opened.filter(id=>/^e[1-5]$/.test(id)))]:[];
+ a.selected=Array.isArray(x.selected)?[...new Set(x.selected.filter(id=>/^o[1-4]$/.test(id)))].slice(0,3):[];
+ a.recommended=Array.isArray(x.recommended)?[...new Set(x.recommended.filter(id=>a.selected.includes(id)))]:[];
+ for(let o=1;o<=4;o++){a.optionReasons['o'+o]=text(x.optionReasons?.['o'+o]);for(let n=0;n<4;n++){let k='o'+o+'-'+n,v=x.matrix?.[k];if(Object.hasOwn(rates,v))a.matrix[k]=v;}}
+ a.action=['keep','adapt','combine','reassess','more'].includes(x.action)?x.action:'';a.hints=Number.isInteger(x.hints)?Math.min(3,Math.max(0,x.hints)):0;
+ a.readings=Array.isArray(x.readings)?x.readings.filter(id=>D.references.some(r=>r.id===id)):[];
+ // Imported confirmations are only retained where current content is complete.
+ for(let s=0;s<7;s++)if(x.confirmed?.[s]&&missing(a,s).length===0)a.confirmed[s]={at:text(x.confirmed[s].at,40),revision:a.revision};
+ if(Array.isArray(x.history))a.history=x.history.slice(-200).map(h=>({at:text(h.at,40),revision:Number.isSafeInteger(h.revision)?h.revision:0,type:text(h.type,80),detail:text(h.detail,300)}));
+ if(Array.isArray(x.snapshots))a.snapshots=x.snapshots.slice(-50).map(s=>({at:text(s.at,40),step:Math.max(0,Math.min(6,Number(s.step)||0)),revision:Number(s.revision)||0,answers:Object.fromEntries(keys.map(k=>[k,text(s.answers?.[k])])),selected:Array.isArray(s.selected)?s.selected.filter(x=>/^o[1-4]$/.test(x)):[],recommended:Array.isArray(s.recommended)?s.recommended.filter(x=>/^o[1-4]$/.test(x)):[],matrix:Object.fromEntries(Object.entries(s.matrix||{}).filter(([k,v])=>/^o[1-4]-[0-3]$/.test(k)&&Object.hasOwn(rates,v))),optionReasons:Object.fromEntries([1,2,3,4].map(i=>['o'+i,text(s.optionReasons?.['o'+i])])),action:text(s.action,20)}));
+ return a;
+}
+function parseFile(raw){
+ if(typeof raw!=='string'||raw.length>MAX)throw Error('Datoteka je prevelika (največ 2 MB).');let x;try{x=JSON.parse(raw)}catch{throw Error('Datoteka ni veljaven JSON.');}rejectPoison(x);
+ if(x.app!=='podporna-tehnologija'||x.schemaVersion!==SCHEMA)throw Error('To ni podprta datoteka aplikacije Podporna tehnologija (shema 1).');
+ if(x.kind==='task')return {kind:'task',caseData:normalizeCase(x.caseData),mode:['guided','independent','transfer'].includes(x.mode)?x.mode:'guided',taskId:text(x.taskId,100)};
+ if(['project','results','review'].includes(x.kind)){const a=normalizeAttempt(x.attempt);const result={kind:x.kind,attempt:a};if(x.kind==='review'&&x.review){const scores=Array.isArray(x.review.scores)?x.review.scores:[];result.review={scores:Array.from({length:6},(_,i)=>Number.isInteger(scores[i])&&scores[i]>=0&&scores[i]<=4?scores[i]:null),comment:text(x.review.comment),reviewer:text(x.review.reviewer,100),at:text(x.review.at,40)};}return result;}
+ throw Error('Nepoznan tip datoteke.');
+}
+function pack(a,kind='results'){return {app:'podporna-tehnologija',schemaVersion:SCHEMA,version:V,kind,exportedAt:now(),disclaimer:'Izmišljena učna situacija. Samodejno preverjanje ni strokovna ocena. Lokalna datoteka ni zaščitena izpitna evidenca.',attempt:clone(a),automatic:feedback(a),rubricVersion:'1.0.0'};}
+function csvCell(v){v=String(v??'');if(/^[\s\x00-\x1F]*[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}
+function csv(a,review=null){
+ const rows=[['Področje','Postavka','Vrednost'],['Metapodatki','Aplikacija',V],['Metapodatki','Šifra',a.student],['Metapodatki','ID poskusa',a.id],['Metapodatki','Zgodba',a.caseData.title],['Metapodatki','Različica zgodbe',a.caseData.version],['Metapodatki','Način',a.mode],['Metapodatki','Namigi',a.hints],['Omejitev','Presoja','Izmišljeni podatki; ne klinično priporočilo ali avtomatska strokovna ocena.']];
+ FIELDS.forEach((fs,s)=>{rows.push([D.steps[s],'Potrditev',a.confirmed[s]?'Potrjeno':'Ni potrjeno / potreben ponovni pregled']);fs.forEach(([k,l])=>rows.push([D.steps[s],l,a.answers[k]||'']));});
+ a.caseData.evidence.forEach(e=>rows.push(['Dokazi',e.title,(a.opened.includes(e.id)?'Razkrit: ':'Ni razkrit: ')+e.text]));
+ for(const id of a.selected){const o=a.caseData.options.find(x=>x.id===id);rows.push(['Primerjava',o.title,a.optionReasons[id]||'']);a.caseData.needs.forEach((n,j)=>rows.push([o.title,n,rates[a.matrix[id+'-'+j]]||'Ni presojeno']));}
+ rows.push(['Predlog','Izbrane možnosti',a.recommended.map(id=>a.caseData.options.find(o=>o.id===id)?.title).join('; ')],['Presoja','Ukrepanje',actionLabel(a.action)]);
+ feedback(a).forEach(r=>rows.push(['Samodejna povratna informacija',r.title,r.body]));
+ a.history.forEach(h=>rows.push(['Zgodovina',h.at,h.type+': '+h.detail]));
+ if(review)review.scores.forEach((x,i)=>rows.push(['Ocena izvajalca',D.rubric[i].title,x??'Ni ocenjeno']));
+ if(review)rows.push(['Ocena izvajalca','Komentar',review.comment]);
+ return '\uFEFF'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');
+}
+function actionLabel(k){return {keep:'Ohranimo z nadaljnjim spremljanjem',adapt:'Prilagodimo',combine:'Kombiniramo podpore',reassess:'Spremenimo pristop / ponovno presodimo',more:'Najprej pridobimo dodatne podatke'}[k]||'Ni izbrano';}
+const reportStyle=`:root{font-family:Arial,sans-serif;font-size:18px;color:#202124;background:#fff}body{margin:0 auto;max-width:70rem;padding:2rem;line-height:1.65}h1,h2,h3{line-height:1.25;overflow-wrap:anywhere}h1{border-top:7px solid #e03127;padding-top:1rem}h2{margin-top:2rem;color:#0033a0}a{color:#0033a0;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #71747d;padding:.65rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#eef2fa}section{margin:1.5rem 0}p,dd,li{overflow-wrap:anywhere;white-space:pre-wrap}dt{font-weight:bold;margin-top:1rem}dd{margin:.25rem 0 1rem}blockquote{border-left:4px solid #0033a0;margin:1rem 0;padding:1rem;background:#eef2fa}.note{border:2px solid #58595b;padding:1rem}button{font:inherit;min-height:44px;padding:.5rem .8rem;margin:.3rem;border:2px solid #0033a0;background:white;color:#0033a0;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #0033a0;outline-offset:3px}.tools{display:flex;gap:.5rem;flex-wrap:wrap}@media(max-width:40em){body{padding:1rem}table,tbody,tr,th,td{display:block}thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}td:before{content:attr(data-label) ': ';font-weight:bold}}@media print{.tools{display:none}body{max-width:none;padding:0;font-size:11pt}h2{break-after:avoid}table{font-size:10pt}tr{break-inside:avoid}a{color:inherit}}`;
+function refsHTML(ids){return [...new Set(ids)].map(id=>D.references.find(r=>r.id===id)).filter(Boolean).map(r=>`<p>[${esc(r.id)}] ${esc(r.full)} <a href="${esc(r.url)}">Odpri izvirnik</a>. Dostop: ${esc(r.accessed)}.</p>`).join('');}
+function reportBody(a,review=null){
+ const c=a.caseData;let s=`<header><p>Podporna tehnologija v praksi · različica ${V}</p><h1>${esc(c.title)}</h1><p>Šifra: ${esc(a.student||'ni vpisana')} · poskus ${esc(a.id)} · način ${esc(a.mode)}<br>Začetek: ${esc(a.created)} · zadnja sprememba: ${esc(a.updated)} · različica zgodbe: ${esc(c.version)}</p></header><p class="note"><strong>Izmišljena učna situacija.</strong> Poročilo ni strokovno priporočilo za resnično osebo. Samodejna povratna informacija je omejena na pravila primera in izpolnjenost. Odprte odgovore presoja izvajalec; datoteka ni zaščitena evidenca. Nepotrjene faze niso označene kot uspešne.</p><section><h2>Situacija</h2><p>${esc(c.story)}</p><blockquote>${esc(c.voice)}</blockquote><p><strong>Močne strani:</strong> ${esc(c.strengths)}</p><p><strong>Navodilo:</strong> ${esc(c.instructions)}</p></section><section><h2>Viri informacij v zgodbi</h2>${c.evidence.map(e=>`<h3>${esc(e.title)} · ${esc(e.kind)}</h3><p>${esc(e.text)}</p><p>Študent je podatek ${a.opened.includes(e.id)?'razkril':'pustil nerazkrit'}.</p>`).join('')}</section>`;
+ FIELDS.forEach((fs,i)=>{s+=`<section><h2>${i+1}. ${esc(D.steps[i])}</h2><p><strong>${a.confirmed[i]?'Potrjeno · '+esc(a.confirmed[i].at):'Ni potrjeno / potreben ponovni pregled'}</strong></p><dl>${fs.map(([k,l])=>`<dt>${esc(l)}</dt><dd>${esc(a.answers[k]||'Ni vpisano.')}</dd>`).join('')}</dl>`;
+ if(i===3){for(const id of a.selected){const o=c.options.find(o=>o.id===id);s+=`<h3>${esc(o.title)}</h3><p>${esc(o.detail)}</p><p><strong>Utemeljitev:</strong> ${esc(a.optionReasons[id]||'Ni vpisana.')}</p><table><caption>Ujemanje potreb za ${esc(o.title)}</caption><thead><tr><th scope="col">Potreba</th><th scope="col">Študentova presoja</th></tr></thead><tbody>${c.needs.map((n,j)=>`<tr><th scope="row">${esc(n)}</th><td data-label="Presoja">${esc(rates[a.matrix[id+'-'+j]]||'Ni presojeno')}</td></tr>`).join('')}</tbody></table>`;}
+ s+=`<p><strong>Predlog za preizkus:</strong> ${esc(a.recommended.map(id=>c.options.find(o=>o.id===id)?.title).join(' + ')||'Ni izbrane vnaprej določene možnosti.')}</p><h3>Samodejna povratna informacija</h3>${feedback(a).length?feedback(a).map(f=>`<p><strong>${esc(f.title)}</strong><br>${esc(f.body)}<br>${esc(f.evidence||'')}</p>`).join(''):'<p>Primerjava še ni potrjena ali končna presoja v prenosnem načinu še ni zaključena.</p>'}`;}
+ if(i===5){s+=`<p><strong>Ukrepanje:</strong> ${esc(actionLabel(a.action))}</p>`;if(a.confirmed[4]||a.snapshots.some(x=>x.step===5))s+=`<h3>Izmišljena opažanja za učno presojo</h3><p>Vnaprej pripravljeni primerjalni podatki; niso napoved učinka študentove izbire.</p>${c.trial.map(t=>`<p><strong>${esc(t[0])}</strong><br>${esc(t[1])}<br>${esc(t[2])}</p>`).join('')}`;else s+='<p>Opažanja še niso bila razkrita.</p>';}
+ s+='</section>';});
+ s+=`<section><h2>Razvoj odločitve</h2><p>Uporabljeni namigi: ${a.hints}. Ohranjene potrditve: ${a.snapshots.length}. Spodaj so različice ob potrjevanju, ne vsak pritisk tipke.</p>${a.snapshots.map((v,i)=>`<details><summary>Različica ${i+1}: ${esc(D.steps[v.step])} · ${esc(v.at)}</summary><p><strong>Cilj:</strong> ${esc(v.answers.goal||'—')}<br><strong>Predlog:</strong> ${esc((v.recommended||[]).map(id=>c.options.find(o=>o.id===id)?.title||id).join(' + ')||v.answers.alternative||'—')}<br><strong>Razlog:</strong> ${esc(v.answers.choiceReason||'—')}<br><strong>Končni sklep:</strong> ${esc(v.answers.finalReason||'—')}</p></details>`).join('')}<h3>Zapis sprememb</h3>${a.history.map(h=>`<p>${esc(h.at)} · ${esc(h.type)}: ${esc(h.detail)}</p>`).join('')}</section>`;
+ if(review){const complete=review.scores.every(x=>Number.isInteger(x));s+=`<section><h2>Ocena izvajalca</h2><p>${esc(review.reviewer||'Izvajalec')} · ${esc(review.at||'')}</p><dl>${D.rubric.map((r,i)=>`<dt>${esc(r.title)}</dt><dd>${review.scores[i]===null?'Ni ocenjeno':review.scores[i]+' / 4 · '+esc(r.levels[review.scores[i]])}</dd>`).join('')}</dl><p><strong>${complete?'Skupaj: '+review.scores.reduce((x,y)=>x+y,0)+' / 24':'Ocena še ni zaključena.'}</strong></p><p>${esc(review.comment)}</p><p>Rubrika je avtorski pedagoški predlog, ne validiran instrument.</p></section>`;}
+ s+=`<section><h2>Viri in obseg presoje</h2><p>Strokovna izhodišča so ločena od izmišljenih podatkov zgodbe. QIAT in SETT nista slovenska pravna predpisa. Navedeni viri ne potrjujejo vsake posamezne študentove rešitve.</p>${refsHTML([...c.refs,...a.readings])}</section>`;return s;
+}
+function report(a,review=null){return `<!doctype html><html lang="sl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poročilo – ${esc(a.caseData.title)}</title><style>${reportStyle}</style></head><body><div class="tools"><button onclick="window.print()">Tisk / shrani PDF</button><button onclick="document.documentElement.style.fontSize='24px'">Večje besedilo</button><button onclick="document.documentElement.style.fontSize='18px'">Privzeto besedilo</button></div>${reportBody(a,review)}<footer><p>PDF, ustvarjen prek brskalnika, ni samodejno preverjen za dostopnost. HTML ostaja besedilno strukturirana različica.</p></footer></body></html>`;}
+const api={V,SCHEMA,MAX,FIELDS,rates,clone,uid,esc,text,newAttempt,now,event,touch,setAnswer,original,missing,feedback,confirm,normalizeCase,normalizeAttempt,parseFile,pack,csv,csvCell,actionLabel,report,reportBody,reportStyle,refsHTML};g.AT_CORE=api;if(typeof module!=='undefined')module.exports=api;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script><script>
+/* Static, local-first educational application. No external runtime dependencies. */
+(function(){'use strict';
+const D=window.AT_DATA,C=window.AT_CORE,E=C.esc,$=s=>document.querySelector(s), KEY='at-lab-v1';
+const modes={guided:['Učim se z vodenjem','Razlage, postopni namigi in sprotna povratna informacija.'],independent:['Presojam samostojno','Najprej odločitev; namigi so na voljo in se zabeležijo.'],transfer:['Prenesem znanje','Nov primer brez namigov; vsebinska povratna informacija ob zaključku.']};
+const prefDefault={scale:100,font:'system',line:'default',spaced:false,contrast:'default',reduce:false};
+let state={attempts:[],active:null,view:'stories',mode:'guided',student:'',prefs:{...prefDefault}},ui={errors:[],search:'',group:'all',demo:0,teacherCase:'luka',draft:null,packet:null,review:{scores:Array(6).fill(null),reviewer:'',comment:''},importFor:'student'},saveTimer,scanTimer=null,scanIndex=0,aacWords=[],demoMessage='',lastFocus=null;
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&Array.isArray(x.attempts)){state.attempts=x.attempts.slice(-20).map(a=>{try{return C.normalizeAttempt(a)}catch{return null}}).filter(Boolean);state.active=state.attempts.some(a=>a.id===x.active)?x.active:null;state.student=C.text(x.student,80);state.mode=Object.hasOwn(modes,x.mode)?x.mode:'guided';state.prefs={...prefDefault,...safePrefs(x.prefs)};}}catch{setTimeout(()=>status('Shramba ni dostopna. Projekt lahko vedno izvoziš v datoteko.'),300);}
+function safePrefs(p={}){return {scale:[100,112,125,150,175,200].includes(Number(p.scale))?Number(p.scale):100,font:['system','Arial','Verdana','Tahoma','Georgia'].includes(p.font)?p.font:'system',line:['default','1.8','2','2.4'].includes(String(p.line))?String(p.line):'default',spaced:!!p.spaced,contrast:['default','light','dark'].includes(p.contrast)?p.contrast:'default',reduce:!!p.reduce};}
+function current(){return state.attempts.find(a=>a.id===state.active)}
+function save(){clearTimeout(saveTimer);try{localStorage.setItem(KEY,JSON.stringify({attempts:state.attempts,active:state.active,student:state.student,mode:state.mode,prefs:state.prefs}));$('#save-banner').hidden=true;return true}catch{$('#save-banner').hidden=false;return false;}}
+function refreshConfirmed(){const a=current();if(!a||state.view!=='work')return;document.querySelectorAll('.step-nav [data-step]').forEach(b=>{const t=b.querySelector('small');if(t)t.textContent=a.confirmed[b.dataset.step]?'Potrjeno':'Ni potrjeno';});const p=$('.step-nav .progress');if(p)p.innerHTML=Object.keys(a.confirmed).length+' od 7 potrjenih korakov.<br>Potrditev ni strokovna ocena.';const t=$('#stage-state');if(t)t.textContent=(a.confirmed[a.step]?'Ta korak je potrjen. ':'Korak še ni potrjen. ')+'Sprememba odgovora razveljavi ta in poznejše potrditve; prejšnji zapisi ostanejo v zgodovini.';const f=$('#feedback-panel');if(f&&(!a.confirmed[3]||(a.mode==='transfer'&&!a.confirmed[6])))f.innerHTML='<p class="warning">Presoja je spremenjena. Za aktualno povratno informacijo ponovno potrdi ustrezni korak.</p>';}
+function scheduleSave(){refreshConfirmed();clearTimeout(saveTimer);saveTimer=setTimeout(save,250)}
+function status(s){$('#status').textContent=s}
+function applyPrefs(){const p=state.prefs,r=document.documentElement;r.style.fontSize=p.scale+'%';r.style.setProperty('--font',p.font==='system'?'system-ui,-apple-system,"Segoe UI",sans-serif':p.font+',sans-serif');r.style.setProperty('--lh',p.line==='default'?'1.65':p.line);r.classList.toggle('a11y-spaced',p.spaced);r.classList.toggle('a11y-custom-line',p.line!=='default');r.classList.toggle('large-ui',p.scale>=150);r.classList.toggle('high-light',p.contrast==='light');r.classList.toggle('high-dark',p.contrast==='dark');r.classList.toggle('reduce-motion',p.reduce);if(p.reduce)stopScan();}
+function button(label,act,attrs='',primary=false){return `<button type="button" class="button ${primary?'primary':'secondary'}" data-act="${act}" ${attrs}>${label}</button>`}
+function sources(ids){return `<p class="source-line">Strokovna izhodišča: ${[...new Set(ids)].map(id=>{let r=D.references.find(r=>r.id===id);return r?`<button type="button" class="text-button" data-source="${id}">${E(r.short)}</button>`:''}).join(' · ')}.</p>`}
+function focusHeading(){const h=$('#main h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView({block:'start',behavior:'auto'})}}
+function render(focus=false){stopScan();const a=current();if(state.view==='work'&&!a)state.view='stories';document.querySelectorAll('.main-nav button').forEach(b=>{const on=b.dataset.view===(state.view==='work'?'stories':state.view);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});$('#main').innerHTML=state.view==='work'?work(a):state.view==='tools'?tools():state.view==='portfolio'?portfolio():state.view==='teacher'?teacher():state.view==='guide'?guide():stories();if(focus)focusHeading();}
+function keepRender(id){render();const n=document.getElementById(id);if(n)n.focus({preventScroll:true})}
+function go(view){ui.errors=[];state.view=view;render(true);save()}
+function modeControls(name,value){return `<fieldset><legend>Način dela</legend><div class="mode-grid">${Object.entries(modes).map(([k,[t,d]])=>`<label class="mode"><input type="radio" name="${name}" value="${k}" ${k===value?'checked':''}><span><strong>${t}</strong><small>${d}</small></span></label>`).join('')}</div></fieldset>`}
+function stories(){return `<section class="hero"><div><p class="eyebrow">Situacijski laboratorij · SRP</p><h1>Najprej dejavnost.<br>Nato tehnologija.</h1><p class="lead">Presojaj podporo z učenčevega vidika. Izberi zgodbo, zberi dokaze, primerjaj možnosti in preveri svojo odločitev.</p><p>Osem izmišljenih primerov. Več utemeljenih poti. Brez diagnoze na klik.</p>${button('Kako poteka delo?','intro')}${current()?button('Nadaljuj odprti poskus','resume',`data-id="${E(state.active)}"`):''}</div><div class="hero-visual" aria-label="Okvir SETT"><div class="hero-node"><strong>S</strong><span>Učenec<br>Močne strani in glas</span></div><div class="hero-node"><strong>E</strong><span>Okolja<br>Pogoji in podpora</span></div><div class="hero-node"><strong>T</strong><span>Naloge<br>Cilj sodelovanja</span></div><div class="hero-node last"><strong>T</strong><span>Orodja<br>Izdelki, storitve, strategije</span></div></div></section><section class="card setup"><div><label for="student-code">Šifra študenta (neobvezno)<span>Ne vnašaj osebnih podatkov resničnih otrok.</span></label><input id="student-code" data-setting="student" maxlength="80" value="${E(state.student)}"><div class="actions">${button('Odpri projekt / nalogo','import')}</div><p class="small muted">Poskusi ostanejo v tem brskalniku. Za zanesljivo shranjevanje uporabi izvoz.</p></div><div>${modeControls('mode',state.mode)}</div></section><section aria-labelledby="cases-title"><h2 id="cases-title">Izberi situacijsko zgodbo</h2><p>Za prvi poskus priporočamo Luko ali Evo; Tia in Amir omogočata prenos znanja. Način lahko izbereš za katerokoli zgodbo.</p><div class="cases">${D.cases.map((c,i)=>`<article class="card case-card"><div class="case-top"><span class="case-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div class="tags"><span class="tag">${E(c.domain)}</span><span class="tag">${E(c.grade)}</span></div></div><h2>${E(c.title)}</h2><p>${E(c.voice)}</p><p class="small muted">${E(c.level)}</p><div class="actions">${button('Začni zgodbo','start',`data-case="${c.id}"`,true)}</div></article>`).join('')}</div></section>${sources(['WHO','SETT','QIAT2'])}`}
+function formField(key,label,value,help='',extra=''){const id='f-'+key;if(ui.errors.length&&!String(value||'').trim()&&!['alternative','peer'].includes(key))extra+=' aria-invalid="true"';return `<div class="field"><label for="${id}">${E(label)}${help?`<span id="${id}-help">${E(help)}</span>`:''}</label><textarea id="${id}" data-answer="${key}" maxlength="8000" ${help?`aria-describedby="${id}-help"`:''} ${extra}>${E(value||'')}</textarea></div>`}
+const helps={initial:'Loči opisano dejstvo od svoje domneve. Pripomočka še ni treba izbrati.',uncertainty:'Kaj bi moral/-a izvedeti od učenca, družine ali sodelavcev?',evidenceWhy:'Navedi izvor podatka in pojasni njegovo povezavo z odločitvijo.',missing:'Kateri podatek bi lahko spremenil tvoj predlog?',goal:'Opiši dejavnost in učenčev nadzor; cilj ni samo uporaba naprave.',indicators:'Določi opazljivo sodelovanje, samostojnost, kakovost ali učenčevo izkušnjo.',needsNote:'Najprej funkcije: način dostopa, jezik, okolje, popravljanje, prenosljivost …',choiceReason:'Poveži predlog z najmanj enim konkretnim dokazom. Aplikacija kakovosti besedila ne ocenjuje.',conditions:'Kdaj rešitev ne bi delovala? Kaj mora biti pripravljeno?',activity:'Primerjaj z obstoječo podporo. Ne odvzemaj že potrebnega načina sporazumevanja.',dataPlan:'Ne spremljaj le hitrosti: dodaj kakovost, pomoč, utrujenost in učenčevo mnenje.',schedule:'Določi več priložnosti uporabe in čas ponovne presoje, ne poljubnega univerzalnega roka.',ethics:'Koga je treba vključiti? Kateri podatki so nujni? Kje so meje tvoje vloge?',interpretation:'Loči opažanja od vzročne razlage. Novi podatki niso dokaz uspeha v vseh okoljih.',limits:'Kaj ostaja negotovo in kako boš to preveril/-a?'};
+function fields(a,s){return `<div class="fields ${s===2?'two':''}">${C.FIELDS[s].map(([k,l])=>formField(k,l,a.answers[k],helps[k]||'')).join('')}</div>`}
+function errorBox(){return ui.errors.length?`<div class="error-summary" id="error-summary" tabindex="-1" role="alert"><h2>Pred potrditvijo dopolni</h2><ul>${ui.errors.map(e=>`<li>${E(e)}</li>`).join('')}</ul><p>Vnosi so shranjeni. Obrazec preverja izpolnjenost, ne kakovosti argumentov.</p></div>`:''}
+function work(a){const c=a.caseData,s=a.step;return `<div class="actions">${button('Vse zgodbe','allcases')}${button('Shrani projekt','export',`data-format="project"`)}${button('Šifra študenta','attempt-code')}${button('Izvozi rezultate','exports')}<span class="tag">${E(modes[a.mode][0])}</span></div><div class="workspace"><nav class="panel step-nav" aria-label="Koraki presoje"><p class="eyebrow">Pot odločanja</p><ol>${D.steps.map((t,i)=>`<li><button type="button" data-act="step" data-step="${i}" ${i===s?'aria-current="step"':''}><span class="step-num" aria-hidden="true">${i+1}</span><span>${t}<small>${a.confirmed[i]?'Potrjeno':'Ni potrjeno'}</small></span></button></li>`).join('')}</ol><div class="progress">${Object.keys(a.confirmed).length} od 7 potrjenih korakov.<br>Potrditev ni strokovna ocena.</div></nav><section class="card"><p class="eyebrow">${E(c.title)}</p><h1 class="stage-title">${s+1}. ${D.steps[s]}</h1>${errorBox()}${stage(a,s)}<div class="stage-footer">${s>0?button('Prejšnji korak','step',`data-step="${s-1}"`):''}${button(s===4?'Potrdi načrt in razkrij opažanja':s===6?'Potrdi končno presojo':'Potrdi odločitev in preveri','confirm','',true)}${s<6?button('Naslednji korak','step',`data-step="${s+1}"`):''}</div><p id="stage-state" class="small muted">${a.confirmed[s]?'Ta korak je potrjen. ':'Korak še ni potrjen. '}Sprememba odgovora razveljavi ta in poznejše potrditve; prejšnji zapisi ostanejo v zgodovini.</p></section><aside class="side" aria-label="Podpora pri presoji"><div class="side-grid"><section class="panel"><p class="eyebrow">Učenčev glas</p><blockquote>${E(c.voice)}</blockquote><p><strong>Močne strani</strong><br>${E(c.strengths)}</p><details><summary>Celotna začetna situacija</summary><div><p>${E(c.story)}</p><p>${E(c.instructions)}</p></div></details></section><section class="panel"><h2>Razmisli, ne ugibaj</h2><p>${E(c.focus)}</p>${a.mode==='transfer'&&!a.confirmed[6]?'<p>V prenosnem načinu ni postopnih namigov. Vire in dostopnostne prilagoditve lahko uporabljaš ves čas.</p>':`<p>Odprti namigi: ${a.hints} / ${c.hints.length}</p>${c.hints.slice(0,a.hints).map((h,i)=>`<div class="callout"><strong>Namig ${i+1}</strong><p>${E(h)}</p></div>`).join('')}${a.hints<c.hints.length?button('Odpri naslednji namig','hint'):''}`}${sources(c.refs)}</section></div></aside></div>`}
+function stage(a,s){const c=a.caseData;if(s===0)return `<p class="lead">${E(c.story)}</p><div class="inset"><strong>Navodilo</strong><p>${E(c.instructions)}</p></div><p class="small">Izmišljena učna situacija, ne individualno priporočilo za resničnega učenca.</p>${fields(a,0)}`;
+if(s===1)return `<p>Razkrij relevantne podatke. Za potrditev potrebuješ najmanj dva vira; število odprtih kartic se ne ocenjuje.</p><div class="evidence">${c.evidence.map(e=>`<section id="evidence-${e.id}" tabindex="-1" class="inset ${a.opened.includes(e.id)?'evidence-open':''}"><p class="kind">${E(e.kind)}</p><h2>${E(e.title)}</h2>${a.opened.includes(e.id)?`<p>${E(e.text)}</p><p class="small">Vir je razkrit.</p>`:button('Razkrij podatek','evidence',`data-id="${e.id}" id="open-${e.id}"`)}</section>`).join('')}</div>${fields(a,1)}`;
+if(s===2)return `<p>Uredi informacije po okviru SETT in določi opazljiv cilj. Izhajaj iz učenčeve dejavnosti, ne iz imena naprave.</p>${fields(a,2)}`;
+if(s===3)return `<p>Primerjaj dve ali tri možnosti. Rešitev lahko združiš ali predlagaš svojo. Vse možnosti niso enako dobro podprte z zgodbo.</p>${formField('needsNote',C.FIELDS[3][0][1],a.answers.needsNote,helps.needsNote)}<h2>Funkcionalne potrebe za primerjavo</h2><ul>${c.needs.map(n=>`<li>${E(n)}</li>`).join('')}</ul><div>${c.options.map(o=>option(a,o)).join('')}</div>${C.FIELDS[3].slice(1).map(([k,l])=>formField(k,l,a.answers[k],helps[k]||'Lastna možnost je dovoljena; njeno strokovno utemeljenost presodi izvajalec.')).join('')}${feedbackView(a)}`;
+if(s===4)return `<p>Pripomoček je samo del podpore. Načrtuj uporabo, učenje, zbiranje podatkov in rezervno rešitev.</p>${!a.confirmed[2]||!a.confirmed[3]?'<div class="warning">Pred razkritjem opažanj potrdi cilj v koraku 3 in primerjavo v koraku 4.</div>':''}${fields(a,4)}`;
+if(s===5){if(!a.confirmed[4])return `<div class="warning"><h2>Opažanja še niso razkrita</h2><p>Najprej oblikuj in potrdi načrt preizkusa. Če si ga spremenil/-a, ga ponovno potrdi.</p>${button('Odpri načrt preizkusa','step','data-step="4"',true)}</div>`;return `<div class="callout"><strong>Vnaprej pripravljeni izmišljeni učni podatki</strong><p>Opažanja so enaka za vse uporabnike te zgodbe. Niso simulirana posledica tvojih izbir in ne napovedujejo odziva resničnega učenca.</p></div>${c.trial.map((row,i)=>`<section class="inset"><p class="eyebrow">Opažanje ${i+1}</p><h2>${E(row[0])}</h2><p>${E(row[1])}</p><p><strong>Kontekst:</strong> ${E(row[2])}</p></section>`).join('')}<label for="next-action">Nadaljnje ukrepanje</label><select id="next-action" data-action-select><option value="">Izberi ukrepanje</option>${['keep','adapt','combine','reassess','more'].map(k=>`<option value="${k}" ${a.action===k?'selected':''}>${E(C.actionLabel(k))}</option>`).join('')}</select>${fields(a,5)}`;}
+return `<p>Poveži cilj, dokaze, predlog in njegove omejitve. Izvoziš lahko tudi nedokončan poskus; poročilo jasno ohrani stanje potrditev.</p>${fields(a,6)}<details><summary>Uporabljeni dodatni viri (neobvezno)</summary><div>${D.references.filter(r=>r.id!=='UL').map(r=>`<label class="check"><input type="checkbox" data-reading="${r.id}" ${a.readings.includes(r.id)?'checked':''}><span>${E(r.short)} — ${E(r.full)}</span></label>`).join('')}</div></details>${feedbackView(a)}<div class="actions">${button('Izvozi rezultate','exports','',true)}${button('Poglej poročilo','preview')}</div><details><summary>Zgodovina potrditev in sprememb</summary><div>${a.history.length?`<ol>${a.history.map(h=>`<li><strong>${E(h.type)}</strong> · ${fmt(h.at)}<br>${E(h.detail)}</li>`).join('')}</ol>`:'<p>Zgodovina še ne vsebuje potrditev.</p>'}</div></details>`;
+}
+function option(a,o){let selected=a.selected.includes(o.id);return `<section class="option"><label class="check"><input type="checkbox" id="option-${o.id}" data-option="${o.id}" ${selected?'checked':''}><span><strong>${E(o.title)}</strong><span>${E(o.detail)}</span></span></label>${o.cards.length?`<p class="small">Kartice funkcij: ${o.cards.map(id=>{let t=D.cards.find(t=>t.id===id);return `<button type="button" class="text-button" data-card="${id}">${E(t?.title||id)}</button>`}).join(' · ')}</p>`:''}${selected?`<div class="matrix">${a.caseData.needs.map((n,i)=>`<div><label for="rate-${o.id}-${i}">${E(n)}</label><select id="rate-${o.id}-${i}" data-rate="${o.id}-${i}">${Object.entries(C.rates).map(([v,l])=>`<option value="${v}" ${a.matrix[o.id+'-'+i]===v?'selected':''}>${l}</option>`).join('')}</select></div>`).join('')}</div><label for="reason-${o.id}">Utemeljitev presoje za to možnost</label><textarea id="reason-${o.id}" data-reason="${o.id}" maxlength="8000">${E(a.optionReasons[o.id]||'')}</textarea><label class="check"><input type="checkbox" id="recommend-${o.id}" data-recommend="${o.id}" ${a.recommended.includes(o.id)?'checked':''}><span>To možnost vključim v predlog za preizkus.</span></label>`:''}</section>`}
+function feedbackView(a){if(!a.confirmed[3])return '<p class="small muted">Vsebinska povratna informacija sledi potrditvi primerjave.</p>';if(a.mode==='transfer'&&!a.confirmed[6])return '<div class="inset">V prenosnem načinu bo vsebinska povratna informacija razkrita po potrditvi končne presoje.</div>';return `<section id="feedback-panel" aria-label="Povratna informacija"><h2>Povezava med predlogom in dokazi</h2><p>To niso točke ali samodejna ocena kakovosti tvojih utemeljitev.</p>${C.feedback(a).map(f=>`<div class="feedback ${f.type==='conflict'?'conflict':''}"><p class="kind">${f.type==='conflict'?'Predlog je v nasprotju s konkretnim podatkom':f.type==='manual'?'Potreben pregled izvajalca':'Možnost je odvisna od pogojev preizkusa'}</p><h3>${E(f.title)}</h3><p>${E(f.body)}</p>${f.evidence?`<details><summary>Povezani dokaz iz zgodbe</summary><div>${E(f.evidence)}</div></details>`:''}</div>`).join('')}</section>`}
+function toolCard(t,full=false){return `<article class="${full?'':'card tool-card'}"><p class="eyebrow">${E(t.group)}</p><h2>${E(t.title)}</h2><p class="flow">${E(t.flow)}</p><p>${E(t.definition)}</p><${full?'div':'details'}>${full?'':'<summary>Pogoji, omejitve in vprašanje</summary><div>'}<p><strong>Za uporabo preveri:</strong> ${E(t.requires)}</p><p><strong>Česa ne reši:</strong> ${E(t.limits)}</p><div class="callout">${E(t.question)}</div>${sources(t.refs)}${full?'':'</div>'}</${full?'div':'details'}></article>`}
+function filteredTools(){const q=ui.search.toLocaleLowerCase('sl');return D.cards.filter(t=>(ui.group==='all'||t.group===ui.group)&&[t.title,t.definition,t.flow,t.requires].join(' ').toLocaleLowerCase('sl').includes(q));}
+function toolResults(){let list=filteredTools();return `<p id="tool-count" role="status">Prikazano: ${list.length} od ${D.cards.length} kartic.</p><div class="tool-grid">${list.map(t=>toolCard(t)).join('')}</div>`}
+function tools(){return `<p class="eyebrow">Funkcije pred znamkami</p><h1>Orodjarna</h1><p class="lead">Primerjaj, kaj tehnologija omogoča in česa ne rešuje. Kartice niso katalog izdelkov ali individualna priporočila.</p><section class="card"><h2>Štiri demonstracije delovanja</h2><p>Demonstracije niso simulacije oviranosti. Zvok in časovno pregledovanje sta neobvezna; vse naloge imajo besedilno in tipkovnično pot.</p><div class="demo-nav" aria-label="Izbira demonstracije">${['Besedilo in govor','Pregledovanje s stikalom','Komunikacijska tabla','Dostop do vsebine'].map((t,i)=>button(t,'demo',`data-demo="${i}" ${ui.demo===i?'aria-pressed="true"':'aria-pressed="false"'}`)).join('')}</div><div id="demo-body" class="demo-panel">${demoBody()}</div></section><section aria-labelledby="tools-title"><h2 id="tools-title">${D.cards.length} kartic podpornih funkcij</h2><div class="filters"><div><label for="tool-search">Poišči funkcijo</label><input id="tool-search" type="search" value="${E(ui.search)}" autocomplete="off"></div><div><label for="tool-group">Področje</label><select id="tool-group"><option value="all">Vsa področja</option>${[...new Set(D.cards.map(t=>t.group))].map(g=>`<option ${ui.group===g?'selected':''}>${E(g)}</option>`).join('')}</select></div></div><div id="tool-results">${toolResults()}</div></section>`}
+function demoBody(){if(ui.demo===0)return `<h3>Smer pretvorbe je pomembna</h3><div class="two-col"><div><p><strong>Besedilo → govor (TTS)</strong></p><p>Dostop do že zapisanega besedila. Ne zajame novih zamisli v zapis.</p><label for="demo-text">Besedilo za neobvezno branje</label><textarea id="demo-text">Učenec želi samostojno prebrati navodilo in se odločiti za naslednji korak.</textarea><div class="actions">${button('Preberi z lokalnim glasom','speak')}${button('Ustavi govor','stop-speak')}</div><p class="small">Uporabi se samo glas brskalnika, označen kot lokalni. Če ga ni, ostane besedilna pot; mikrofon ni potreben.</p></div><div><p><strong>Govor → besedilo (STT)</strong></p><p>Zajem govorno izraženih zamisli v zapis. To je vnaprej pripravljen primer prepoznanega besedila, ne živo prepoznavanje govora.</p><p><strong>Nameravano:</strong> »Vodna para se ohladi in nastanejo kapljice.«</p><label for="stt-text">Popravi primer napake prepoznavanja</label><textarea id="stt-text">Vodna para se ohladi in nastanejo kaplice.</textarea>${button('Primerjaj popravek','stt-check')}</div></div><label for="conversion">Učenec želi svoje ustno pojasnilo pretvoriti v zapis. Katero funkcijo preizkusi?</label><select id="conversion"><option value="">Izberi</option><option value="tts">Besedilo v govor</option><option value="stt">Govor v besedilo</option></select>${button('Preveri razumevanje','conversion')}<div id="demo-feedback" class="demo-output" role="status">Spreminjaj primer in preveri smer pretvorbe.</div>${sources(['INPUT','PERCEPTION'])}`;
+if(ui.demo===1)return `<h3>Izbira s pregledovanjem možnosti</h3><p>Poudarek se premika med šestimi možnostmi. S stikalom ali gumbom potrdiš trenutno izbiro. Za preizkus uporabi »Naslednja možnost« in »Izberi poudarjeno«; časovni način ni obvezen.</p><div class="scan-grid" id="scan-grid">${['Želim vprašati','Da','Ne','Potrebujem pomoč','Počakaj','Imam drugačno idejo'].map((w,i)=>`<div class="scan-cell ${i===scanIndex?'current':''}" data-scan-cell="${i}" ${i===scanIndex?'aria-current="true"':''}>${E(w)}</div>`).join('')}</div><div class="actions">${button('Naslednja možnost','scan-next')}${button('Izberi poudarjeno','scan-select','',true)}</div><label for="scan-speed">Neobvezni časovni način – čas posamezne možnosti</label><select id="scan-speed"><option value="2000">2 sekundi</option><option value="4000">4 sekunde</option><option value="6000">6 sekund</option></select><div class="actions">${button('Začni časovno pregledovanje','scan-start')}${button('Ustavi pregledovanje','scan-stop')}</div><div id="demo-feedback" class="demo-output" role="status">Trenutno: Želim vprašati. Časovni način ni vključen.</div><p>Kaj bi preveril/-a poleg hitrosti? Zanesljivost izbire, utrujenost, položaj stikala, možnosti popravka in preference. Hitrost v tej demonstraciji ni ocena uporabnikove sposobnosti.</p>${sources(['INPUT','AAC'])}`;
+if(ui.demo===2)return `<h3>Tabla za več kot odgovore »da/ne«</h3><p>Izberi besedilne elemente za sporočilo. Primer omogoča tudi zavrnitev, vprašanje, komentar in popravek; ni individualno prilagojen sistem AAC.</p><label class="check"><input type="checkbox" id="aac-large"><span>Večji elementi v dveh stolpcih</span></label><div class="aac-grid" id="aac-grid">${['Jaz','želim','ne želim','pomoč','odmor','vprašati','zakaj?','ni mi všeč','še','drugače','počakaj','končal/-a sem'].map(w=>button(E(w),'aac-word',`data-word="${E(w)}"`)).join('')}</div><div class="demo-output" role="status" id="aac-output">${E(aacWords.join(' ')||'Tvoje sporočilo se bo prikazalo tukaj.')}</div><div class="actions">${button('Odstrani zadnji element','aac-undo')}${button('Počisti sporočilo','aac-clear')}</div><p>Katera sporočila manjkajo za tvojo učno dejavnost? Kako se spremeni dostop pri večjih elementih? Kdo mora počakati na odgovor?</p>${sources(['AAC'])}`;
+return `<h3>Težava je lahko v izvorni vsebini</h3><p>Levi prikaz je slika besedila. Njena vsebina je za to demonstracijo vedno na voljo tudi v spodnjem besedilnem ekvivalentu. Ne posnemamo izkušnje slepote.</p><div class="two-col"><div><h4>Slikovni zapis</h4><svg class="image-example" viewBox="0 0 440 190" role="img" aria-labelledby="image-demo-title"><title id="image-demo-title">Primer učnega lista kot slike; enakovredno besedilo je zapisano v sosednjem razdelku.</title><rect x="2" y="2" width="436" height="186" rx="6" fill="white" stroke="#58595B"/><text x="24" y="45" fill="#202124" font-family="Arial" font-size="23">Kroženje vode</text><text x="24" y="84" fill="#202124" font-family="Arial" font-size="17">1. Preberi opis izhlapevanja.</text><text x="24" y="118" fill="#202124" font-family="Arial" font-size="17">2. Pojasni nastanek kapljic.</text><text x="24" y="152" fill="#202124" font-family="Arial" font-size="17">3. Poveži procesa v razlago.</text></svg></div><section class="inset" aria-label="Besedilni ekvivalent"><h4>Kroženje vode</h4><ol><li>Preberi opis izhlapevanja.</li><li>Pojasni nastanek kapljic.</li><li>Poveži procesa v razlago.</li></ol><p>Besedilo lahko izbereš, povečaš in bereš s podpornimi tehnologijami; struktura se ohrani.</p></section></div>${button('Pojasni rešitev','content-check')}<div id="demo-feedback" class="demo-output" role="status">Razmisli o odgovornosti avtorja vsebine, ne le o novem pripomočku za učenca.</div>${sources(['CAST','WCAG','PERCEPTION'])}`;
+}
+function fmt(x){try{return new Date(x).toLocaleString('sl-SI')}catch{return E(x)}}
+function portfolio(){return `<p class="eyebrow">Lokalna mapa izdelkov</p><h1>Moja mapa</h1><p class="lead">${state.attempts.length} / 20 poskusov v tem brskalniku. Pred čiščenjem brskalnika ali menjavo računalnika izvozi projekte.</p><div class="actions">${button('Odpri projekt / nalogo','import')}${button('Izberi novo zgodbo','allcases')}</div>${state.attempts.length?`<div class="grid">${[...state.attempts].reverse().map(a=>`<article class="card"><h2>${E(a.caseData.title)}</h2><p>${E(modes[a.mode][0])} · šifra ${E(a.student||'ni vnesena')}</p><p>${Object.keys(a.confirmed).length} / 7 potrjenih korakov. Zadnja sprememba ${fmt(a.updated)}.</p><div class="actions">${button('Nadaljuj','resume',`data-id="${E(a.id)}"`,true)}${button('Izvozi','portfolio-export',`data-id="${E(a.id)}"`)}${button('Izbriši iz te naprave','delete',`data-id="${E(a.id)}"`)}</div></article>`).join('')}</div>`:'<div class="card"><h2>Mapa je prazna</h2><p>Začni zgodbo ali uvozi shranjen projekt. Izvozov aplikacija ne pošilja izvajalcu samodejno.</p></div>'}`}
+function draft(){if(!ui.draft)ui.draft=C.clone(D.cases.find(c=>c.id===ui.teacherCase));return ui.draft}
+function draftInput(path,label,value,short=false){return `<label for="draft-${path.replaceAll('.','-')}">${E(label)}</label><${short?'input':'textarea'} id="draft-${path.replaceAll('.','-')}" data-draft="${path}" maxlength="8000" ${short?`value="${E(value)}"`:''}>${short?'':E(value)}</${short?'input':'textarea'}>`}
+function teacher(){const c=draft();return `<p class="eyebrow">Priprava · pregled · povratna informacija</p><h1>Za izvajalca</h1><p class="lead">Levo pripraviš paket, ki ga študent dobi. Desno odpreš rezultate, ki jih odda. Aplikacija ne zbira oddaj na strežniku.</p><div class="warning"><strong>Ni zaščiten izpitni sistem.</strong> Javne izvorne kode in lokalnih datotek ni mogoče obravnavati kot skrite rešitve ali overjene evidence. Kakovost odprtih odgovorov presodi izvajalec.</div><div class="two-col"><section class="card"><p class="eyebrow">01 / Pripravi</p><h2>Ustvari situacijsko nalogo</h2><label for="teacher-template">Izhodiščna zgodba</label><select id="teacher-template">${D.cases.map(x=>`<option value="${x.id}" ${c.id===x.id?'selected':''}>${E(x.title)}</option>`).join('')}</select><p class="small">Sprememba predloge po potrditvi zamenja trenutni osnutek naloge.</p><div class="fields">${draftInput('title','Naslov naloge',c.title,true)}${draftInput('instructions','Navodila študentu',c.instructions)}${draftInput('story','Začetna zgodba',c.story)}${draftInput('voice','Učenčev glas',c.voice)}${draftInput('strengths','Močne strani',c.strengths)}</div><label for="task-mode">Način reševanja naloge</label><select id="task-mode">${Object.entries(modes).map(([k,[t]])=>`<option value="${k}" ${k===(ui.taskMode||'guided')?'selected':''}>${t}</option>`).join('')}</select><details><summary>Uredi dokaze, primerjalne možnosti in opažanja</summary><div><p class="warning">Ko vsebinsko spremeniš zgodbo, se izvorna pravila povratnih informacij izključijo. Izpolnjenost ostane preverljiva, strokovno presojo pa opravi izvajalec.</p>${c.evidence.map((e,i)=>`<h3>Dokaz ${i+1}</h3>${draftInput('evidence.'+i+'.title','Naslov dokaza',e.title,true)}${draftInput('evidence.'+i+'.kind','Izvor podatka',e.kind,true)}${draftInput('evidence.'+i+'.text','Vsebina podatka',e.text)}`).join('')}<h3>Štiri potrebe za primerjavo</h3>${c.needs.map((n,i)=>draftInput('needs.'+i,'Potreba '+(i+1),n,true)).join('')}${c.options.map((o,i)=>`<h3>Možnost ${i+1}</h3>${draftInput('options.'+i+'.title','Ime možnosti',o.title,true)}${draftInput('options.'+i+'.detail','Opis možnosti',o.detail)}`).join('')}<h3>Tri vnaprej določena opažanja</h3>${c.trial.map((r,i)=>r.map((v,j)=>draftInput('trial.'+i+'.'+j,['Pogoji opažanja','Podatki','Kontekst'][j]+' '+(i+1),v)).join('')).join('')}</div></details><details><summary>Trije postopni namigi</summary><div>${c.hints.map((h,i)=>draftInput('hints.'+i,'Namig '+(i+1),h)).join('')}</div></details><div class="actions">${button('Izvozi nalogo JSON','task-export','',true)}${button('Preizkusi osnutek kot študent','task-try')}</div><p id="draft-status" class="small">${C.original(c)?'Ohranjena izvorna vsebina: kontekstna pravila so na voljo.':'Spremenjena vsebina: kontekstna pravila so izključena.'}</p><details><summary>Kako razdelim nalogo?</summary><div><p>Datoteko JSON in povezavo do aplikacije objavi v spletni učilnici. Študent izbere »Odpri projekt / nalogo«, reši vseh sedem korakov in odda rezultate JSON ter poročilo HTML. Izvoz naloge ne vsebuje študentskih odgovorov.</p></div></details></section><section class="card"><p class="eyebrow">02 / Preglej</p><h2>Pregled študentove oddaje</h2><div class="actions">${button('Odpri rezultate študenta','review-import','',true)}</div><p>Odpri rezultate JSON ali že shranjeno oceno. Začetna datoteka naloge ne vsebuje rešitev študenta.</p><div id="review-body">${reviewBody()}</div></section></div>`}
+function reviewBody(){if(!ui.packet)return '<div class="inset">Po odprtju oddaje se prikažejo pot odločanja, podatki za pregled in rubrika. Nobena številčna ocena ni dodeljena samodejno.</div>';const a=ui.packet.attempt,r=ui.review;return `<h3>${E(a.caseData.title)}</h3><p>Šifra: ${E(a.student||'ni vnesena')} · ${Object.keys(a.confirmed).length}/7 potrjenih korakov · namigi: ${a.hints}</p><p class="small">Samodejna pravila so ponovno izračunana iz uvoženih odgovorov, ne prepisana iz datoteke.</p><details><summary>Celotna oddaja in ponovno izračunane povratne informacije</summary><div class="report-preview">${C.reportBody(a)}</div></details><h3>Rubrika izvajalca · največ 24 točk</h3><p>Avtorska rubrika za pedagoško uporabo; ni validiran merski instrument.</p>${D.rubric.map((d,i)=>`<div class="rubric-score"><div><label for="score-${i}">${E(d.title)}</label><p id="score-desc-${i}" class="small">${r.scores[i]===null?'Še ni ocenjeno.':E(d.levels[r.scores[i]])}</p></div><select id="score-${i}" data-score="${i}" aria-describedby="score-desc-${i}"><option value="">Še ni ocenjeno</option>${d.levels.map((v,n)=>`<option value="${n}" ${r.scores[i]===n?'selected':''}>${n} – ${E(v)}</option>`).join('')}</select></div>`).join('')}<p id="score-total" role="status" class="callout">${scoreTotal()}</p><label for="reviewer">Ocenjevalec (neobvezno)</label><input id="reviewer" data-review="reviewer" value="${E(r.reviewer)}" maxlength="100"><label for="review-comment">Povratna informacija izvajalca</label><textarea id="review-comment" data-review="comment" maxlength="8000">${E(r.comment)}</textarea><div class="actions">${button('Shrani oceno JSON','review-export','data-format="json"',true)}${button('Poročilo z oceno HTML','review-export','data-format="html"')}${button('Ocena CSV','review-export','data-format="csv"')}</div><p class="small">Ocena izvajalca ni trajno shranjena v aplikaciji; pred zaprtjem jo izvozi. Študent lahko odpre prejeti JSON v razdelku za izvajalca.</p>`}
+function scoreTotal(){return ui.review.scores.every(n=>n!==null)?'Skupaj: '+ui.review.scores.reduce((a,b)=>a+b,0)+' / 24. Ocena je presoja izvajalca.':'Skupaj še ni določeno; oceni vseh šest področij. Nič točk je veljavna ocena.'}
+function readingsHTML(){return D.readings.map(r=>`<article class="card reading-card"><p class="eyebrow">${E(r.id)} · ${E(r.kind)}</p><h3>${E(r.title)}</h3><p class="scope"><strong>Zahtevani obseg:</strong> ${E(r.scope)}</p><p><strong>Kaj vsebuje:</strong> ${E(r.content)}</p><p><strong>Po branju:</strong> ${E(r.task)}</p><p class="small">Orientacijski čas: ${r.minutes} min. Ocena je načrtovalna; branje ni časovno omejeno.</p>${C.refsHTML(r.refs)}</article>`).join('')}
+function guide(){return `<p class="eyebrow">Pojmi · uporaba · literatura</p><h1>Vodič za študij</h1><section class="card"><h2>Namen in meje</h2><p>Podporna tehnologija vključuje podporne izdelke ter povezane sisteme in storitve. Aplikacija uči začetno, utemeljeno pedagoško presojo; ne diagnosticira, ne predpisuje pripomočkov in ne nadomešča sodelovanja s strokovnjaki ter uporabnikom.</p><p>SETT je organizacijski okvir učenec–okolja–naloge–orodja, ne seznam diagnoz in rešitev. QIAT je strokovno izhodišče, ne slovenska pravna ureditev. Izvirne zgodbe, funkcionalna pravila in rubrika so avtorsko učno gradivo, ne validiran ocenjevalni instrument.</p>${sources(['WHO','SETT','QIAT2'])}<h3>Sedem korakov</h3><ol>${D.steps.map(s=>`<li>${s}</li>`).join('')}</ol><p>Najprej napiši in potrdi odločitev, nato preglej povratno informacijo. Ob spremembi zgodnejšega odgovora ponovno potrdi poznejše korake. Svoje delo shrani s projektom JSON; za oddajo izvozi rezultate JSON in poročilo HTML.</p></section><section class="card"><h2>Kaj pomeni rezultat preverjanja?</h2><p>Aplikacija preverja izpolnjenost in nekaj vnaprej določenih povezav med izbrano možnostjo ter podatkom iz zgodbe. Ne zna oceniti resničnosti ali kakovosti prostega besedila. Izraz »potrjeno« pomeni, da si odgovor oddal/-a v pregled, ne da je strokovno pravilen.</p><p>Lastni predlog je dovoljen. Pri spremenjenih zgodbah so kontekstna pravila izključena. Pri prenosnem načinu se vsebinske povratne informacije odprejo na koncu. Uporaba osebnih dostopnostnih nastavitev ne spremeni naloge ali ocene.</p></section><section class="card"><h2>Rubrika za presojo izdelka</h2><p>Šest področij po 0–4 točke. Opisnike pred uporabo pri ocenjevanju uskladite z učnimi cilji in preverite na vzorčnih izdelkih.</p>${D.rubric.map(r=>`<details><summary>${E(r.title)}</summary><div><dl>${r.levels.map((l,i)=>`<dt>${i} točk</dt><dd>${E(l)}</dd>`).join('')}</dl></div></details>`).join('')}</section><section aria-labelledby="reading-heading"><h2 id="reading-heading">Študijska literatura: obseg in vsebina</h2><p>Obvezni izbor L1–L7: orientacijsko 100 minut samostojnega branja, ločeno od 90-minutnega predavanja. L8–L11 dopolnjujejo posamezne primere. Spletni odseki so določeni po naslovih, ne po nezanesljivih številkah spletnih strani.</p>${readingsHTML()}</section><section class="card"><h2>Dostopnost, zasebnost in varna uporaba</h2><p>Gumb »Aa Dostopnost« spremeni pisavo, velikost, razmike in kontrast celotnega vmesnika. Podprta je povečava brskalnika. Uporabi Tab, Shift+Tab in Enter oziroma preslednico; pogovorno okno zapreš z Escape. Osebne nastavitve ostanejo ločene od odgovorov.</p><p>Aplikacija ne pošilja vsebine odgovorov strežniku, nima analitike in ne uporablja zunanjih API-jev. Lokalno shranjevanje ni šifrirano; na skupnem računalniku po izvozu izbriši svoje poskuse. Gostitelj spletne strani lahko vodi svoje tehnične dnevnike. Ne vnašaj prepoznavnih podatkov otrok.</p><p>Tehnični cilj je WCAG 2.2 A/AA za uporabljene funkcije. Avtomatizirani testi in osebne nastavitve niso dokaz popolne skladnosti. PDF iz tiskanja brskalnika ni samodejno preverjen; uporabi strukturirani HTML. Poseben preizkus z uporabniki bralnikov zaslona ostaja potreben.</p>${sources(['WCAG'])}</section><section class="card"><h2>Vse reference</h2><p>Preverjeno 11. 9. 2026. Avtorski scenariji so izmišljeni; reference podpirajo strokovne okvire, ne izmišljenih številčnih izidov. Barvna identiteta ne pomeni institucionalnega potrjevanja aplikacije.</p>${D.references.map(r=>`<div class="reference" id="ref-${r.id}"><p>${E(r.full)}</p><p><a href="${E(r.url)}" target="_blank" rel="noopener noreferrer">Odpri vir: ${E(r.short)} <span class="sr-only">(nov zavihek)</span></a></p><p class="small muted">${E(r.note||'')} Dostop ${E(r.accessed)}.</p></div>`).join('')}</section>`}
+function openModal(title,html){stopScan();if(!$('#modal').open)lastFocus=document.activeElement;$('#modal-title').textContent=title;$('#modal-body').innerHTML=html;if(!$('#modal').open)$('#modal').showModal();$('#modal').querySelector('button, input, select, textarea, a')?.focus()}
+function closeModal(){if($('#modal').open)$('#modal').close();if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true})}
+function a11y(){const p=state.prefs;openModal('Osebne nastavitve dostopnosti',`<p>Spremembe veljajo za celoten vmesnik. Ne spreminjajo odgovorov, zgodb, potrditev ali ocene.</p><div class="a11y-grid"><div><label for="pref-scale">Velikost besedila</label><select id="pref-scale" data-pref="scale">${[100,112,125,150,175,200].map(v=>`<option value="${v}" ${p.scale===v?'selected':''}>${v} %</option>`).join('')}</select></div><div><label for="pref-font">Pisava vmesnika</label><select id="pref-font" data-pref="font">${['system','Arial','Verdana','Tahoma','Georgia'].map(v=>`<option value="${v}" ${p.font===v?'selected':''}>${v==='system'?'Sistemska pisava':v}</option>`).join('')}</select></div><div><label for="pref-line">Razmik med vrsticami</label><select id="pref-line" data-pref="line">${[['default','Privzeto (besedilo 1,65)'],['1.8','1,8'],['2','2,0'],['2.4','2,4']].map(([v,l])=>`<option value="${v}" ${p.line===v?'selected':''}>${l}</option>`).join('')}</select></div><div><label for="pref-contrast">Kontrast</label><select id="pref-contrast" data-pref="contrast">${[['default','UL: rdeča in temnomodra'],['light','Visok kontrast: črno na belem'],['dark','Visok kontrast: belo na črnem']].map(([v,l])=>`<option value="${v}" ${p.contrast===v?'selected':''}>${l}</option>`).join('')}</select></div><label class="check full"><input type="checkbox" data-pref="spaced" ${p.spaced?'checked':''}><span>Večji razmiki med črkami (0,12 em), besedami (0,16 em) in odstavki (2 em)</span></label><label class="check full"><input type="checkbox" data-pref="reduce" ${p.reduce?'checked':''}><span>Zmanjšaj gibanje in onemogoči samodejno pregledovanje v demonstraciji</span></label></div><div class="a11y-sample">Primer: učenec sodeluje pri izbiri podpore. Il1 · O0 · č š ž. Razmiki in pisava ne določajo ene univerzalno najboljše nastavitve.</div><p>Povečava brskalnika ostaja omogočena. Če pisava ni nameščena, brskalnik uporabi nadomestno. Sistemskih nastavitev ne spreminjamo.</p>${button('Ponastavi osebni prikaz','pref-reset')}`)}
+function exportChoices(){const a=current();if(!a)return status('Najprej odpri poskus.');openModal('Izvoz projekta in rezultatov',`<p><strong>${E(a.caseData.title)}</strong><br>${Object.keys(a.confirmed).length}/7 potrjenih korakov. Izvoz ohrani tudi nepreverjene odgovore in zgodovino.</p><div class="grid">${[['html','Poročilo HTML','Berljiv izdelek z vsemi odgovori, primerjavami, viri in omejitvami.'],['results','Rezultati JSON','Datoteka za pregled izvajalca in ponovno odpiranje.'],['csv','Pregled CSV','Strukturirani odgovori in zgodovina za preglednico.'],['project','Projekt JSON','Shrani trenutno delo in ga nadaljuj na drugi napravi.'],['print','Tisk / PDF','Odpre strukturirano poročilo. Uporabi njegov gumb za tisk.']].map(([k,t,d])=>`<div><h3>${t}</h3><p>${d}</p>${button('Izvozi: '+t,'export',`data-format="${k}"`)}</div>`).join('')}</div><p>Oddajo pošlješ sam/-a, na primer v spletni učilnici. Izvoz ni avtomatična oddaja. Dostopnost PDF-ja iz brskalnika ni samodejno potrjena.</p>`)}
+function download(content,name,mime){const url=URL.createObjectURL(new Blob([content],{type:mime}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status('Pripravljena datoteka: '+name);}
+function exportAttempt(format,a=current(),review=null){if(!a)return status('Najprej odpri poskus.');save();const stem='PT-'+a.caseData.id+'-'+(a.student||a.id).replace(/[^\p{L}\p{N}_-]/gu,'-').slice(0,60);if(format==='html')return download(C.report(a,review),stem+'-porocilo.html','text/html;charset=utf-8');if(format==='csv')return download(C.csv(a,review),stem+'-pregled.csv','text/csv;charset=utf-8');if(format==='print'){const w=window.open('','_blank');if(!w)return status('Brskalnik je blokiral novo okno. Izvozi poročilo HTML in ga odpri za tisk.');w.document.open();w.document.write(C.report(a,review));w.document.close();return status('Poročilo je odprto v novem zavihku. Uporabi »Tisk / shrani PDF«.');}const p=C.pack(a,format==='project'?'project':review?'review':'results');if(review)p.review={...review,at:C.now()};download(JSON.stringify(p,null,2),stem+'-'+(review?'ocena':format==='project'?'projekt':'rezultati')+'.json','application/json');}
+function start(c,mode=state.mode){if(state.attempts.length>=20){status('Mapa vsebuje 20 poskusov. Izvozi in izbriši starega, preden začneš novega.');go('portfolio');return;}const a=C.newAttempt(c,mode,state.student);state.attempts.push(a);state.active=a.id;ui.errors=[];state.view='work';save();render(true)}
+function mark(stage,detail){const a=current();if(!a)return;const n=C.touch(a,stage,detail);if(n)status('Odgovor je spremenjen. Ta in poznejše korake ponovno potrdi.');ui.errors=[];scheduleSave()}
+function stopScan(){if(scanTimer){clearInterval(scanTimer);scanTimer=null;} }
+function advanceScan(){const cells=[...document.querySelectorAll('[data-scan-cell]')];if(!cells.length)return stopScan();scanIndex=(scanIndex+1)%cells.length;cells.forEach((e,i)=>{e.classList.toggle('current',i===scanIndex);if(i===scanIndex)e.setAttribute('aria-current','true');else e.removeAttribute('aria-current')});}
+function demoFeedback(s){const x=$('#demo-feedback');if(x)x.textContent=s;else status(s)}
+function scanChoice(){return document.querySelector('[data-scan-cell].current')?.textContent||''}
+function sourceModal(id){const r=D.references.find(r=>r.id===id);if(r)openModal('Strokovni vir',`<p>${E(r.full)}</p><p>${E(r.note)}</p><p><a href="${E(r.url)}" target="_blank" rel="noopener noreferrer">Odpri izvirni vir (nov zavihek)</a></p><p class="small">Dostop ${E(r.accessed)}. Za zahtevani obseg študija odpri zavihek Vodič.</p>`)}
+function speak(){if(!('speechSynthesis'in window))return demoFeedback('Brskalnik ne podpira sinteze govora. Besedilo je v celoti dostopno za branje.');const voices=speechSynthesis.getVoices().filter(v=>v.localService);const voice=voices.find(v=>/^sl/i.test(v.lang));if(!voice)return demoFeedback('Lokalni slovenski glas ni na voljo. Nič ni poslano v zunanjo storitev; uporabi besedilni primer.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance($('#demo-text').value);u.voice=voice;u.lang=voice.lang;speechSynthesis.speak(u);demoFeedback('Predvajanje z lokalnim slovenskim glasom. Govor lahko ustaviš.');}
+async function importFile(file){try{if(!file)return;if(file.size>C.MAX)throw Error('Datoteka presega 2 MB.');const p=C.parseFile(await file.text());if(ui.importFor==='review'){if(p.kind==='task')throw Error('To je začetna naloga, ne študentova oddaja. Odpri rezultate JSON.');ui.packet=p;ui.review=p.review||{scores:Array(6).fill(null),reviewer:'',comment:''};go('teacher');status('Oddaja je odprta. Nobena ocena ni dodeljena samodejno.');return;}if(p.kind==='task'){start(p.caseData,p.mode);status('Naloga je odprta. Ne izbiraj druge zgodbe; nadaljuj sedem korakov.');return;}if(p.kind==='review'){ui.packet=p;ui.review=p.review||{scores:Array(6).fill(null),reviewer:'',comment:''};go('teacher');status('Odprta ocena izvajalca.');return;}if(state.attempts.length>=20)throw Error('Najprej izvozi in izbriši star poskus; meja je 20.');if(state.attempts.some(a=>a.id===p.attempt.id)){p.attempt.id=C.uid();C.event(p.attempt,'Uvoz','Uvožena kopija obstoječega poskusa.');}state.attempts.push(p.attempt);state.active=p.attempt.id;state.view='work';save();render(true);status('Projekt je odprt. Nepopolne potrditve so bile označene za ponovni pregled.');}catch(e){openModal('Datoteke ni mogoče odpreti',`<p role="alert">${E(e.message)}</p><p>Obstoječi poskusi niso bili zamenjani.</p>`);}finally{$('#file-input').value='';}}
+function setDraft(path,v){const p=path.split('.');let obj=draft();for(let i=0;i<p.length-1;i++)obj=obj[p[i]];obj[p.at(-1)]=C.text(v);const d=$('#draft-status');if(d)d.textContent=C.original(draft())?'Ohranjena izvorna vsebina: kontekstna pravila so na voljo.':'Spremenjena vsebina: kontekstna pravila so izključena.';}
+document.addEventListener('input',e=>{const el=e.target,a=current();if(el.dataset.answer&&a){const before=Object.keys(a.confirmed).length;C.setAnswer(a,el.dataset.answer,el.value,a.step);if(before>Object.keys(a.confirmed).length)status('Sprememba odgovora: ta in poznejše korake ponovno potrdi.');scheduleSave();}if(el.dataset.reason&&a){mark(3,'Utemeljitev primerjave');a.optionReasons[el.dataset.reason]=C.text(el.value);}if(el.dataset.setting==='student'){state.student=C.text(el.value,80);scheduleSave();}if(el.id==='current-code'&&a){a.student=C.text(el.value,80);scheduleSave();}if(el.id==='tool-search'){ui.search=el.value;$('#tool-results').innerHTML=toolResults();}if(el.dataset.draft)setDraft(el.dataset.draft,el.value);if(el.dataset.review)ui.review[el.dataset.review]=C.text(el.value);});
+document.addEventListener('change',e=>{const el=e.target,a=current();if(el.name==='mode'){state.mode=el.value;scheduleSave();}if(el.dataset.pref){state.prefs[el.dataset.pref]=el.type==='checkbox'?el.checked:el.dataset.pref==='scale'?Number(el.value):el.value;state.prefs=safePrefs(state.prefs);applyPrefs();scheduleSave();status('Osebni prikaz je posodobljen; učni odgovori niso spremenjeni.');}if(el.dataset.option&&a){const id=el.dataset.option;if(el.checked&&a.selected.length>=3){el.checked=false;status('Primerjaj največ tri možnosti. Najprej odstrani eno iz primerjave.');return;}mark(3,'Izbor primerjave');a.selected=el.checked?[...a.selected,id]:a.selected.filter(x=>x!==id);if(!el.checked)a.recommended=a.recommended.filter(x=>x!==id);keepRender('option-'+id);}if(el.dataset.rate&&a){mark(3,'Matrika lastnosti');a.matrix[el.dataset.rate]=el.value;}if(el.dataset.recommend&&a){mark(3,'Predlog za preizkus');const id=el.dataset.recommend;a.recommended=el.checked?[...new Set([...a.recommended,id])]:a.recommended.filter(x=>x!==id);}if(el.hasAttribute('data-action-select')&&a){mark(5,'Nadaljnje ukrepanje');a.action=el.value;}if(el.dataset.reading&&a){a.readings=el.checked?[...new Set([...a.readings,el.dataset.reading])]:a.readings.filter(x=>x!==el.dataset.reading);scheduleSave();}if(el.id==='tool-group'){ui.group=el.value;$('#tool-results').innerHTML=toolResults();}if(el.id==='teacher-template'){if(!window.confirm('Zamenjam osnutek naloge z izbrano predlogo? Neizvožene spremembe osnutka bodo izgubljene.')){el.value=draft().id;return;}ui.teacherCase=el.value;ui.draft=null;keepRender('teacher-template');}if(el.id==='task-mode')ui.taskMode=el.value;if(el.dataset.score!==undefined){const i=Number(el.dataset.score);ui.review.scores[i]=el.value===''?null:Number(el.value);$('#score-desc-'+i).textContent=ui.review.scores[i]===null?'Še ni ocenjeno.':D.rubric[i].levels[ui.review.scores[i]];$('#score-total').textContent=scoreTotal();}if(el.id==='aac-large')$('#aac-grid').classList.toggle('large',el.checked);if(el.id==='file-input')importFile(el.files[0]);});
+document.addEventListener('click',e=>{const target=e.target.closest('[data-act],[data-view],[data-source],[data-card]');if(!target)return;if(target.dataset.view){go(target.dataset.view);return;}if(target.dataset.source)return sourceModal(target.dataset.source);if(target.dataset.card){const t=D.cards.find(t=>t.id===target.dataset.card);if(t)openModal('Kartica podporne funkcije',toolCard(t,true));return;}const act=target.dataset.act,a=current();
+if(act==='attempt-code'&&a)return openModal('Šifra študenta',`<label for="current-code">Šifra tega poskusa (neobvezno)</label><input id="current-code" maxlength="80" value="${E(a.student)}"><p>Ne vnašaj osebnih podatkov resničnih otrok. Sprememba šifre ne spremeni vsebinskih odgovorov.</p>`);if(act==='save')return exportAttempt('project');if(act==='a11y')return a11y();if(act==='close')return closeModal();if(act==='pref-reset'){state.prefs={...prefDefault};applyPrefs();save();closeModal();return a11y();}if(act==='intro')return openModal('Kako uporabljam laboratorij?',`<p>Najprej izberi način in zgodbo. V sedmih korakih zberi dokaze, določi cilj, primerjaj podporo in napiši načrt preizkusa.</p><p>Vsak korak potrdi posebej. Gumb preveri izpolnjenost; odprtih utemeljitev ne oceni samodejno. Vnaprej pripravljeni izmišljeni rezultati se odprejo šele po potrjenem načrtu.</p><p>Na koncu izvozi poročilo HTML in rezultate JSON. Za nadaljevanje shrani projekt. V Orodjarni so funkcije, v Vodiču pa literatura z natančno določenim obsegom.</p>`);
+if(act==='allcases')return go('stories');if(act==='start')return start(D.cases.find(c=>c.id===target.dataset.case));if(act==='resume'){state.active=target.dataset.id;return go('work');}if(act==='step'&&a){a.step=Number(target.dataset.step);ui.errors=[];save();return render(true);}if(act==='confirm'&&a){const result=C.confirm(a,a.step);ui.errors=result.errors;save();render();if(!result.ok){$('#error-summary')?.focus();status('Pred potrditvijo dopolni označene podatke.');}else{status('Korak je potrjen. To ni samodejna ocena kakovosti utemeljitve.');if(a.step===4){a.step=5;render(true);save();}else focusHeading();}return;}
+if(act==='evidence'&&a){mark(1,'Nov dokaz');a.opened.push(target.dataset.id);save();render();document.getElementById('evidence-'+target.dataset.id)?.focus({preventScroll:true});status('Podatek je razkrit. Pojasni, zakaj je pomemben.');return;}if(act==='hint'&&a){if(a.mode==='transfer'&&!a.confirmed[6])return;if(a.hints<a.caseData.hints.length){a.hints++;C.event(a,'Namig','Odprt namig '+a.hints);save();render();const hint=document.querySelector('.side .callout:last-of-type');if(hint){hint.tabIndex=-1;hint.focus({preventScroll:true});}status('Odprt namig '+a.hints+'. Uporaba namiga ne dodeli samodejne kazni.');}return;}if(act==='exports')return exportChoices();if(act==='export')return exportAttempt(target.dataset.format);if(act==='portfolio-export'){state.active=target.dataset.id;return exportChoices();}if(act==='preview'&&a)return openModal('Predogled poročila',`<div class="report-preview">${C.reportBody(a)}</div>`);if(act==='delete'){if(window.confirm('Izbrišem ta poskus iz te naprave? Najprej preveri, da imaš shranjen projekt.')){state.attempts=state.attempts.filter(a=>a.id!==target.dataset.id);if(state.active===target.dataset.id)state.active=null;save();render(true);status('Poskus je izbrisan iz te naprave. Prenesene datoteke ostanejo.');}return;}
+if(act==='import'||act==='review-import'){ui.importFor=act==='review-import'?'review':'student';$('#file-input').click();return;}if(act==='task-export'||act==='task-try'){try{let c=C.normalizeCase(draft());if(!C.original(c))c.version='avtorska-1.0';if(act==='task-try')return start(c,ui.taskMode||'guided');download(JSON.stringify({app:'podporna-tehnologija',schemaVersion:1,version:C.V,kind:'task',taskId:C.uid(),mode:ui.taskMode||'guided',caseData:c},null,2),'PT-ucna-naloga-'+c.id+'.json','application/json');}catch(err){status(err.message)}return;}if(act==='review-export'&&ui.packet)return exportAttempt(target.dataset.format==='json'?'results':target.dataset.format,ui.packet.attempt,ui.review);
+if(act==='demo'){ui.demo=Number(target.dataset.demo);stopScan();render();document.querySelector('.demo-nav [data-demo="'+ui.demo+'"]')?.focus({preventScroll:true});return;}if(act==='speak')return speak();if(act==='stop-speak'){window.speechSynthesis?.cancel();return demoFeedback('Govor je ustavljen.');}if(act==='conversion'){const v=$('#conversion').value;return demoFeedback(v==='stt'?'Za zajem govornega pojasnila v zapis preizkusimo govor v besedilo. Preveriti je treba jezik, hrup, popravljanje, zasebnost in dostop.':v==='tts'?'Besedilo v govor prebere že zapisano vsebino. Samo po sebi ne zapiše učenčevega govornega pojasnila.':'Najprej izberi smer pretvorbe.');}if(act==='stt-check')return demoFeedback($('#stt-text').value.includes('kapljice')?'V tem pripravljenem primeru je popravljena beseda »kapljice«. V praksi preverimo celotno vsebino in učenčev nadzor nad popravki.':'Primerjaj zapis z nameravano besedo »kapljice«. To ni ocena dejanske tehnologije prepoznavanja.');if(act==='scan-next'){advanceScan();return demoFeedback('Trenutno: '+scanChoice());}if(act==='scan-select'){stopScan();return demoFeedback('Izbrano: '+scanChoice()+'. Pregledovanje je ustavljeno.');}if(act==='scan-start'){if(state.prefs.reduce||matchMedia('(prefers-reduced-motion: reduce)').matches)return demoFeedback('Pri zmanjšanem gibanju uporabi gumba za ročno pregledovanje in izbiro.');stopScan();scanTimer=setInterval(advanceScan,Number($('#scan-speed').value));return demoFeedback('Časovno pregledovanje deluje. Za ustavitev izberi »Ustavi pregledovanje«.');}if(act==='scan-stop'){stopScan();return demoFeedback('Pregledovanje je ustavljeno. Trenutno: '+scanChoice());}if(act==='aac-word'){if(aacWords.length<30)aacWords.push(target.dataset.word);}if(act==='aac-undo')aacWords.pop();if(act==='aac-clear')aacWords=[];if(act.startsWith('aac-')){if($('#aac-output'))$('#aac-output').textContent=aacWords.join(' ')||'Sporočilo je prazno.';return;}if(act==='content-check')return demoFeedback('Najprej uredimo izvorno vsebino: pravo besedilo, naslovi, bralni vrstni red in opisi. OCR je lahko pomoč, vendar potrebuje pregled napak in strukture; ni samodejno zagotovilo dostopnosti.');
+});
+$('#modal').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const items=[...$('#modal').querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary,[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length);if(!items.length){e.preventDefault();return;}const first=items[0],last=items.at(-1);if(e.shiftKey&&(document.activeElement===first||!$('#modal').contains(document.activeElement))){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
+$('#modal').addEventListener('close',()=>{if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true})});
+window.addEventListener('beforeunload',()=>{save();stopScan();window.speechSynthesis?.cancel()});document.addEventListener('visibilitychange',()=>{if(document.hidden){save();stopScan()}});
+applyPrefs();render();window.AT_APP={getState:()=>C.clone(state),getUI:()=>({view:state.view,errors:[...ui.errors]}),save,render};
+})();
+
+</script>
+</body></html>
